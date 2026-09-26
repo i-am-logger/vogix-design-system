@@ -1,0 +1,66 @@
+# V — decisions
+
+The register of vogix2's design decisions: what was decided, why, and what
+would reverse it.
+
+### D1. A theme is the 16 ANSI colors, named by role
+
+vogix2 slot n is ANSI n; slot n+8 is its `-bright`. Names are roles —
+background, danger, success, warning, link, highlight, active, foreground —
+never hues. **Why:** one palette that is both an ANSI terminal palette and a
+functional design system; base16 and base24 already assign ANSI numbers
+(note D). **Reverses if:** a role needs its own color that no ANSI slot can
+carry.
+
+### D2. `notice` and `special` are removed
+
+vogix16 invented them to fill base16's `base0A` and `base0F`; neither has an
+ANSI number, and vogix used them in four places. **Why:** the system is
+exactly ANSI-shaped. **Reverses if:** a consumer shows a real need no level of
+the eight scales meets.
+
+### D3. A scale runs from normal (level 1) to bright (level N)
+
+N is the consumer's choice (8, 16, 256, …); level k is (k−1)/(N−1) along the
+Oklab line between the ends, gamut-mapped. **Why:** the theme's own two colors
+are fixed points and everything between is determined. **Reverses if:** scales
+need to extend beyond the theme's ends (e.g. a darker-than-background surface).
+
+### D4. All 16 colors are required in a theme file
+
+**Why:** a design system states its colors. Deriving missing ends is an
+importer's job (base16), not a theme's. **Reverses if:** hand-authoring brights
+proves to be pure busywork across themes.
+
+### D5. Bright is one third of the way to the polarity's extreme
+
+When an end must be derived, lightness moves a third of the remaining way to
+white (dark) or black (light), keeping hue and chroma. **Why:** a first rule
+using the theme's foreground → foreground-bright step pushed most dark-theme
+brights to pure white; a fraction of the remaining headroom is scale-free and
+never reaches the extreme. **Reverses if:** reviewed brights consistently need
+hand correction in one direction.
+
+### D6. A base16 color can sit at any level of its scale
+
+base16 gives one color per role and does not say where on the scale it sits.
+The palette decides: its lightness along the palette's own `base05` → `base07`
+gives level k, and both ends are built so level k is that color. **Why:** the
+owner's call — the whole 16-color palette, not a fixed assumption, places the
+color.
+
+### D7. The runtime lives in vogix; this repo is the design system
+
+This repo holds the spec, research, theme data, previews and a small
+reference that makes every number checkable; vogix implements the spec and
+must reproduce `docs/conformance/vectors.json`. **Why:** vogix is the only
+consumer and already owns loading and templates; one pin instead of two.
+**Reverses if:** a second consumer wants the math as a library.
+
+### D8. Dropped vogix16 greys
+
+`base01` (surface), `base02` (selection) and `base06` (heading) land within
+about one JND of a background or foreground level on almost every theme;
+`base04` (border) does not — it sits between the two grey scales, about five
+JND from the nearest level (`scripts/convert-vogix16.py --report` on the
+vogix16 files). **Open:** whether border needs a home.

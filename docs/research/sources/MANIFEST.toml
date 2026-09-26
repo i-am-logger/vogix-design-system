@@ -1,0 +1,215 @@
+# The primary sources the vogix2 design system rests on.
+#
+# `status`:
+#   retrieved   committed here, and hashes to `sha256`
+#   external    read and hash-verified, but NOT committed (licence); `url`
+#               and `sha256` say which copy was read. Citable.
+#   gated       never obtained; NOT citable -- no claim may rest on it.
+#
+# Docs, notes and scripts cite with `[[source: <key>]]`, with a section
+# alongside where the claim is specific ("css-color-4 section 14.2.2").
+# scripts/check-sources.sh fails on a missing or re-hashed file, a file with
+# no entry, and a citation of a key that is absent or gated.
+#
+# Groups map to docs/research/notes/:
+#   A  color spaces: sRGB, Oklab, OkLCh
+#   B  contrast
+#   C  gamut mapping
+#   D  scheme shapes: ANSI, base16, base24
+#   E  dynamic color (Material), the inspiration
+
+[sources.ottosson-oklab]
+key    = "ottosson-oklab"
+title  = "A perceptual color space for image processing"
+author = "Björn Ottosson"
+year   = 2020
+venue  = "bottosson.github.io (matrices updated 2021-01-25)"
+url    = "https://bottosson.github.io/posts/oklab/"
+file   = "ottosson-2020-oklab.html"
+sha256 = "763738fd931b6d3feea3d91b61db5d40028758c3e228d11748f6b00ad1df7cf7"
+bytes  = 207451
+status = "retrieved"
+group  = "A"
+
+[sources.ottosson-gamut-clipping]
+key    = "ottosson-gamut-clipping"
+title  = "sRGB gamut clipping"
+author = "Björn Ottosson"
+year   = 2021
+venue  = "bottosson.github.io"
+url    = "https://bottosson.github.io/posts/gamutclipping/"
+file   = "ottosson-2021-gamut-clipping.html"
+sha256 = "94dfab2f7eabd1f11e7c01fe7b3951772b21811f95907415f75158b1f0dcd707"
+bytes  = 410043
+status = "retrieved"
+group  = "C"
+
+[sources.css-color-4]
+key    = "css-color-4"
+title  = "CSS Color Module Level 4"
+author = "W3C (Tab Atkins Jr., Chris Lilley, Lea Verou)"
+year   = 2025
+venue  = "W3C Candidate Recommendation Draft"
+url    = "https://www.w3.org/TR/css-color-4/"
+file   = "w3c-css-color-4.html"
+sha256 = "bec681e4149c40dececc942bf7b436ce59379646dd11ffa61be51eb68cec6144"
+bytes  = 1220465
+status = "retrieved"
+group  = "C"
+
+[sources.iec-61966-2-1]
+key    = "iec-61966-2-1"
+title  = "IEC 61966-2-1: Multimedia systems and equipment -- Colour measurement and management -- Default RGB colour space -- sRGB"
+author = "IEC"
+year   = 1999
+venue  = "International Electrotechnical Commission"
+url    = "https://webstore.iec.ch/publication/6169"
+file   = ""
+sha256 = "ceed855c29808217a472954abb04cdc60a5bd3200387a93f5c5ffcef8ddf9f1f"
+bytes  = 0
+status = "external"
+group  = "A"
+note   = "The copy read is pr4xis/docs/papers/srgb-iec-61966-2-1.pdf. Not committed: IEC copyright."
+
+[sources.wcag21]
+key    = "wcag21"
+title  = "Web Content Accessibility Guidelines (WCAG) 2.1"
+author = "W3C"
+year   = 2018
+venue  = "W3C Recommendation"
+url    = "https://www.w3.org/TR/WCAG21/"
+file   = "w3c-wcag-2.1.html"
+sha256 = "233ac31974ce8575c08932ee1bd71c93879cf9b8426b2bc9b961b3ea8afb8ab6"
+bytes  = 476496
+status = "retrieved"
+group  = "B"
+
+[sources.ecma-48]
+key    = "ecma-48"
+title  = "ECMA-48: Control Functions for Coded Character Sets, 5th edition"
+author = "Ecma International"
+year   = 1991
+venue  = "Ecma International"
+url    = "https://ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf"
+file   = "ecma-48-5th-edition-1991.pdf"
+sha256 = "9577ad2514c411584b274ef7a4b3238c80aa93defbb349b18b8c78f78873f450"
+bytes  = 1607865
+status = "retrieved"
+group  = "D"
+
+[sources.base16-styling]
+key    = "base16-styling"
+title  = "Base16 Styling Guidelines"
+author = "Chris Kempson; Tinted Theming"
+year   = 2024
+venue  = "tinted-theming/home styling.md"
+url    = "https://raw.githubusercontent.com/tinted-theming/home/main/styling.md"
+file   = "tinted-base16-styling.md"
+sha256 = "ba027cc4a8ebc15a30c6d4d0a13aa4d53eb2e5809bbfb7530d62b52fa6846975"
+bytes  = 7213
+status = "retrieved"
+group  = "D"
+
+[sources.base24-styling]
+key    = "base24-styling"
+title  = "Base24 Styling Guidelines"
+author = "Tinted Theming"
+year   = 2024
+venue  = "tinted-theming/base24 styling.md"
+url    = "https://raw.githubusercontent.com/tinted-theming/base24/main/styling.md"
+file   = "tinted-base24-styling.md"
+sha256 = "f38f3159d00a7a96266e20d94405bc7f92afecab75acea85557fc53179695d42"
+bytes  = 8742
+status = "retrieved"
+group  = "D"
+
+[sources.tinted-shell-base16]
+key    = "tinted-shell-base16"
+title  = "tinted-shell base16 template (ANSI palette assignment)"
+author = "Tinted Theming"
+year   = 2024
+venue  = "tinted-theming/tinted-shell templates/base16.mustache"
+url    = "https://raw.githubusercontent.com/tinted-theming/tinted-shell/main/templates/base16.mustache"
+file   = "tinted-shell-base16-template.mustache"
+sha256 = "e1fc087d8e8d2a18e940627ec1d1c34644c4a7bdc5536e51528c0f74b397ba65"
+bytes  = 6040
+status = "retrieved"
+group  = "D"
+
+[sources.tinted-shell-base24]
+key    = "tinted-shell-base24"
+title  = "tinted-shell base24 template (ANSI palette assignment)"
+author = "Tinted Theming"
+year   = 2024
+venue  = "tinted-theming/tinted-shell templates/base24.mustache"
+url    = "https://raw.githubusercontent.com/tinted-theming/tinted-shell/main/templates/base24.mustache"
+file   = "tinted-shell-base24-template.mustache"
+sha256 = "eea2ab702b0fbb9966f6e73f0e9172318a49b6458e498fe40bcea305e7f81fc0"
+bytes  = 6625
+status = "retrieved"
+group  = "D"
+
+[sources.material-readme]
+key    = "material-readme"
+title  = "Material Color Utilities (README)"
+author = "Google, Material Foundation"
+year   = 2024
+venue  = "material-foundation/material-color-utilities"
+url    = "https://raw.githubusercontent.com/material-foundation/material-color-utilities/main/README.md"
+file   = "material-color-utilities-readme.md"
+sha256 = "8ddfebb9a61d1724620af5ec34d40983cf48b00959e496b20cafcb41dbd9678d"
+bytes  = 4408
+status = "retrieved"
+group  = "E"
+
+[sources.material-color-spaces]
+key    = "material-color-spaces"
+title  = "Material Color Utilities: color spaces (HCT)"
+author = "Google, Material Foundation"
+year   = 2024
+venue  = "material-color-utilities concepts/color_spaces.md"
+url    = "https://raw.githubusercontent.com/material-foundation/material-color-utilities/main/concepts/color_spaces.md"
+file   = "material-concepts-color-spaces.md"
+sha256 = "6d32e80923241026ed41459b38c10713d52e9e35c1449ac6fb4407c7cc1e4cd3"
+bytes  = 9672
+status = "retrieved"
+group  = "E"
+
+[sources.material-hct]
+key    = "material-hct"
+title  = "Material Color Utilities: hct.ts"
+author = "Google, Material Foundation"
+year   = 2024
+venue  = "material-color-utilities typescript/hct/hct.ts"
+url    = "https://raw.githubusercontent.com/material-foundation/material-color-utilities/main/typescript/hct/hct.ts"
+file   = "material-hct.ts"
+sha256 = "8bfad96bc044dcdb89331bf37405c0186bec50a2caa3782000bdc95a0021abdb"
+bytes  = 6370
+status = "retrieved"
+group  = "E"
+
+[sources.material-tonal-palette]
+key    = "material-tonal-palette"
+title  = "Material Color Utilities: tonal_palette.ts"
+author = "Google, Material Foundation"
+year   = 2024
+venue  = "material-color-utilities typescript/palettes/tonal_palette.ts"
+url    = "https://raw.githubusercontent.com/material-foundation/material-color-utilities/main/typescript/palettes/tonal_palette.ts"
+file   = "material-tonal-palette.ts"
+sha256 = "12aee5a3ef54fdc571b91d9c0dc92619b64c2977705a2e504c5cc594cdcd0282"
+bytes  = 5374
+status = "retrieved"
+group  = "E"
+
+[sources.material-contrast]
+key    = "material-contrast"
+title  = "Material Color Utilities: contrast.ts"
+author = "Google, Material Foundation"
+year   = 2024
+venue  = "material-color-utilities typescript/contrast/contrast.ts"
+url    = "https://raw.githubusercontent.com/material-foundation/material-color-utilities/main/typescript/contrast/contrast.ts"
+file   = "material-contrast.ts"
+sha256 = "355b04126796ec5ed795426e411bff73a2524042a2ada1ab09125fced539180c"
+bytes  = 6061
+status = "retrieved"
+group  = "E"
