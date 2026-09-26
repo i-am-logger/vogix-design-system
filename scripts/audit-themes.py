@@ -18,7 +18,7 @@ Warns (exit 0), never rewriting a theme file:
     (`vogix.too_close`): roles from each other and from `foreground`, and a
     color from its bright.
 
-Hue choice (success green or red, …) is editorial and NOT checked.
+Hue choice (success green or red, …) is the theme's choice and is not checked.
 Sources: `[[source: wcag21]]` (contrast), `[[source: ottosson-oklab]]` (lightness).
 """
 
@@ -68,7 +68,6 @@ def main():
             for e in audit(t["colors"], t.get("polarity")):
                 print(f"  FAIL {d.name}/{variant}.toml: {e}")
                 failed += 1
-            fixed, _ = v.correct_palette(t["colors"])
             for a, b, de in v.too_close(t["colors"]):
                 close += 1
                 if "--verbose" in sys.argv:
@@ -78,7 +77,8 @@ def main():
                     warned += 1
                     if "--verbose" in sys.argv:
                         where = f"{d.name}/{variant}.toml"
-                        print(f"  warn {where}: {slot} {c:.2f}:1 < {b}:1, corrected to {fixed[slot]}")
+                        fixed = v.correct_palette(t["colors"])[0][slot]
+                        print(f"  warn {where}: {slot} {c:.2f}:1 < {b}:1, corrected to {fixed}")
     if failed:
         return 1
     print(f"  ok   {count} variants pass ordering, WCAG AA text and bright > normal")

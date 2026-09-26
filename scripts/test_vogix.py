@@ -13,9 +13,9 @@ OTTOSSON_XYZ_OKLAB = [
     ((0.000, 0.000, 1.000), (0.153, -1.415, -0.449)),
 ]
 
-# M1 of the same post (XYZ -> LMS). The reference converts from linear sRGB,
-# whose matrix is M1 composed with sRGB -> XYZ; the table is in XYZ, so the
-# test goes through M1 and the reference's M2 and cube root.
+# M1 and M2 as published in the same post. The table is in XYZ, so this test
+# checks the published matrices against the published pairs; the reference's
+# linear-sRGB matrices are checked by the white, black and round-trip tests.
 M1 = (
     (0.8189330101, 0.3618667424, -0.1288597137),
     (0.0329845436, 0.9293118715, 0.0361456387),
@@ -236,8 +236,36 @@ class Import(unittest.TestCase):
             self.assertEqual(v.ends_through(h, 1, pol)[1], h)
 
     def test_base16_import_is_independent_of_render_steps(self):
-        # Placement always resolves to tenths; there is no step parameter.
-        self.assertEqual(v.import_base16.__code__.co_argcount, 1)
+        before = v.import_base16(self.BASE16)
+        saved, v.STEPS = v.STEPS, 5
+        try:
+            self.assertEqual(v.import_base16(self.BASE16), before)
+        finally:
+            v.STEPS = saved
+
+    def test_base16_light_palette(self):
+        light = {
+            "base00": "#fafafa", "base01": "#f0f0f1", "base02": "#e5e5e6", "base03": "#a0a1a7",
+            "base04": "#696c77", "base05": "#383a42", "base06": "#202227", "base07": "#090a0b",
+            "base08": "#ca1243", "base09": "#d75f00", "base0A": "#c18401", "base0B": "#50a14f",
+            "base0C": "#0184bc", "base0D": "#4078f2", "base0E": "#a626a4", "base0F": "#986801",
+        }  # fmt: skip
+        out, levels = v.import_base16(light)
+        self.assertEqual(v.polarity_of(out["background"], out["foreground"]), "light")
+        for role, j in levels.items():
+            # A light palette's bright is darker than its normal.
+            self.assertLess(v.hex_to_oklab(out[f"{role}-bright"])[0], v.hex_to_oklab(out[role])[0], role)
+            if j > 0:
+                self.assertGreaterEqual(v.contrast(out[role], out["background"]), 4.5, role)
+
+    def test_base16_empty_grey_span_places_everything_at_zero(self):
+        flat = dict(self.BASE16, base07=self.BASE16["base00"])
+        _, levels = v.import_base16(flat)
+        self.assertEqual(set(levels.values()), {0})
+
+    def test_base16_accepts_bare_uppercase_hex(self):
+        bare = {k: x.lstrip("#").upper() for k, x in self.BASE16.items()}
+        self.assertEqual(v.import_base16(bare), v.import_base16(self.BASE16))
 
     def test_base24_and_ansi16_derive_nothing(self):
         b24 = dict(self.BASE16, base10="#21252b", base11="#181a1f", base12="#ff7b86", base13="#efb074",
@@ -250,22 +278,56 @@ class Import(unittest.TestCase):
 
 
 class Correction(unittest.TestCase):
+    YOGA = v.load(v.ROOT / "yoga" / "night.toml")["colors"]
+
     def test_correct_reaches_the_bar_minimally(self):
-        bg = "#232020"
-        for color in ("#51463e", "#3a2927", "#f0635a"):
-            for b in (3.0, 4.5):
-                out = v.correct(color, bg, b)
-                self.assertGreaterEqual(v.contrast(out, bg), b)
-                if v.contrast(color, bg) >= b:
-                    self.assertEqual(out, color)
-                else:
-                    self.assertLess(v.contrast(out, bg), b + 0.1)  # just far enough
+        for bg, pol, colors in (
+            ("#232020", "dark", ("#51463e", "#3a2927", "#f0635a")),
+            ("#ebecf0", "light", ("#8d8f99", "#c2c3ca", "#b32a26")),
+        ):
+            for color in colors:
+                for b in (3.0, 4.5):
+                    out = v.correct(color, bg, b, pol)
+                    self.assertGreaterEqual(v.contrast(out, bg), b)
+                    if v.contrast(color, bg) >= b:
+                        self.assertEqual(out, color)
+                    else:
+                        self.assertLess(v.contrast(out, bg), b + 0.1)
+
+    def test_correct_moves_in_the_palettes_direction(self):
+        # A mid-grey background: the direction comes from the palette, not
+        # from the background's lightness alone.
+        self.assertGreater(v.hex_to_oklab(v.correct("#707070", "#646464", 4.5, "dark"))[0], 0.6)
+        self.assertLess(v.hex_to_oklab(v.correct("#5a5a5a", "#646464", 4.5, "light"))[0], 0.4)
+
+    def test_unreachable_bar_leaves_a_shortfall(self):
+        out = v.correct("#707070", "#8a8a8a", 7.0, "dark")
+        self.assertEqual(out, "#ffffff")
+        self.assertLess(v.contrast(out, "#8a8a8a"), 7.0)
 
     def test_correct_keeps_hue(self):
-        out = v.correct("#6a3a36", "#232020", 4.5)
+        out = v.correct("#6a3a36", "#232020", 4.5, "dark")
         h0 = v.oklab_to_oklch(v.hex_to_oklab("#6a3a36"))[2]
         h1 = v.oklab_to_oklch(v.hex_to_oklab(out))[2]
         self.assertAlmostEqual(h0, h1, delta=6)
+
+    def test_shortfalls_reports_each_slot_below_its_bar(self):
+        c = dict(self.YOGA, danger="#4a2a28")
+        found = {s for s, _, _ in v.shortfalls(c)}
+        self.assertIn("danger", found)
+        self.assertIn("background-bright", found)
+        self.assertNotIn("background", found)
+
+    def test_bars(self):
+        self.assertIsNone(v.bar("background"))
+        self.assertEqual(v.bar("background-bright"), 3.0)
+        self.assertEqual({v.bar(s) for s in v.SLOTS[1:] if s != "background-bright"}, {4.5})
+
+    def test_correct_palette_rederives_a_bright_that_is_not_more_prominent(self):
+        c = dict(self.YOGA, **{"danger-bright": "#d45b53"})  # dimmer than danger
+        fixed, changes = v.correct_palette(c)
+        self.assertEqual(fixed["danger-bright"], v.derive_bright(fixed["danger"], "dark"))
+        self.assertIn("danger-bright", {s for s, _, _ in changes})
 
     def test_correct_palette_leaves_no_shortfall_and_never_touches_background(self):
         for d in v.theme_dirs():
@@ -276,10 +338,25 @@ class Correction(unittest.TestCase):
                 self.assertEqual(fixed["background"], c["background"])
                 self.assertTrue(all(s != "background" for s, _, _ in changes))
 
-    def test_correct_palette_is_idempotent(self):
-        c = v.load(v.ROOT / "yoga" / "night.toml")["colors"]
-        once, _ = v.correct_palette(c)
+    def test_correct_palette_is_idempotent_and_normalizes(self):
+        upper = {s: x.upper() for s, x in self.YOGA.items()}
+        once, _ = v.correct_palette(upper)
         self.assertEqual(v.correct_palette(once), (once, []))
+        self.assertNotIn("background", {s for s, _, _ in v.correct_palette(upper)[1]})
+
+
+class Polarity(unittest.TestCase):
+    def test_polarity_of(self):
+        self.assertEqual(v.polarity_of("#232020", "#a89c90"), "dark")
+        self.assertEqual(v.polarity_of("#ebecf0", "#47484f"), "light")
+        self.assertEqual(v.polarity_of("#8a8a8a", "#f0f0f0"), "dark")
+
+    def test_invalid_polarity_and_hex_are_rejected(self):
+        with self.assertRaises(ValueError):
+            v.derive_bright("#f0635a", "Dark")
+        for bad in ("##ffffff", "+f+f+f", "#fff", "ggg000"):
+            with self.assertRaises(ValueError):
+                v.hex_to_srgb(bad)
 
 
 class Distinct(unittest.TestCase):

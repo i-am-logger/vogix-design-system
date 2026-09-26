@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the SVG theme previews FROM the theme files (the source of truth).
+"""Generate the SVG theme previews from the theme files, the source of truth.
 
 assets/vogix_<theme>.svg shows, for night (left) and day (right), the eight
 vogix scales in ANSI order at the default -10..+10: level -10 is the
@@ -55,8 +55,8 @@ def render(theme):
         " edit the TOML, not this file -->",
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{2 * COL_W}" height="{HEIGHT}" '
         f'viewBox="0 0 {2 * COL_W} {HEIGHT}">',
-        *column(0, night, f"{title(theme)} Night"),
-        *column(COL_W, day, f"{title(theme)} Day"),
+        *column(0, night, f"{title(theme)} · night"),
+        *column(COL_W, day, f"{title(theme)} · day"),
         "</svg>",
     ]
     return "\n".join(lines) + "\n"

@@ -42,7 +42,7 @@ base16's own styling guide carries an "ANSI" column
 ANSI 9–14 *copies* of 1–6 (`[[source: tinted-shell-base16]]`, lines 17–22).
 
 So base16 gives each role **one** color, and nothing says whether it is the
-role's normal, its bright, or neither. vogix's import (spec, "Importing")
+role's normal, its bright, or neither. vogix's import ([spec section 8](../../design-system.md#8-importing-other-schemes))
 places it from the whole palette: its lightness measured along the palette's
 greys `base00` → `base07` gives its level, 0 to +10; both ends are built
 through it, guarded so the normal stays at 4.5:1.
@@ -64,8 +64,8 @@ vogix slot.
 
 | slot | base16 meaning | why no vogix slot |
 |---|---|---|
-| `base01`, `base02` | lighter background, selection | levels of the background scale |
-| `base04`, `base06` | dark / light foreground | levels of the foreground scale (below and above 0) |
-| `base09` | orange | no ANSI number (16) |
-| `base0F` | brown, "deprecated" | no ANSI number (17) |
+| `base01`, `base02` | lighter background, selection | greys between the ANSI greys |
+| `base04`, `base06` | dark / light foreground | greys between the ANSI greys |
+| `base09` | orange | outside ANSI 0–15 (16) |
+| `base0F` | dark red or brown (editor use: deprecated code, embedded-language tags) | outside ANSI 0–15 (17) |
 | `base10`, `base11` | darker backgrounds (base24) | no ANSI number |

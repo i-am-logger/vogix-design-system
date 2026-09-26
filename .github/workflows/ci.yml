@@ -23,7 +23,8 @@ jobs:
     if: |
       !(
         (github.event_name == 'pull_request' && startsWith(github.event.pull_request.title, 'chore(main): release')) ||
-        (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release'))
+        (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release')) ||
+        (github.event_name == 'push' && contains(github.event.head_commit.message, 'release-please--branches--main'))
       )
     steps:
       - uses: actions/checkout@v4
@@ -43,3 +44,9 @@ jobs:
 
       - name: devenv test
         run: devenv test
+
+      # `test:fmt` fixes what it reports; a formatting failure also leaves the
+      # fix in the working tree, and this step names the files.
+      - name: Working tree unchanged
+        if: always()
+        run: git diff --exit-code

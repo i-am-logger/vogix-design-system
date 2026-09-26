@@ -7,12 +7,16 @@ each file:
   - has polarity "dark" (night) or "light" (day)
   - has a [colors] table with exactly the 16 vogix slots, each "#rrggbb"
 
+and no `.toml` sits where the Vogix app would read it as a theme: none but
+night.toml and day.toml in a theme directory, none directly inside a
+non-theme directory.
+
 and the hand-written listings agree with the theme directories:
   - no top-level directory other than the non-theme ones below
   - README.md states the theme count and lists every theme in its table
   - THEMES.md shows every theme's preview
 
-Colour quality (contrast, ordering, polarity) is audit-themes.py's job.
+Color quality (contrast, ordering, polarity) is audit-themes.py's job.
 """
 
 import re
@@ -49,7 +53,18 @@ def check(path, polarity):
 
 def listings(names):
     errors = []
-    dirs = {p.name for p in v.ROOT.iterdir() if p.is_dir() and not p.name.startswith(".")}
+    dirs = {
+        p.name
+        for p in v.ROOT.iterdir()
+        if p.is_dir() and not p.is_symlink() and not p.name.startswith(".") and p.name != "result"
+    }
+    for d in sorted(NON_THEMES & dirs):
+        for f in sorted((v.ROOT / d).glob("*.toml")):
+            errors.append(f"{d}/{f.name} would be read as a theme by the Vogix app")
+    for n in names:
+        for f in sorted((v.ROOT / n).glob("*.toml")):
+            if f.stem not in v.POLARITIES:
+                errors.append(f"{n}/{f.name} is not night.toml or day.toml")
     for d in sorted(dirs - NON_THEMES - set(names)):
         errors.append(f"top-level directory {d}/ is neither a theme nor a known non-theme directory")
     readme = (v.ROOT / "README.md").read_text()

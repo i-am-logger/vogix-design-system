@@ -1,192 +1,215 @@
 # Vogix Design System
 
-> Functional colors for minimalist minds — ANSI-shaped, computed in between.
-
 <img src="../assets/vogix_yoga.svg" width="100%" alt="The yoga theme: eight scales from −10 to +10, night and day">
 
-This is the design system behind [Vogix](https://github.com/i-am-logger/vogix);
-its color scheme is called `vogix`.
-A theme is **16 colors, one per ANSI slot, named by role**. Every other color
-is computed from them: each of the 8 colors gets a scale running from the
-background, through the color, to its bright — the same result in every
-consumer.
+This is the design system of [Vogix](https://github.com/i-am-logger/vogix). It
+defines the `vogix` color scheme: a theme is **16 colors, one per ANSI slot,
+named by role**, and every other color is computed from them, with the same
+result in every consumer.
 
-This page states the rules. [examples.md](examples.md) shows every rule
-applied with numbers, all computed by the reference implementation
-(`scripts/vogix.py`); [research/](research/) holds the evidence and the
-decision register.
+This page is the specification. [examples.md](examples.md) applies each rule
+with numbers computed by the reference implementation (`scripts/vogix.py`);
+[research/](research/) holds the evidence and the decision register;
+[conformance/vectors.json](conformance/vectors.json) is what an
+implementation must reproduce (section 10).
 
-## 1. Functional, not decorative
+Version: **1.0.0-beta.1**.
 
-A color is used only when it tells the user something: an error, a success,
-the active item, a link. Structure — borders, file types, decoration — stays
-in the neutral background/foreground scales. The **role** of a slot is fixed;
-the **hue** that fills it is the theme's editorial and cultural choice:
-`yoga` paints success green and danger red, `aikido` (the Japanese
-convention) paints success red and danger green. Same roles, opposite hues.
+## 1. Principles
 
-Ask of every colored element: **does this color communicate status, state, or
-information the user needs?** If not, use the background or foreground scale.
+- **Functional, not decorative.** A color is used only when it tells the user
+  something: an error, a success, the active item, a link. Structure —
+  borders, file types, decoration — stays in the background and foreground
+  scales. Ask of every colored element: *does this color communicate status,
+  state, or information the user needs?*
+- **Roles, not hues.** A slot's role is fixed; the hue that fills it is the
+  theme's choice. `yoga` paints success green and danger red; `aikido` paints
+  success red and danger green.
+- **Never color alone.** Color reinforces meaning and never carries it alone
+  (WCAG 2.1 success criterion 1.4.1, `[[source: wcag21]]`): an error also has
+  a message, an added line also has a `+`.
+- **Stated, then computed.** A theme states 16 colors. Every other color is
+  computed from them by the rules below, identically in every consumer.
 
-## 2. The 16 slots
+## 2. Slots
 
-Slot n is ANSI color n; slot n+8 is its bright variant.
+A theme has 16 slots. Slot n (0–7) is a **color**, named by its **role**;
+slot n + 8 is that color's **bright**. The six roles from `danger` to
+`active` are the **functional roles**; `background` and `foreground` carry
+structure.
 
-| ANSI | vogix | ANSI | vogix | use |
+| ANSI | slot | ANSI | slot | use |
 |---|---|---|---|---|
-| 0 | `background` | 8 | `background-bright` | surfaces, from the main background up to comments and subtle text |
+| 0 | `background` | 8 | `background-bright` | surfaces; comments and subtle text |
 | 1 | `danger` | 9 | `danger-bright` | errors, destructive actions, critical alerts |
 | 2 | `success` | 10 | `success-bright` | success, completion, additions |
 | 3 | `warning` | 11 | `warning-bright` | warnings, pending changes, rising load |
 | 4 | `link` | 12 | `link-bright` | links, interactive elements, primary actions |
 | 5 | `highlight` | 13 | `highlight-bright` | focus, highlighted content, secondary actions |
 | 6 | `active` | 14 | `active-bright` | the current selection, the active element |
-| 7 | `foreground` | 15 | `foreground-bright` | text, from body text up to the brightest emphasis |
+| 7 | `foreground` | 15 | `foreground-bright` | text, from body text to the strongest emphasis |
 
 A terminal given these 16 colors in ANSI order is themed correctly with no
 further configuration.
 
 ## 3. Theme files
 
-`<theme>/night.toml` (dark) and `<theme>/day.toml` (light):
+Each theme is a directory with `night.toml` (dark) and `day.toml` (light):
 
 ```toml
 # Yoga theme - night variant
 # Scheme: vogix
 
-polarity = "dark"            # "dark" for night.toml, "light" for day.toml
+polarity = "dark"
 
 [colors]
 background        = "#232020"  # ANSI 0
 danger            = "#f0635a"  # ANSI 1
-# … all 16 slots, lowercase #rrggbb
+success           = "#6cc06c"  # ANSI 2
+warning           = "#e6a23c"  # ANSI 3
+link              = "#6aa0e6"  # ANSI 4
+highlight         = "#c98be0"  # ANSI 5
+active            = "#5ec8d8"  # ANSI 6
+foreground        = "#a89c90"  # ANSI 7
+background-bright = "#51463e"  # ANSI 8
+danger-bright     = "#ff9085"  # ANSI 9
+success-bright    = "#88dd87"  # ANSI 10
+warning-bright    = "#ffbc59"  # ANSI 11
+link-bright       = "#89c0ff"  # ANSI 12
+highlight-bright  = "#e7a7ff"  # ANSI 13
+active-bright     = "#78e0f1"  # ANSI 14
 foreground-bright = "#f7f4ee"  # ANSI 15
 ```
 
-All 16 slots are required: a theme states its colors.
+- All 16 slots are required, as lowercase `#rrggbb`. Comments are free-form.
+- A palette is **dark** when `background` is darker than `foreground` in
+  Oklab lightness (section 4), otherwise **light**. This is the only
+  definition of dark and light in the system. `polarity` is required and must
+  agree with it; `night.toml` is dark and `day.toml` light.
+- Theme files are the design as authored and are never rewritten by a
+  consumer (section 6).
 
-## 4. Scales
+## 4. Scales and levels
 
-Each of the 8 colors (ANSI 0–7) has a **scale** running through three stored
-colors — `background`, the color, and its bright (ANSI n+8) — with levels
-**−10 … 0 … +10**. 10 steps per side is the default; a consumer may choose
-another step count *s*, giving levels −*s* … +*s*.
+Each of the 8 colors has a **scale** through three stored colors: the
+`background`, the color, and the color's bright. Its **levels** run from −10
+to +10 (the default step count *s* = 10; a consumer may choose another *s*,
+giving levels −*s* … +*s*):
 
 ```
 −10 ················· 0 ················· +10
-background          normal (ANSI n)      bright (ANSI n+8)
-     tints: fills, the dark half of a blink     emphasis
+background          the color (ANSI n)   its bright (ANSI n + 8)
+        tints                                   emphasis
 ```
 
-- **Level 0** is the color, **+*s*** its bright, **−*s*** the theme's
-  `background`. All three are the theme's own colors, exactly.
-- **Level j** is the point |j|/*s* along the straight line from the color
-  toward its bright (j > 0) or toward the background (j < 0), in **Oklab**,
-  converted to sRGB, gamut-mapped, and rounded to `#rrggbb`
-  ([section 9](#9-exact-computation) gives every detail).
-- For the background scale itself the lower half is the background.
-- Levels below 0 are **tints**, below the text contrast bar by design: use them
-  for fills (a diff line's background, a tinted selection, an error banner),
-  never for text.
+- **Level 0** is the color itself, also called its **normal**; **+*s*** is
+  its bright; **−*s*** is `background`. These three are the stored colors,
+  exactly.
+- **Level j** is the point |j| / *s* along the straight line from the color
+  toward its bright (j > 0) or toward `background` (j < 0), computed in
+  **Oklab** — a perceptual color space in which equal distances look equally
+  different ([note A](research/notes/a-color-spaces.md)) — then gamut-mapped
+  to sRGB and rounded to `#rrggbb`.
+- For the background scale itself, the lower half is `background`.
+- Levels below 0 are **tints** for fills: a diff line's background, a tinted
+  selection, an error banner. Their contrast is not guaranteed, so they are
+  never used for static text.
 
-Why these choices:
+Distances between colors are measured as **deltaEOK**, the Euclidean distance
+in Oklab. One **just-noticeable difference (JND)** is a deltaEOK of 0.02.
+**Gamut mapping** follows CSS Color 4's binary search with local MINDE
+(minimum deltaE): hold lightness and hue, reduce chroma until the color is
+displayable, accepting a result within one JND
+([note C](research/notes/c-gamut-mapping.md)).
 
-- **Oklab** makes equal steps look equal and keeps a role's hue from end to
-  end ([note A](research/notes/a-color-spaces.md)).
-- **Gamut mapping** follows CSS Color 4's binary search with local MINDE:
-  hold lightness and hue, reduce chroma until displayable, accepting a result
-  within one JND (deltaEOK 0.02) ([note C](research/notes/c-gamut-mapping.md)).
-- **Any step count.** Fewer steps sample the same lines more coarsely. Past
-  the largest 8-bit channel distance between two ends, adjacent levels repeat
-  a hex value; that is the output's precision, not the model's.
+A different step count samples the same lines: the levels of *s* = 5 are the
+even levels of *s* = 10. With many steps, adjacent levels can round to the
+same `#rrggbb`; that is the precision of 8-bit output, not of the model.
 
-### Animation
+**Size of a palette.** Each of the 8 colors has 20 levels around it at the
+default step count, so 21 colors per scale counting the color itself:
 
-Animations step through the levels, one level per frame, so every theme
-animates identically. Each is defined as one loop period; played on repeat it
-is seamless:
+| input | colors in the input | taken directly | computed | total |
+|---|---|---|---|---|
+| vogix theme | 16 | 16 | — | **168** |
+| ansi16 | 16 | 16 | — | **168** |
+| base16 | 16 | the 4 greys, and each functional role's color where placed at 0 or +10 | the rest of the 16 (section 8) | **168** |
+| base24 | 24 | 16 | — | **168** |
 
-- **pulse**: 0, +1 … +10 … +1 (20 frames) — the text stays readable and glows;
-- **blink**: −10 … 0 … +10 … −9 (40 frames) — the text fades into the
-  background and flares to bright.
+168 = 8 × 21. Every scale's −10 is the same `background`, and the background
+scale's lower half is `background`, so some of the 168 share a hex value.
 
-At 60 frames per second a pulse period is a third of a second and a blink
-period two thirds. Keep repeating blinks at three per second or fewer
-(WCAG 2.1 success criterion 2.3.1).
+## 5. The bright rule
 
-### Size of a palette
+On a dark palette bright is lighter; on a light palette, darker. Either way a
+bright is more prominent than its normal: further from `background` in Oklab
+lightness and higher in contrast (section 6).
 
-A theme file stores 16 colors. Each of the 8 colors (ANSI 0–7) has 20 levels
-around it — −10 … −1 below, +1 … +10 above, where +10 is its bright
-(ANSI 8–15) — so 21 colors per scale counting the color itself:
-
-| input | colors in the input | used as vogix slots | slots computed | levels per color | total vogix colors |
-|---|---|---|---|---|---|
-| vogix theme | 16 | 16 | 0 | 20 | **168** |
-| ansi16 | 16 | 16 | 0 | 20 | **168** |
-| base16 | 16 | 4 greys + roles placed at 0 | the 6 brights + the normal of every role placed above 0 | 20 | **168** |
-| base24 | 24 | 16 | 0 | 20 | **168** |
-
-168 = 8 colors × 21 (the color and its 20 levels). Every color's −10 is the
-same `background`, and the background's own lower half is the background, so
-some of the 168 names share a hex value.
-
-## 5. Bright means more prominent
-
-On a dark theme bright is lighter; on a light theme, darker. Either way a
-bright end is further from the background than its normal, in Oklab lightness
-and in WCAG contrast.
-
-When an importer must derive a missing end, it keeps the color's Oklab hue
-and chroma and moves its lightness **one third of the remaining way** to white
-(dark) or black (light), then gamut-maps (which may lower its chroma).
+When a bright has to be computed — a base16 import (section 8) or a
+correction (section 6) — it keeps the normal's Oklab hue and chroma and moves
+its lightness **one third of the remaining way** to white (dark palette) or
+black (light palette), then is gamut-mapped, which may lower its chroma.
 
 ## 6. Legibility
 
-Every stored color has a contrast bar on `background` (WCAG 2.1,
-[note B](research/notes/b-contrast.md)):
+Every stored color except `background` has a contrast bar on `background`,
+measured as the WCAG 2.1 contrast ratio ([note B](research/notes/b-contrast.md)):
 
 | slot | bar | why |
 |---|---|---|
-| `foreground`, `foreground-bright`, every role and its bright | **4.5:1** | text (WCAG AA) |
-| `background-bright` | **3:1** | subtle text such as comments (WCAG's bar for large text and UI) |
+| `foreground`, `foreground-bright`, each functional role and its bright | **4.5:1** | text (WCAG AA) |
+| `background-bright` | **3:1** | comments and subtle text (WCAG's bar for large text and user-interface components) |
 
-and every bright must be more prominent than its normal: further from the
-background in lightness and in contrast.
+A consumer given a palette — a vogix theme or an import — that misses a bar
+never rejects it. It either **accepts it as is** and warns about each
+shortfall, or **corrects it at runtime**:
 
-**Theme files are never rewritten.** A theme states its colors as designed.
-When a palette — a vogix theme or an import — misses a bar, the consumer
-either **accepts it as is** and warns about each shortfall, or **corrects** it
-at runtime:
-
-1. each color below its bar moves away from the background — same hue and
-   chroma, lightness toward white (dark theme) or black (light theme) — by the
-   smallest amount that reaches the bar;
-2. then each bright that is no longer more prominent than its normal is
-   re-derived from the normal with the bright rule of section 5.
-
-`background` is never changed. Scales and levels are computed from the
-corrected palette.
+1. Each slot below its bar, in ANSI order, keeps its hue and chroma and moves
+   its lightness toward white (dark palette) or black (light palette) by the
+   smallest amount that reaches the bar. If even white or black misses the
+   bar, that extreme is used and the shortfall is reported.
+2. Then each bright that is no longer more prominent than its corrected
+   normal is replaced by the bright rule (section 5) applied to that normal.
+3. `background` is never changed. Scales and levels are computed from the
+   corrected palette.
 
 A consumer also **warns**, without correcting, when colors that must be told
-apart are closer than two JND (deltaEOK 0.04): the six roles from each other
-and from `foreground`, and any color from its bright. Which one should move is
-a design decision, so nothing is moved.
+apart are closer than two JND: the six functional roles from each other and
+from `foreground`, and each color other than `background` from its bright.
+Which color should move is a design decision, so nothing is moved.
 
 This repository's own themes are audited (`scripts/audit-themes.py`): they
-must meet the text bars, bright-over-normal and grey ordering
-(`background` → `background-bright` → `foreground` → `foreground-bright`),
-and the audit warns — with the corrected color — where `background-bright`
-is below 3:1.
+must meet the 4.5:1 bars, keep `background` → `background-bright` →
+`foreground` → `foreground-bright` moving away from the background, keep every
+bright more prominent than its normal, and declare the right polarity. The
+audit reports, as warnings, each `background-bright` below 3:1 (with its
+corrected color) and each pair closer than two JND.
 
-## 7. Importing other schemes
+## 7. Motion
 
-Every foreign slot goes to the vogix slot of its ANSI number
-([note D](research/notes/d-scheme-shapes.md)). Hue-named slots take the
-conventional role: red → danger, green → success, yellow → warning,
+Animations step through a scale's levels, one level per frame, so every theme
+animates identically. Each is defined as one loop period; played on repeat it
+is seamless:
+
+- **pulse**: levels 0, +1 … +*s* … +1 (2*s* frames) — the text stays
+  readable and glows;
+- **blink**: levels −*s* … 0 … +*s* … −*s* + 1 (4*s* frames) — the text fades
+  into the background and flares to bright.
+
+A frame's duration is the consumer's choice. At 60 frames per second and
+*s* = 10, a pulse period is 1/3 s and a blink period 2/3 s. Choose a frame
+duration that keeps each animation at three periods per second or fewer:
+at least 1/60 s per frame for a pulse and 1/120 s for a blink at *s* = 10
+(WCAG 2.1 success criterion 2.3.1, `[[source: wcag21]]`).
+
+## 8. Importing other schemes
+
+Every foreign slot with an ANSI number from 0 to 15 goes to the vogix slot of
+that number ([note D](research/notes/d-scheme-shapes.md)). Hue-named slots
+take the conventional role: red → danger, green → success, yellow → warning,
 blue → link, magenta → highlight, cyan → active.
 
-| ANSI | vogix | ansi16 | base16 | base24 |
+| ANSI | slot | ansi16 | base16 | base24 |
 |---|---|---|---|---|
 | 0 | background | color00 | base00 | base00 |
 | 1 | danger | color01 | base08 | base08 |
@@ -205,83 +228,109 @@ blue → link, magenta → highlight, cyan → active.
 | 14 | active-bright | color14 | *built* | base15 |
 | 15 | foreground-bright | color15 | base07 | base07 |
 
-**ansi16 and base24** give both ends of every scale; nothing is computed.
+**ansi16 and base24** give all 16 slots; nothing is computed.
 
-**base16** gives one color per role, and it may belong anywhere on the role's
-scale — the normal end, the bright end, or a level between. The whole palette
-places it:
+**base16** gives one color per functional role and does not say where on the
+role's scale it sits. The palette places it:
 
-1. The palette's eight greys, `base00` → `base07`, are its lightness ruler.
-   The role color's Oklab lightness measured along that span, clamped, gives
-   its level, 0 to +10. Placement is always in tenths, whatever step count a
-   consumer renders, so a base16 theme imports to one set of 16 colors.
-2. Both ends are built — the given color's hue and chroma, under the bright
-   rule of section 5, gamut-mapped — so that level is the given color. The
-   rows marked *built* above, and the normal of any role placed above 0, are
-   computed; the given color itself is kept exactly.
-3. **Guard:** the normal is text, so if that would leave the normal below
-   4.5:1 on the background, the level moves toward 0 until it passes, or
-   reaches 0, where the given color is the normal itself — and a shortfall
-   left then is handled by section 6.
+1. The span from `base00` to `base07` is the palette's lightness ruler. The
+   role color's Oklab lightness along it, clamped, gives its level from 0 to
+   +10, in tenths whatever step count a consumer renders.
+2. Both ends are built at the given color's hue and chroma under the bright
+   rule (section 5), gamut-mapped, so that level j lands on the given color —
+   exactly, unless gamut mapping or 8-bit rounding of the ends moves it
+   slightly. At level 0 the given color is the normal; at +10 it is the
+   bright.
+3. **Guard:** while the level is above 0 and the built normal is below 4.5:1
+   on `background`, the level decreases by one and both ends are rebuilt. A
+   shortfall left at level 0 is handled by section 6.
 
-`base01`, `base02`, `base04` and `base06` are greys between the ANSI greys;
-the scheme does not store them — they are computed levels of the grey scales at
-runtime. `base09` and `base0F` have no ANSI number and are dropped.
-base24's `base10` and `base11` ("Darker Background", "The Darkest
-Background") are dropped too: base24's own guide falls both back to `base00`
-and gives them no terminal color, and `base00` stays the background.
+base16's `base01`, `base02`, `base04` and `base06` are greys between the ANSI
+greys and have no slot; a consumer that needs such a grey uses a level of the
+background or foreground scale. `base09` and `base0F` sit outside ANSI 0–15
+(base16 numbers them 16 and 17) and are dropped. base24's `base10` and
+`base11` ("Darker Background", "The Darkest Background") have no ANSI number
+and are dropped; `base00` stays `background`.
 
-## 8. Using the colors
+## 9. Usage
 
-Terminal emulators get the 16 colors in ANSI order. Applications configured
-directly use role names and levels, for example:
+Terminal emulators take the 16 colors in ANSI order. Applications configured
+directly use slot names and levels, for example:
 
-- **btop** — borders `background-bright`; text `foreground`; CPU load from
-  `foreground` through `warning` to `danger`; selection `active`.
-- **git diff** — added `success`, removed `danger`, changed `warning`; a
-  changed line's background a low tint of the same color (for example
-  `danger−8`).
+- **btop** — borders `background-bright`; text `foreground`; CPU load
+  `foreground` below 50 %, `warning` below 80 %, `danger` above; the selected
+  process `active`.
+- **git diff** — added lines `success`, removed `danger`, changed `warning`;
+  a changed line's background a low tint of the same color, such as level −8.
 - **eza / ls** — permission errors `danger`, broken links `warning`; file
   types stay in the foreground scale.
 - **alerts** — an error that needs attention pulses `danger`; one that needs
   action now blinks it.
 
-## 9. Exact computation
+## 10. Conformance and exact computation
 
-An implementation must reproduce `docs/conformance/vectors.json` exactly
-(hex values exactly, floats to within 1e-6). Everything that affects a hex
-value:
+A conforming consumer:
 
-1. **Hex in.** `#rrggbb` → each channel / 255.
-2. **sRGB ⇄ linear.** Decode: c / 12.92 if c ≤ 0.04045, else
-   ((c + 0.055) / 1.055)^2.4. Encode: 12.92·c if c ≤ 0.0031308, else
-   1.055·c^(1/2.4) − 0.055 (sign preserved for negative values).
+1. reproduces [`docs/conformance/vectors.json`](conformance/vectors.json):
+   hex values exactly, floats within 1e-6;
+2. applies the legibility bars of section 6, in accept or correct mode, and
+   warns about every shortfall that remains;
+3. warns about every pair closer than two JND (section 6).
+
+All arithmetic is IEEE-754 double precision, with every constant exactly as
+printed in its source. Every step that affects a hex value:
+
+1. **Hex in.** `#rrggbb` or `rrggbb`, either case; each channel / 255.
+2. **sRGB ⇄ linear** (`[[source: css-color-4]]` section 19). Decode: c / 12.92
+   if |c| ≤ 0.04045, else sign(c)·((|c| + 0.055) / 1.055)^2.4. Encode:
+   12.92·c if |c| ≤ 0.0031308, else sign(c)·(1.055·|c|^(1/2.4) − 0.055).
 3. **Linear sRGB ⇄ Oklab** with Ottosson's linear-sRGB matrices
-   ([note A](research/notes/a-color-spaces.md)), not a route through XYZ. The
-   cube root keeps the sign.
+   (`[[source: ottosson-oklab]]`), not a route through XYZ. The cube root
+   keeps the sign.
 4. **OkLCh**: C = √(a² + b²), h = atan2(b, a) in degrees, mod 360.
-5. **Interpolation**: component-wise in Oklab, never in OkLCh.
-6. **Gamut mapping** (CSS Color 4 §14.2.2, binary search with local MINDE):
-   L ≥ 1 → white; L ≤ 0 → black; in gamut when every encoded channel is within
-   [−1e-6, 1 + 1e-6], then clamped to [0, 1]; otherwise search chroma with
-   JND 0.02 (deltaEOK) and epsilon 0.0001, returning the clipped color.
+5. **Interpolation** is component-wise in Oklab, never in OkLCh. Each
+   interpolated point is converted to OkLCh (step 4) and gamut-mapped
+   (step 6).
+6. **Gamut mapping** (`[[source: css-color-4]]` section 14.2.2): L ≥ 1 gives
+   white and L ≤ 0 black. A color is in gamut when every encoded channel lies
+   in [−1e-6, 1 + 1e-6] — in every test, including inside the search — and an
+   in-gamut result is clamped to [0, 1]. Otherwise, clip the color; if the
+   deltaEOK between the clipped color (converted back through steps 2–3) and
+   the original is below 0.02, return the clipped color. Otherwise follow the
+   CSS Color 4 pseudocode exactly: binary search on chroma from 0 to the
+   original chroma with the `min_inGamut` flag, JND 0.02, epsilon 0.0001, the
+   early return when JND − E < epsilon, and the last clipped color as the
+   result.
 7. **Hex out.** Each channel ⌊v·255 + 0.5⌋, clamped to 0 … 255, lowercase.
-8. **Levels**: t = |j| / s; t = 0 and t = 1 return the stored colors verbatim.
-9. **Bright rule**: T = 1 on a dark theme, 0 on a light one; bright lightness
-   = L + (T − L)/3 at the normal's hue and chroma, then steps 4, 6, 7.
-10. **base16 placement**: polarity is dark when `base00`'s Oklab L is below
-    `base05`'s. t = (L − L₀₀)/(L₀₇ − L₀₀) clamped to [0, 1] (0 if the span is
-    0); level j = ⌊10·t + 0.5⌋. With s = (j/10)/3: normal lightness
-    Lₙ = (L − T·s)/(1 − s) clamped to [0, 1], bright Lₙ + (T − Lₙ)/3, both at
-    the given color's hue and chroma, steps 4, 6, 7; at j = 0 the normal is
-    the given color, at j = 10 the bright is. The guard compares the built
-    normal's hex with `background` by WCAG 2.1 contrast.
+8. **Levels**: t = |j| / *s*; t = 0 and t = 1 return the stored colors
+   verbatim.
+9. **Bright rule**: T = 1 on a dark palette, 0 on a light one (section 3).
+   The bright's lightness is L + (T − L)/3 at the normal's hue and chroma,
+   then steps 6 and 7.
+10. **base16 placement**: polarity by section 3 (`base00` against `base05`).
+    t = (L − L₀₀)/(L₀₇ − L₀₀), clamped to [0, 1], or 0 when L₀₇ = L₀₀; level
+    j = ⌊10·t + 0.5⌋. With k = (j/10)/3, the normal's lightness is
+    Lₙ = (L − T·k)/(1 − k), clamped to [0, 1], and the bright's
+    Lₙ + (T − Lₙ)/3, both from these floats at the given color's hue and
+    chroma, then steps 6 and 7. At j = 0 the normal is the given color; at
+    j = 10 the bright is. Guard: while j > 0 and the built normal's hex is
+    below 4.5:1 on `background`, j ← j − 1 and both ends are rebuilt. The
+    reported level is the final j.
 11. **Contrast**: WCAG 2.1 relative luminance 0.2126 R + 0.7152 G + 0.0722 B
-    over decoded channels; ratio (L₁ + 0.05)/(L₂ + 0.05).
-12. **Correction** (section 6): the far extreme T is 1 when `background`'s
-    Oklab L is below 0.5, else 0. Bisect f in [0, 1], moving lightness to
-    L + (T − L)·f at the color's hue and chroma (steps 4, 6, 7), until
-    hi − lo ≤ 1e-4, keeping the smallest f whose hex reaches the bar; the
-    result is the hex at hi. Slots are corrected in ANSI order, then brights
-    re-derived (step 9) where not more prominent in both lightness and
-    contrast.
+    over decoded channels; ratio (L₁ + 0.05)/(L₂ + 0.05) with L₁ the larger.
+    A color reaches a bar when its unrounded ratio is ≥ the bar.
+12. **Correction** (section 6): a color that reaches its bar is returned
+    unchanged. Otherwise, with T as in step 9: lo = 0, hi = 1; while
+    hi − lo > 1e-4: mid = (lo + hi)/2; if the color at lightness
+    L + (T − L)·mid (its hue and chroma, steps 6–7) reaches the bar, hi = mid,
+    else lo = mid. The result is the color at hi. Slots are corrected in ANSI
+    order. Then, for n = 1 … 7, if the bright is not both further from
+    `background` than the corrected normal in lightness (in the direction of
+    T) and higher in contrast, it is replaced by the bright rule (step 9)
+    applied to the corrected normal; a replaced bright is not corrected again.
+13. **Distinguishable pairs**: every pair of `danger`, `success`, `warning`,
+    `link`, `highlight`, `active`, `foreground` in ANSI order (lower first),
+    then each of ANSI 1 … 7 with its bright. A pair is reported when the
+    deltaEOK of the two hex colors is below 0.04.
+14. **Animation**: a pulse is levels 0 … *s* … 1 and a blink −*s* … *s* …
+    −(*s* − 1), one level per frame (section 7).

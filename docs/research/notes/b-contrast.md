@@ -20,22 +20,21 @@ pair and for every role, normal and bright, on the background
 message is text), so it is held to the text bar, not the 3:1 bar for UI
 components.
 
-**`background-bright` is held to 3:1.** It carries comments and subtle text,
-so it has a bar, set at WCAG's 3:1 for large text and UI rather than 4.5:1,
-so it stays clearly below the foreground.
+**`background-bright` has a 3:1 bar.** It carries comments and subtle text,
+so it has a bar, set at WCAG's 3:1 for large text and user-interface
+components rather than 4.5:1, so it stays clearly below the foreground.
 
 **Shortfalls are corrected at runtime, not in the theme.** A consumer accepts
 a palette as is (with warnings) or moves each short color just far enough
-away from the background, keeping hue and chroma (spec section 6).
+away from the background, keeping hue and chroma ([spec section 6](../../design-system.md#6-legibility)).
 
-**Tints are exempt.** Levels below 0 run from the background to the color and
-are below the text bar by design; the spec restricts them to fills, never
-text, so the audit holds only the 16 stored colors to 4.5:1.
+**Tints have no bar.** Levels below 0 are fills, not text, so only the 16
+stored colors are held to their bars.
 
 **"Bright" is judged by both measures.** A bright end must be further from the
 background than its normal in Oklab lightness *and* have a higher WCAG ratio.
-The first is the perceptual claim; the second keeps it honest where Oklab
-lightness and luminance disagree at the same lightness across hues.
+The first is the perceptual measure; the second covers cases where Oklab
+lightness and luminance disagree across hues.
 
 ## Why not only Oklab lightness
 

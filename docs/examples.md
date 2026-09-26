@@ -35,9 +35,10 @@ implementation to test against.
 | +9 | `#fe8c81` | L 0.761 · C 0.140 · h 26.6° | 7.15:1 |
 | +10 (danger-bright) | `#ff9085` | L 0.770 · C 0.136 · h 26.6° | 7.38:1 |
 
-Below 0 the levels run from the background to the normal color in equal Oklab
-steps: tints for fills and the dark half of a blink. They are below the 4.5:1
-text bar by design. Above 0 they run from normal to bright: emphasis.
+Below 0 the levels run from the color toward the background in equal Oklab
+steps: tints for fills and the dark half of a blink. Their contrast is not
+guaranteed, so they are not text colors. Above 0 they run from the color to its
+bright: emphasis.
 
 ## 2. Pulse and blink
 
@@ -88,11 +89,12 @@ chroma, its lightness moved a third of the way to white (dark) or black (light).
 ## 6. Importing base16
 
 tinted-theming's example palette from the base16 styling guide. Each base16
-slot goes to the vogix slot of its ANSI number. A role's one base16 color may
-sit anywhere from 0 to +10 on its scale: its lightness, measured along the
-palette's greys `base00` → `base07`, gives its level, and both ends are built
-so that level is the given color — moved toward 0 if the normal would fall
-below 4.5:1 (here `danger`, whose own color is already below it).
+slot with an ANSI number 0–15 goes to the vogix slot of that number. A role's
+one base16 color is placed from 0 to +10 on its scale by its lightness along
+`base00` → `base07`, and both ends are built through it; the level moves toward
+0 while the built normal would fall below 4.5:1.
+
+The guard moved `danger` from +5 to +0 and `highlight` from +6 to +1.
 
 | ANSI | vogix | base16 | given at level | normal | bright |
 |---|---|---|---|---|---|
@@ -105,5 +107,4 @@ below 4.5:1 (here `danger`, whose own color is already below it).
 | 6/14 | active | `base0C` `#56b6c2` | +6 | `#3ea0ac` | `#66c5d1` |
 | 7/15 | foreground | `base05` `#abb2bf` | — | `#abb2bf` | `#ffffff` |
 
-`base01`, `base02`, `base04`, `base06` are computed levels at runtime;
-`base09` and `base0F` have no vogix slot.
+`base01`, `base02`, `base04`, `base06`, `base09` and `base0F` have no vogix slot.

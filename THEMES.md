@@ -1,7 +1,5 @@
 # Vogix Theme Gallery
 
-> Functional colors for minimalist minds.
-
 This catalog showcases all native vogix themes by aesthetic category. Each preview shows the eight scales from −10 (the background) through 0 (the theme's normal color, ANSI n) to +10 (its bright, ANSI n+8), night on the left and day on the right.
 
 ## Natural Themes
@@ -28,7 +26,7 @@ Refreshing forest-inspired palette with vibrant emerald tones and complementary 
 
 ### Nordic
 
-A Scandinavian-inspired theme with slate blues and cool grays, with arctic blues for success states, inverting traditional color associations.
+A Scandinavian-inspired theme with slate blues and cool greys, and arctic teal for success states.
 
 <img src="assets/vogix_nordic.svg" width="100%" alt="Nordic Theme">
 
@@ -52,19 +50,19 @@ A deep sea-inspired theme with abyssal blues transitioning to bioluminescent whi
 
 ### Arctic Aurora
 
-A northern lights-inspired theme with polar night blues transitioning to aurora-lit snow, featuring aurora green for errors and deep polar night blue for success states, intentionally inverting traditional color associations to mirror the ethereal quality of the northern skies.
+A northern lights-inspired theme with polar night blues transitioning to aurora-lit snow, featuring aurora green for errors and deep polar night blue for success states, reversing the conventional red and green.
 
 <img src="assets/vogix_arctic_aurora.svg" width="100%" alt="Arctic Aurora Theme">
 
 ### Volcanic
 
-A geologically-inspired theme with greys from obsidian black to volcanic ash, featuring magma red for errors, sulfur yellow for warnings, mineral blue for success states, and geothermal steam blue for links.
+A geologically-inspired theme with greys from obsidian black to volcanic ash, featuring magma red for errors, sulfur orange for warnings, mineral blue for success states, and geothermal steam blue for links.
 
 <img src="assets/vogix_volcanic.svg" width="100%" alt="Volcanic Theme">
 
 ### Crystal Cave
 
-A gemstone-inspired theme with greys from deep cave shadows to crystalline white, featuring amethyst purple for errors, citrine amber for warnings, aquamarine blue-green for success states, and rose quartz pink for links, creating a magical subterranean atmosphere rich with mineral brilliance.
+A gemstone-inspired theme with greys from deep cave shadows to crystalline white, featuring amethyst purple for errors, citrine amber for warnings, aquamarine blue-green for success states, and rose quartz pink for links.
 
 <img src="assets/vogix_crystal_cave.svg" width="100%" alt="Crystal Cave Theme">
 
@@ -76,7 +74,7 @@ Dark stained walnut (Juglans nigra): warm wood-grain greys from near-black oiled
 
 ### Yoga
 
-The default theme — the same sumi-ink warm-grey calligraphy neutrals as Aikido, but dressed in conventional Western functional colors (success green, danger red).
+The default theme — sumi-ink warm greys nearly identical to Aikido's, but dressed in conventional Western functional colors (success green, danger red).
 
 <img src="assets/vogix_yoga.svg" width="100%" alt="Yoga Theme">
 
@@ -86,7 +84,7 @@ Hacker themes evoke the aesthetic of classic computer terminals and cyberpunk in
 
 ### Matrix
 
-A classic hacker aesthetic with phosphor green on deep black, featuring bright system indicators that mimic old CRT terminal displays with a subtle glow effect.
+A classic hacker aesthetic with phosphor green on deep black, featuring bright system indicators reminiscent of CRT terminal displays.
 
 <img src="assets/vogix_matrix.svg" width="100%" alt="Matrix Theme">
 
@@ -110,7 +108,7 @@ A spectral cool blue-slate theme — a desaturated vapor void resolving into pal
 
 ### Amber
 
-Authentic P3 amber CRT phosphor (~590 nm) glowing on near-black tube glass — the long-persistence amber of DEC VT220 and ADM-3A terminals. One warm amber family; emphasis by brightness, never alien chroma.
+Authentic P3 amber CRT phosphor (~590 nm) glowing on near-black tube glass — the long-persistence amber of DEC VT220 and ADM-3A terminals. Warm amber greys and accents; danger stays red.
 
 <img src="assets/vogix_amber.svg" width="100%" alt="Amber Theme">
 
@@ -144,7 +142,7 @@ A cool, professional palette with azure tones and high-contrast functional indic
 
 ### Purple
 
-Rich violet hues create a regal atmosphere with carefully selected complementary accent colors.
+Violet greys with complementary accents.
 
 <img src="assets/vogix_purple.svg" width="100%" alt="Purple Theme">
 
@@ -160,7 +158,7 @@ Vintage themes evoke nostalgia through color combinations inspired by past desig
 
 ### Orange
 
-Warm amber and tangerine tones create a sunset-like ambiance with carefully balanced functional colors.
+Warm amber and tangerine greys with conventional functional colors.
 
 <img src="assets/vogix_orange.svg" width="100%" alt="Orange Theme">
 

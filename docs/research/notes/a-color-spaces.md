@@ -40,7 +40,7 @@ placing a base16 color, gamut mapping (`[[source: css-color-4]]` defines
 | linear sRGB | Physically correct mixing, perceptually uneven lightness steps. |
 | HSL / HSV | Not perceptual: equal L in HSL differs wildly in perceived lightness across hues. |
 | CIELAB / LCH | Works, but Oklab fixes CIELAB's hue non-linearity in blues, which Ottosson documents, and is simpler to implement. |
-| HCT (Material) | Excellent (note E), but built on CAM16, far heavier to implement in every consumer, for a gain that matters at design time rather than for interpolating between two already-chosen colors. |
+| HCT (Material) | Suitable (note E), but built on CAM16, far heavier to implement in every consumer, for a gain that matters at design time rather than for interpolating between two already-chosen colors. |
 
 ## Claims relied on
 
