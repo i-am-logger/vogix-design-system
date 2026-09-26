@@ -81,5 +81,8 @@ if:** vogix2 grows levels beyond `background`, away from `background-bright`
 **The owner's call:** a theme file holds exactly the 16 ANSI slots. base16's
 `base01`, `base02`, `base04`, `base06` (and vogix16's surface, selection,
 border, heading) are levels of the grey scales computed at runtime, not stored.
-**Open:** how the grey levels are laid out — one scale per ANSI pair, or 8
-levels per slot.
+**The owner's call on layout:** each ANSI pair (normal n, bright n+8) is one
+scale of N levels — D3 — for the two grey pairs as for the six roles. So
+`base01`/`base02` are levels of background → background-bright and `base06`
+a level of foreground → foreground-bright; `base04` sits between the two grey
+pairs, on neither scale.
