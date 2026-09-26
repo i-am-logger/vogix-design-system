@@ -139,8 +139,12 @@ lightness measured along that span, clamped, gives its level k of N. Both
 ends are then built — same hue and chroma, under the bright rule of section 5
 — so that level k is the given color.
 
-`base01`, `base02`, `base04`, `base06`, `base09`, `base0F` (and base24's
-`base10`, `base11`) have no ANSI number and no vogix2 slot.
+`base01`, `base02`, `base04` and `base06` are greys between the ANSI greys;
+vogix2 does not store them — they are computed levels of the grey scales at
+runtime. `base09` and `base0F` have no ANSI number and are dropped.
+base24's `base10` and `base11` ("Darker Background", "The Darkest
+Background") are dropped too: base24's own guide falls both back to `base00`
+and gives them no terminal color, and `base00` stays the background.
 
 ## 8. Using the colors
 

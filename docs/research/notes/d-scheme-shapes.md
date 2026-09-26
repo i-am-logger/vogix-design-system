@@ -52,7 +52,11 @@ base24 adds `base10`/`base11` (darker backgrounds) and `base12`–`base17`, the
 bright red, yellow, green, cyan, blue and magenta (`[[source: base24-styling]]`,
 the table mapping each to its base16 counterpart). tinted-shell assigns them to
 ANSI 9–14 (`[[source: tinted-shell-base24]]`, lines 16–23). So base24 gives
-both ends of every scale and nothing is derived. `base10`/`base11` have no
+both ends of every scale and nothing is derived. `base10`/`base11` —
+"Darker Background" and "The Darkest Background", "darker than `base00`" on a
+dark theme, with no ANSI number and a fallback to `base00`
+(`[[source: base24-styling]]`) — are dropped: `base00` stays the background,
+as tinted-shell's ANSI 0 (`[[source: tinted-shell-base24]]`). They have no
 vogix2 slot.
 
 ## What does not map

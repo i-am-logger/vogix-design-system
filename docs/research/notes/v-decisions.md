@@ -67,3 +67,19 @@ about one JND of a background or foreground level on almost every theme;
 `base04` (border) does not — it sits between the two grey scales, about five
 JND from the nearest level (`scripts/convert-vogix16.py --report` on the
 vogix16 files). **Open:** whether border needs a home.
+
+### D9. base24's `base10` and `base11` are dropped
+
+base24 calls them "Darker Background" and "The Darkest Background", darker
+than `base00`, with no ANSI number, and falls both back to `base00`. **The
+owner's call:** drop them on import; `base00` stays `background`. **Reverses
+if:** vogix2 grows levels beyond `background`, away from `background-bright`
+(darker surfaces than the main background).
+
+### D10. Theme files hold 16 colors; in-between greys are computed
+
+**The owner's call:** a theme file holds exactly the 16 ANSI slots. base16's
+`base01`, `base02`, `base04`, `base06` (and vogix16's surface, selection,
+border, heading) are levels of the grey scales computed at runtime, not stored.
+**Open:** how the grey levels are laid out — one scale per ANSI pair, or 8
+levels per slot.
