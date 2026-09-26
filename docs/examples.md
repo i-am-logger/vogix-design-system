@@ -43,13 +43,13 @@ text bar by design. Above 0 they run from normal to bright: emphasis.
 
 Animations step through the levels, one level per frame.
 
-**Pulse** — 0 → +10 → 0, 21 frames:
+**Pulse** — one loop period, 0 → +10 → +1, 20 frames (the next period starts at 0):
 
-`#f0635a` `#f2685e` `#f36c63` `#f57167` `#f6766b` `#f87a70` `#f97f74` `#fb8378` `#fc877c` `#fe8c81` `#ff9085` `#fe8c81` `#fc877c` `#fb8378` `#f97f74` `#f87a70` `#f6766b` `#f57167` `#f36c63` `#f2685e` `#f0635a`
+`#f0635a` `#f2685e` `#f36c63` `#f57167` `#f6766b` `#f87a70` `#f97f74` `#fb8378` `#fc877c` `#fe8c81` `#ff9085` `#fe8c81` `#fc877c` `#fb8378` `#f97f74` `#f87a70` `#f6766b` `#f57167` `#f36c63` `#f2685e`
 
-**Blink** — −10 → +10 → −10, 41 frames:
+**Blink** — one loop period, −10 → +10 → −9, 40 frames:
 
-`#232020` `#352726` `#482e2c` `#5b3532` `#6f3c37` `#84433d` `#984943` `#ae5049` `#c3564e` `#d95d54` `#f0635a` `#f2685e` `#f36c63` `#f57167` `#f6766b` `#f87a70` `#f97f74` `#fb8378` `#fc877c` `#fe8c81` `#ff9085` `#fe8c81` `#fc877c` `#fb8378` `#f97f74` `#f87a70` `#f6766b` `#f57167` `#f36c63` `#f2685e` `#f0635a` `#d95d54` `#c3564e` `#ae5049` `#984943` `#84433d` `#6f3c37` `#5b3532` `#482e2c` `#352726` `#232020`
+`#232020` `#352726` `#482e2c` `#5b3532` `#6f3c37` `#84433d` `#984943` `#ae5049` `#c3564e` `#d95d54` `#f0635a` `#f2685e` `#f36c63` `#f57167` `#f6766b` `#f87a70` `#f97f74` `#fb8378` `#fc877c` `#fe8c81` `#ff9085` `#fe8c81` `#fc877c` `#fb8378` `#f97f74` `#f87a70` `#f6766b` `#f57167` `#f36c63` `#f2685e` `#f0635a` `#d95d54` `#c3564e` `#ae5049` `#984943` `#84433d` `#6f3c37` `#5b3532` `#482e2c` `#352726`
 
 ## 3. Fewer steps: the same scale with steps = 5
 

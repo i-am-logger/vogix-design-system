@@ -4,8 +4,8 @@
 
 ## Why this note exists
 
-vogix2 promises that every slot a theme ships is legible on its background,
-and that "bright" means *more* prominent, never less. Both need a measure.
+vogix2 promises that every color meant for text is legible on the
+background, and that "bright" means *more* prominent, never less. Both need a measure.
 
 ## What vogix2 takes
 

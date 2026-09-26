@@ -4,8 +4,8 @@
 
 ## Why this note exists
 
-A vogix2 scale is a set of colors *between* a role's normal and bright ends.
-"Between" needs a space in which a straight line looks like an even
+A vogix2 scale is a set of colors on the lines from a color toward the
+background and toward its bright. "On the line" needs a space in which a straight line looks like an even
 progression to a person. This note records which space, and why not the
 alternatives.
 

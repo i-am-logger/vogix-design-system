@@ -7,7 +7,12 @@ each file:
   - has polarity "dark" (night) or "light" (day)
   - has a [colors] table with exactly the 16 vogix2 slots, each "#rrggbb"
 
-Colour quality (contrast, ordering) is audit-themes.py's job.
+and the hand-written listings agree with the theme directories:
+  - no top-level directory other than the non-theme ones below
+  - README.md states the theme count and lists every theme in its table
+  - THEMES.md shows every theme's preview
+
+Colour quality (contrast, ordering, polarity) is audit-themes.py's job.
 """
 
 import re
@@ -16,6 +21,7 @@ import sys
 import vogix2 as v
 
 HEX = re.compile(r"^#[0-9a-f]{6}$")
+NON_THEMES = {"assets", "docs", "scripts"}
 
 
 def check(path, polarity):
@@ -41,9 +47,33 @@ def check(path, polarity):
     return errors
 
 
+def listings(names):
+    errors = []
+    dirs = {p.name for p in v.ROOT.iterdir() if p.is_dir() and not p.name.startswith(".")}
+    for d in sorted(dirs - NON_THEMES - set(names)):
+        errors.append(f"top-level directory {d}/ is neither a theme nor a known non-theme directory")
+    readme = (v.ROOT / "README.md").read_text()
+    if f"{len(names)} themes" not in readme or f"all {len(names)} in" not in readme:
+        errors.append(f"README.md does not state the theme count ({len(names)}) in both places")
+    rows = [line for line in readme.splitlines() if line.startswith("| **")]
+    listed = [n.strip() for line in rows for n in line.split("|")[2].split(",")]
+    for n in sorted(set(names) - set(listed)):
+        errors.append(f"README.md's theme table does not list {n}")
+    for n in sorted(set(listed) - set(names)):
+        errors.append(f"README.md's theme table lists {n}, which is not a theme")
+    gallery = (v.ROOT / "THEMES.md").read_text()
+    for n in names:
+        if f"assets/vogix2_{n}.svg" not in gallery:
+            errors.append(f"THEMES.md does not show {n}")
+    return errors
+
+
 def main():
     dirs = v.theme_dirs()
     failed = 0
+    for e in listings([d.name for d in dirs]):
+        print(f"  FAIL {e}")
+        failed += 1
     for d in dirs:
         for variant, polarity in v.POLARITIES.items():
             path = d / f"{variant}.toml"

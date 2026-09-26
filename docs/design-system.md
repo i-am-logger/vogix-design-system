@@ -5,9 +5,10 @@
 <img src="../assets/vogix2_yoga.svg" width="100%" alt="The yoga theme: eight scales from −10 to +10, night and day">
 
 vogix2 is the design system behind [Vogix](https://github.com/i-am-logger/vogix).
-A theme is **16 colors, one per ANSI slot, named by role**. Between each
-role's normal color and its bright color, a consumer computes as many levels
-as it needs — 8, 16, 256 — with the same result everywhere.
+A theme is **16 colors, one per ANSI slot, named by role**. Every other color
+is computed from them: each of the 8 colors gets a scale running from the
+background, through the color, to its bright — the same result in every
+consumer.
 
 This page states the rules. [examples.md](examples.md) shows every rule
 applied with numbers, all computed by the reference implementation
@@ -65,8 +66,10 @@ All 16 slots are required: a theme states its colors.
 
 ## 4. Scales
 
-Each of the eight ANSI pairs is a **scale** with levels **−10 … 0 … +10**
-(10 steps per side by default; a consumer may choose another step count):
+Each of the 8 colors (ANSI 0–7) has a **scale** running through three stored
+colors — `background`, the color, and its bright (ANSI n+8) — with levels
+**−10 … 0 … +10**. 10 steps per side is the default; a consumer may choose
+another step count *s*, giving levels −*s* … +*s*.
 
 ```
 −10 ················· 0 ················· +10
@@ -74,11 +77,12 @@ background          normal (ANSI n)      bright (ANSI n+8)
      tints: fills, the dark half of a blink     emphasis
 ```
 
-- **Level 0** is the slot's normal color, **+10** its bright, **−10** the
-  theme's `background`. All three are the theme's own colors, exactly.
-- **Level j** between them is the point j/10 along the straight line from
-  normal toward bright (j > 0) or toward background (j < 0), in **Oklab**,
-  converted to sRGB, gamut-mapped, and rounded to `#rrggbb`.
+- **Level 0** is the color, **+*s*** its bright, **−*s*** the theme's
+  `background`. All three are the theme's own colors, exactly.
+- **Level j** is the point |j|/*s* along the straight line from the color
+  toward its bright (j > 0) or toward the background (j < 0), in **Oklab**,
+  converted to sRGB, gamut-mapped, and rounded to `#rrggbb`
+  ([section 9](#9-exact-computation) gives every detail).
 - For the background scale itself the lower half is the background.
 - Levels below 0 are **tints**, below the text contrast bar by design: use them
   for fills (a diff line's background, a tinted selection, an error banner),
@@ -98,27 +102,28 @@ Why these choices:
 ### Animation
 
 Animations step through the levels, one level per frame, so every theme
-animates identically:
+animates identically. Each is defined as one loop period; played on repeat it
+is seamless:
 
-- **pulse**: 0 → +10 → 0 (21 frames) — the text stays readable and glows;
-- **blink**: −10 → +10 → −10 (41 frames) — the text fades into the background
-  and flares to bright.
+- **pulse**: 0, +1 … +10 … +1 (20 frames) — the text stays readable and glows;
+- **blink**: −10 … 0 … +10 … −9 (40 frames) — the text fades into the
+  background and flares to bright.
 
-At 60 frames per second a pulse takes about a third of a second and a blink
-about two thirds. Keep repeating blinks at three per second or fewer
+At 60 frames per second a pulse period is a third of a second and a blink
+period two thirds. Keep repeating blinks at three per second or fewer
 (WCAG 2.1 success criterion 2.3.1).
 
 ### Size of a palette
 
-A theme file stores 16 colors. Each of the 8 normal colors (ANSI 0–7) has
-20 levels around it — −10 … −1 below, +1 … +10 above, where +10 is its
-bright (ANSI 8–15):
+A theme file stores 16 colors. Each of the 8 colors (ANSI 0–7) has 20 levels
+around it — −10 … −1 below, +1 … +10 above, where +10 is its bright
+(ANSI 8–15) — so 21 colors per scale counting the color itself:
 
 | input | colors in the input | used as vogix2 slots | slots computed | levels per color | total vogix2 colors |
 |---|---|---|---|---|---|
 | vogix2 theme | 16 | 16 | 0 | 20 | **168** |
-| ANSI | 16 | 16 | 0 | 20 | **168** |
-| base16 | 16 | 10 | 6 (the brights) | 20 | **168** |
+| ansi16 | 16 | 16 | 0 | 20 | **168** |
+| base16 | 16 | 4 greys + roles placed at 0 | the 6 brights + the normal of every role placed above 0 | 20 | **168** |
 | base24 | 24 | 16 | 0 | 20 | **168** |
 
 168 = 8 colors × 21 (the color and its 20 levels). Every color's −10 is the
@@ -133,8 +138,7 @@ and in WCAG contrast.
 
 When an importer must derive a missing end, it keeps the color's Oklab hue
 and chroma and moves its lightness **one third of the remaining way** to white
-(dark) or black (light), then gamut-maps. The inverse gives a normal end from
-a bright one.
+(dark) or black (light), then gamut-maps (which may lower its chroma).
 
 ## 6. Legibility
 
@@ -165,12 +169,12 @@ blue → link, magenta → highlight, cyan → active.
 | 6 | active | color06 | base0C | base0C |
 | 7 | foreground | color07 | base05 | base05 |
 | 8 | background-bright | color08 | base03 | base03 |
-| 9 | danger-bright | color09 | *placed* | base12 |
-| 10 | success-bright | color10 | *placed* | base14 |
-| 11 | warning-bright | color11 | *placed* | base13 |
-| 12 | link-bright | color12 | *placed* | base16 |
-| 13 | highlight-bright | color13 | *placed* | base17 |
-| 14 | active-bright | color14 | *placed* | base15 |
+| 9 | danger-bright | color09 | *built* | base12 |
+| 10 | success-bright | color10 | *built* | base14 |
+| 11 | warning-bright | color11 | *built* | base13 |
+| 12 | link-bright | color12 | *built* | base16 |
+| 13 | highlight-bright | color13 | *built* | base17 |
+| 14 | active-bright | color14 | *built* | base15 |
 | 15 | foreground-bright | color15 | base07 | base07 |
 
 **ansi16 and base24** give both ends of every scale; nothing is computed.
@@ -181,9 +185,12 @@ places it:
 
 1. The palette's eight greys, `base00` → `base07`, are its lightness ruler.
    The role color's Oklab lightness measured along that span, clamped, gives
-   its level, 0 to +10.
-2. Both ends are built — same hue and chroma, under the bright rule of
-   section 5 — so that level is the given color.
+   its level, 0 to +10. Placement is always in tenths, whatever step count a
+   consumer renders, so a base16 theme imports to one set of 16 colors.
+2. Both ends are built — the given color's hue and chroma, under the bright
+   rule of section 5, gamut-mapped — so that level is the given color. The
+   rows marked *built* above, and the normal of any role placed above 0, are
+   computed; the given color itself is kept exactly.
 3. **Guard:** the normal is text, so if that would leave the normal below
    4.5:1 on the background, the level moves toward 0 until it passes, or
    reaches 0, where the given color is the normal itself.
@@ -209,3 +216,36 @@ directly use role names and levels, for example:
   types stay in the foreground scale.
 - **alerts** — an error that needs attention pulses `danger`; one that needs
   action now blinks it.
+
+## 9. Exact computation
+
+An implementation must reproduce `docs/conformance/vectors.json` exactly
+(hex values exactly, floats to within 1e-6). Everything that affects a hex
+value:
+
+1. **Hex in.** `#rrggbb` → each channel / 255.
+2. **sRGB ⇄ linear.** Decode: c / 12.92 if c ≤ 0.04045, else
+   ((c + 0.055) / 1.055)^2.4. Encode: 12.92·c if c ≤ 0.0031308, else
+   1.055·c^(1/2.4) − 0.055 (sign preserved for negative values).
+3. **Linear sRGB ⇄ Oklab** with Ottosson's linear-sRGB matrices
+   ([note A](research/notes/a-color-spaces.md)), not a route through XYZ. The
+   cube root keeps the sign.
+4. **OkLCh**: C = √(a² + b²), h = atan2(b, a) in degrees, mod 360.
+5. **Interpolation**: component-wise in Oklab, never in OkLCh.
+6. **Gamut mapping** (CSS Color 4 §14.2.2, binary search with local MINDE):
+   L ≥ 1 → white; L ≤ 0 → black; in gamut when every encoded channel is within
+   [−1e-6, 1 + 1e-6], then clamped to [0, 1]; otherwise search chroma with
+   JND 0.02 (deltaEOK) and epsilon 0.0001, returning the clipped color.
+7. **Hex out.** Each channel ⌊v·255 + 0.5⌋, clamped to 0 … 255, lowercase.
+8. **Levels**: t = |j| / s; t = 0 and t = 1 return the stored colors verbatim.
+9. **Bright rule**: T = 1 on a dark theme, 0 on a light one; bright lightness
+   = L + (T − L)/3 at the normal's hue and chroma, then steps 4, 6, 7.
+10. **base16 placement**: polarity is dark when `base00`'s Oklab L is below
+    `base05`'s. t = (L − L₀₀)/(L₀₇ − L₀₀) clamped to [0, 1] (0 if the span is
+    0); level j = ⌊10·t + 0.5⌋. With s = (j/10)/3: normal lightness
+    Lₙ = (L − T·s)/(1 − s) clamped to [0, 1], bright Lₙ + (T − Lₙ)/3, both at
+    the given color's hue and chroma, steps 4, 6, 7; at j = 0 the normal is
+    the given color, at j = 10 the bright is. The guard compares the built
+    normal's hex with `background` by WCAG 2.1 contrast.
+11. **Contrast**: WCAG 2.1 relative luminance 0.2126 R + 0.7152 G + 0.0722 B
+    over decoded channels; ratio (L₁ + 0.05)/(L₂ + 0.05).

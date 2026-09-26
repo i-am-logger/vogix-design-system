@@ -89,42 +89,26 @@ class Contrast(unittest.TestCase):
         self.assertEqual(v.contrast("#f0635a", "#232020"), v.contrast("#232020", "#f0635a"))
 
 
-class Segment(unittest.TestCase):
+class Mix(unittest.TestCase):
     ENDS = [("#f0635a", "#ffb3a8"), ("#232020", "#51463e"), ("#6cc06c", "#257033"), ("#000000", "#ffffff")]
 
     def test_ends_are_the_given_colors(self):
-        for n in (2, 3, 8, 11, 256):
-            for a, b in self.ENDS:
-                s = v.segment(a, b, n)
-                self.assertEqual(len(s), n)
-                self.assertEqual((s[0], s[-1]), (a, b))
+        for a, b in self.ENDS:
+            self.assertEqual((v.mix(a, b, 0), v.mix(a, b, 1)), (a, b))
 
     def test_lightness_is_monotonic(self):
-        for n in (8, 11, 256):
-            for a, b in self.ENDS:
-                ls = [v.hex_to_oklab(h)[0] for h in v.segment(a, b, n)]
-                rising = ls[-1] >= ls[0]
-                for x, y in zip(ls, ls[1:]):
-                    # 8-bit rounding may repeat a point; it may not reverse by
-                    # more than the rounding of one channel step.
-                    self.assertTrue((y >= x - 2e-3) if rising else (y <= x + 2e-3), (a, b, n, x, y))
+        for a, b in self.ENDS:
+            ls = [v.hex_to_oklab(v.mix(a, b, i / 255))[0] for i in range(256)]
+            rising = ls[-1] >= ls[0]
+            for x, y in zip(ls, ls[1:]):
+                # 8-bit rounding may repeat a point; it may not reverse by more
+                # than the rounding of one channel step.
+                self.assertTrue((y >= x - 2e-3) if rising else (y <= x + 2e-3), (a, b, x, y))
 
-    def test_coarser_is_a_sample_of_finer(self):
-        a, b = self.ENDS[0]
-        self.assertEqual(v.segment(a, b, 6), v.segment(a, b, 11)[::2])
-
-    def test_place_finds_its_own_points(self):
-        a, b = self.ENDS[0]
-        for n in (8, 11):
-            for k, h in enumerate(v.segment(a, b, n), start=1):
-                got, de = v.place(h, a, b, n)
-                self.assertEqual(got, k)
-                self.assertLess(de, 1e-9)
-
-    def test_between_rejects_out_of_range(self):
-        for k, n in ((0, 8), (9, 8), (1, 1)):
+    def test_rejects_t_outside_the_line(self):
+        for t in (-0.1, 1.1):
             with self.assertRaises(ValueError):
-                v.between("#000000", "#ffffff", k, n)
+                v.mix("#000000", "#ffffff", t)
 
 
 class Scale(unittest.TestCase):
@@ -162,16 +146,19 @@ class Scale(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.level(self.YOGA, "danger", j, steps)
 
-    def test_pulse_and_blink_frames(self):
+    def test_pulse_and_blink_are_seamless_loop_periods(self):
         c = self.YOGA
         p = v.pulse(c, "danger")
-        self.assertEqual(len(p), 21)
-        self.assertEqual((p[0], p[10], p[-1]), (c["danger"], c["danger-bright"], c["danger"]))
+        self.assertEqual(len(p), 20)
+        self.assertEqual((p[0], p[10], p[-1]), (c["danger"], c["danger-bright"], v.level(c, "danger", 1)))
         b = v.blink(c, "danger")
-        self.assertEqual(len(b), 41)
-        self.assertEqual(
-            (b[0], b[10], b[20], b[-1]), (c["background"], c["danger"], c["danger-bright"], c["background"])
-        )
+        self.assertEqual(len(b), 40)
+        self.assertEqual((b[0], b[10], b[20]), (c["background"], c["danger"], c["danger-bright"]))
+        self.assertEqual(b[-1], v.level(c, "danger", -9))
+
+    def test_steps_sample_the_same_lines(self):
+        c = self.YOGA
+        self.assertEqual(v.scale(c, "danger", 5), v.scale(c, "danger", 10)[::2])
 
 
 class DeriveBright(unittest.TestCase):
@@ -245,9 +232,12 @@ class Import(unittest.TestCase):
 
     def test_ends_through_generalises_derive_bright(self):
         for h, pol in (("#e06c75", "dark"), ("#b32a26", "light")):
-            self.assertEqual(v.ends_through(h, 1, 8, pol), (h, v.derive_bright(h, pol)))
-            normal, bright = v.ends_through(h, 8, 8, pol)
-            self.assertEqual(bright, h)
+            self.assertEqual(v.ends_through(h, 0, pol), (h, v.derive_bright(h, pol)))
+            self.assertEqual(v.ends_through(h, 1, pol)[1], h)
+
+    def test_base16_import_is_independent_of_render_steps(self):
+        # Placement always resolves to tenths; there is no step parameter.
+        self.assertEqual(v.import_base16.__code__.co_argcount, 1)
 
     def test_base24_and_ansi16_derive_nothing(self):
         b24 = dict(self.BASE16, base10="#21252b", base11="#181a1f", base12="#ff7b86", base13="#efb074",

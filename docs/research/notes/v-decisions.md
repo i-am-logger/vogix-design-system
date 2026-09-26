@@ -21,11 +21,11 @@ a real need no level of the eight scales meets.
 ### D3. A scale runs background (−10) → normal (0) → bright (+10)
 
 Each of the 8 colors has 10 steps on each side by default: toward the
-background (tints) and toward its bright (emphasis). Level j is j/10 along the
-Oklab line to the matching end, gamut-mapped. **Why:** the lower half gives
-tinted fills and the dark half of a blink; 10 per side names every visibly
-different tint below, steps finer than one JND above, and matches animation
-frames. **Reverses if:** apps need levels beyond bright or darker than the
+background (tints) and toward its bright (emphasis). Level j is |j|/10 along
+the Oklab line to the matching end, gamut-mapped. **Why:** the lower half
+gives tinted fills and the dark half of a blink; 10 steps per side is fine
+enough for smooth one-level-per-frame animation and coarse enough to name.
+**Reverses if:** apps need levels beyond bright or darker than the
 background.
 
 ### D4. A theme file holds exactly the 16 colors; everything else is computed
@@ -40,20 +40,22 @@ has to be hand-tuned per theme.
 ### D5. Bright is one third of the way to the polarity's extreme
 
 When a bright has to be derived (a base16 import), its lightness moves a third
-of the remaining way to white (dark theme) or black (light theme), keeping hue
-and chroma. **Why:** scale-free, never reaches the extreme, and always more
+of the remaining way to white (dark theme) or black (light theme), at the
+normal's hue and chroma, then gamut-mapped (which may lower the chroma). **Why:** scale-free, never reaches the extreme, and always more
 prominent against the background. **Reverses if:** derived brights
 consistently need correcting in one direction.
 
 ### D6. A base16 color is placed by the palette's greys, guarded by contrast
 
 base16 gives one color per role and does not say where on the scale it sits.
-The palette places it, anywhere from 0 to +10, by its lightness along its
-eight greys `base00` → `base07`; if that would leave the normal below 4.5:1,
-the level moves toward 0. Over the 303 base16 themes vogix vendors, the 1818
-role colors land at every level (719 at 0, the rest spread 1 … 10), and every
-normal the importer builds passes 4.5:1; the 625 that do not are at level 0,
-the theme's own color, already below 4.5:1.
+The palette places it, anywhere from 0 to +10 in tenths, by its lightness
+along its eight greys `base00` → `base07`; if that would leave the normal
+below 4.5:1, the level moves toward 0. **Why:** the palette's own greys are
+the only lightness reference base16 provides, and the guard keeps every
+normal the importer builds legible; a role whose own color is below 4.5:1
+stays at 0 as given. Placement is fixed at tenths so a base16 theme imports to
+one set of 16 colors whatever step count a consumer renders. **Reverses if:**
+imported scales systematically look wrong against their base16 source.
 
 ### D7. The runtime lives in vogix; this repo is the design system
 
@@ -67,11 +69,14 @@ wants the math as a library.
 
 base24 calls them "Darker Background" and "The Darkest Background", darker
 than `base00`, with no ANSI number, and falls both back to `base00`;
-`base00` stays `background`. **Reverses if:** vogix2 grows levels darker than
+`base00` stays `background`. **Why:** vogix2 has no level darker than the
+background. **Reverses if:** vogix2 grows levels darker than
 the background.
 
 ### D9. Animations step one level per frame
 
 Pulse is 0 → +10 → 0 and blink is −10 → +10 → −10, one level per frame, so an
-animation is the same fixed sequence of colors on every consumer. **Why:**
-deterministic and precomputable.
+animation is the same fixed sequence of colors on every consumer; each is
+defined as one seamless loop period (20 and 40 frames). **Why:** deterministic
+and precomputable. **Reverses if:** an animation needs easing or a length
+other than the level count.

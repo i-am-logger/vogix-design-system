@@ -8,6 +8,8 @@ Fails (exit 1) if any variant violates:
   - every role, normal and bright, on background meets 4.5:1
   - every bright is more prominent than its normal: further from the
     background in Oklab lightness, and higher WCAG contrast against it
+  - the file's declared polarity matches its colors (dark: the background is
+    darker than the foreground)
 
 Hue choice (success green or red, …) is editorial and NOT checked.
 Sources: `[[source: wcag21]]` (contrast), `[[source: ottosson-oklab]]` (lightness).
@@ -17,11 +19,13 @@ import sys
 
 import vogix2 as v
 
-AA_TEXT = 4.5
+AA_TEXT = v.AA_TEXT
 
 
-def audit(colors):
+def audit(colors, polarity=None):
     errors = []
+    if polarity is not None and v.polarity_of(colors["background"], colors["foreground"]) != polarity:
+        errors.append(f'declared polarity "{polarity}" does not match the colors')
     bg = colors["background"]
     L = {s: v.hex_to_oklab(colors[s])[0] for s in v.SLOTS}
     away = 1 if L["foreground"] > L["background"] else -1
@@ -51,7 +55,8 @@ def main():
     for d in v.theme_dirs():
         for variant in v.POLARITIES:
             count += 1
-            for e in audit(v.load(d / f"{variant}.toml")["colors"]):
+            t = v.load(d / f"{variant}.toml")
+            for e in audit(t["colors"], t.get("polarity")):
                 print(f"  FAIL {d.name}/{variant}.toml: {e}")
                 failed += 1
     if failed:

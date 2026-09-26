@@ -20,8 +20,8 @@ color once it is within one just-noticeable difference of the target —
 "one JND is an OkLCh difference of 0.02" with deltaEOK, epsilon 0.0001 (section
 14.2.1). Colors at lightness ≥ 1 map to white, ≤ 0 to black.
 
-Holding lightness is what a scale needs: levels are defined by lightness, so a
-mapped level stays at its level. Holding hue keeps a role recognisable. The
+Holding lightness is what a scale needs: a mapped level keeps the lightness
+of its point on the line, so the scale's lightness progression survives. Holding hue keeps a role recognisable. The
 local-MINDE acceptance is why a hue may turn by a few degrees at low chroma
 (the clipped color is within one JND of the target, not identical);
 `scripts/test_vogix2.py` bounds it.
@@ -31,5 +31,5 @@ local-MINDE acceptance is why a hue may turn by a few degrees at low chroma
 | method | why not |
 |---|---|
 | per-channel clipping | Shifts hue and lightness, sometimes visibly (Ottosson shows the failure: `[[source: ottosson-gamut-clipping]]`). |
-| Ottosson's analytic gamut clipping | Faster and elegant, but a second algorithm to implement in every consumer; CSS Color 4's is what browsers ship, so a theme renders the same in a CSS consumer. |
+| Ottosson's analytic gamut clipping | Faster and elegant, but a second algorithm to implement in every consumer; CSS Color 4's is specified step by step, so every consumer can reproduce it exactly. |
 | EdgeSeeker / ray trace (CSS Color 4 14.2.3–14.2.6) | Faster, table- or geometry-based; the binary search is the simplest to state normatively and to reproduce exactly. |

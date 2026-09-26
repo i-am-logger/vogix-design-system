@@ -183,47 +183,39 @@ def contrast(x, y):
 # ── the scale ─────────────────────────────────────────────────────────────────
 #
 # Every scale runs through three of the theme's colors: `background` at level
-# -STEPS, the slot's normal at level 0, its bright at level +STEPS. Levels below
-# 0 are tints (fills, backgrounds, the dark half of a blink); levels above 0 are
-# emphasis. STEPS is the consumer's choice; 10 is the default.
+# -steps, the color at level 0, its bright at level +steps. Levels below 0 are
+# tints (fills, the dark half of a blink); levels above 0 are emphasis. The
+# step count is the consumer's choice; 10 is the default.
 STEPS = 10
 
 
-def between(a, b, k, n):
-    """Point k (1..n) on the straight Oklab line from `a` (k = 1) to `b` (k = n).
+def mix(a, b, t):
+    """The point t (0..1) on the straight Oklab line from `a` to `b`, as hex.
 
-    The point (k-1)/(n-1) along the line, gamut-mapped to sRGB. The ends are
-    returned as given, so a scale always passes through the theme's own colors
-    exactly.
+    Gamut-mapped to sRGB. t = 0 and t = 1 return `a` and `b` exactly, so a
+    scale always passes through the theme's own colors.
     """
-    if n < 2 or not 1 <= k <= n:
-        raise ValueError(f"point {k} of {n}")
-    if k == 1:
+    if not 0 <= t <= 1:
+        raise ValueError(f"t = {t} is outside 0..1")
+    if t == 0:
         return a.lower()
-    if k == n:
+    if t == 1:
         return b.lower()
-    t = (k - 1) / (n - 1)
     x, y = hex_to_oklab(a), hex_to_oklab(b)
     return oklab_to_hex(tuple(p + (q - p) * t for p, q in zip(x, y)))
-
-
-def segment(a, b, n):
-    return [between(a, b, k, n) for k in range(1, n + 1)]
 
 
 def level(colors, name, j, steps=STEPS):
     """Level j (-steps..+steps) of scale `name` in a vogix2 palette.
 
-    -steps is `background`, 0 is `name`, +steps is `name-bright`; each half is
-    `steps` equal Oklab steps. For the background scale the lower half is the
-    background itself.
+    Below 0: |j|/steps of the way from `name` toward `background`.
+    Above 0: j/steps of the way from `name` toward `name-bright`.
+    For the background scale the lower half is the background itself.
     """
     if steps < 1 or not -steps <= j <= steps:
         raise ValueError(f"level {j} of ±{steps}")
-    bg, normal, bright = colors["background"], colors[name], colors[f"{name}-bright"]
-    if j <= 0:
-        return between(bg, normal, j + steps + 1, steps + 1)
-    return between(normal, bright, j + 1, steps + 1)
+    toward = colors["background"] if j < 0 else colors[f"{name}-bright"]
+    return mix(colors[name], toward, abs(j) / steps)
 
 
 def scale(colors, name, steps=STEPS):
@@ -232,24 +224,18 @@ def scale(colors, name, steps=STEPS):
 
 
 def pulse(colors, name, steps=STEPS):
-    """One pulse as frames: normal -> bright -> normal (levels 0..+steps..0)."""
-    up = [level(colors, name, j, steps) for j in range(0, steps + 1)]
-    return up + up[-2::-1]
+    """One loop period of a pulse: levels 0, 1 .. +steps .. 1 (2 * steps frames).
+
+    Played on repeat it is seamless: the next period starts at 0 again.
+    """
+    return [level(colors, name, j, steps) for j in [*range(0, steps + 1), *range(steps - 1, 0, -1)]]
 
 
 def blink(colors, name, steps=STEPS):
-    """One blink as frames: -steps -> +steps -> -steps, through the normal."""
-    up = scale(colors, name, steps)
-    return up + up[-2::-1]
-
-
-def place(color, normal, bright, n):
-    """Where a foreign color sits on a normal -> bright segment of n points:
-    (point, deltaEOK to it), by Oklab lightness between the ends, clamped."""
-    lc, ln, lb = hex_to_oklab(color)[0], hex_to_oklab(normal)[0], hex_to_oklab(bright)[0]
-    t = 0.0 if lb == ln else min(1.0, max(0.0, (lc - ln) / (lb - ln)))
-    k = round(t * (n - 1)) + 1
-    return k, delta_eok(hex_to_oklab(color), hex_to_oklab(between(normal, bright, k, n)))
+    """One loop period of a blink: levels -steps .. +steps .. -steps+1
+    (4 * steps frames), passing through the color at 0 both ways."""
+    js = [*range(-steps, steps + 1), *range(steps - 1, -steps, -1)]
+    return [level(colors, name, j, steps) for j in js]
 
 
 BRIGHT_FRACTION = 1 / 3
@@ -269,22 +255,25 @@ def derive_bright(normal, polarity):
     return oklab_to_hex(oklch_to_oklab((L + (target - L) * BRIGHT_FRACTION, C, h)))
 
 
-def ends_through(color, k, n, polarity):
-    """The (normal, bright) of the scale on which `color` is level k of n.
+def ends_through(color, t, polarity):
+    """The (normal, bright) of the scale on which `color` sits at fraction t
+    (0..1) of the way from normal to bright.
 
-    Generalises `derive_bright` (k = 1: the color is the normal end). Every
-    scale follows the same bright rule, so a scale is fixed by its normal's
-    lightness Ln: its bright sits at Ln + (T - Ln)/3 (T = 1 dark, 0 light),
-    and level k at Ln + (T - Ln) * s with s = (k-1)/(n-1)/3. Solving that for
-    Ln puts level k on `color`'s lightness; hue and chroma are `color`'s.
+    Every derived scale follows the bright rule, so it is fixed by its
+    normal's lightness Ln: its bright is at Ln + (T - Ln)/3 (T = 1 on a dark
+    theme, 0 on a light one), and fraction t at Ln + (T - Ln) * s with
+    s = t/3. Solving for Ln puts fraction t on `color`'s lightness:
+    Ln = (L - T*s) / (1 - s), clamped to 0..1. Hue and chroma are `color`'s;
+    both ends are gamut-mapped. At t = 0 the normal is `color` itself; at
+    t = 1 the bright is.
     """
     L, C, h = oklab_to_oklch(hex_to_oklab(color))
     target = 1.0 if polarity == "dark" else 0.0
-    s = (k - 1) / (n - 1) * BRIGHT_FRACTION
+    s = t * BRIGHT_FRACTION
     ln = min(1.0, max(0.0, (L - target * s) / (1 - s)))
     lb = ln + (target - ln) * BRIGHT_FRACTION
-    normal = color.lower() if k == 1 else oklab_to_hex(oklch_to_oklab((ln, C, h)))
-    bright = color.lower() if k == n else oklab_to_hex(oklch_to_oklab((lb, C, h)))
+    normal = color.lower() if t == 0 else oklab_to_hex(oklch_to_oklab((ln, C, h)))
+    bright = color.lower() if t == 1 else oklab_to_hex(oklch_to_oklab((lb, C, h)))
     return normal, bright
 
 
@@ -304,25 +293,31 @@ BASE24_BRIGHTS = {9: "base12", 10: "base14", 11: "base13", 12: "base16", 13: "ba
 
 
 def polarity_of(background, foreground):
+    """ "dark" when the background's Oklab lightness is below the foreground's."""
     return "dark" if hex_to_oklab(background)[0] < hex_to_oklab(foreground)[0] else "light"
 
 
 AA_TEXT = 4.5
+# base16 placement always resolves to tenths of the normal -> bright span,
+# whatever step count a consumer later renders, so one base16 theme imports
+# to one set of 16 colors everywhere.
+PLACEMENT_STEPS = 10
 
 
-def import_base16(colors, steps=STEPS):
+def import_base16(colors):
     """base16 -> vogix2, using the whole palette.
 
     base16 has one color per role and says nothing about where on the role's
-    scale it sits: it may be the normal end, the bright end, or any level
-    between. The palette decides. Its eight greys, `base00` -> `base07`, are the
-    theme's own lightness ruler: a role color's Oklab lightness measured along
-    that span, clamped, gives its level j (0..steps). The role's ends are then
-    built so that level j is the given color (`ends_through`).
+    scale it sits. The palette decides:
 
-    Guard: the normal end is text, so if placing the color at j would leave
-    the normal below WCAG AA (4.5:1) on the background, j moves toward 0 until
-    it passes -- or reaches 0, where the given color is the normal itself.
+    1. Its greys `base00` -> `base07` are the lightness ruler. The role color's
+       Oklab lightness along that span, clamped to 0..1, rounded half up to
+       tenths, gives its level j in 0..10.
+    2. Both ends are built so level j is the given color (`ends_through`).
+    3. Guard: if the built normal is below WCAG AA (4.5:1) on the background,
+       j moves toward 0 until it passes -- or reaches 0, where the given color
+       is the normal itself (and the theme may then fail the audit).
+
     Returns (vogix2 colors, the level each role's given color was placed at).
     """
     c = {k.lower(): val.lower() for k, val in colors.items()}
@@ -333,9 +328,9 @@ def import_base16(colors, steps=STEPS):
     for role in ROLES:
         given = out[role]
         t = 0.0 if l7 == l0 else min(1.0, max(0.0, (hex_to_oklab(given)[0] - l0) / (l7 - l0)))
-        j = round(t * steps)
+        j = math.floor(t * PLACEMENT_STEPS + 0.5)
         while True:
-            normal, bright = ends_through(given, j + 1, steps + 1, polarity)
+            normal, bright = ends_through(given, j / PLACEMENT_STEPS, polarity)
             if j == 0 or contrast(normal, out["background"]) >= AA_TEXT:
                 break
             j -= 1
@@ -362,7 +357,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def theme_dirs(root=ROOT):
-    """Top-level directories holding a night.toml or day.toml, sorted."""
+    """Top-level directories holding a night.toml or day.toml, sorted.
+    (validate-themes.py fails on any other top-level directory not listed as
+    non-theme.)"""
     return sorted(
         p for p in root.iterdir() if p.is_dir() and any((p / f"{v}.toml").exists() for v in POLARITIES)
     )

@@ -28,19 +28,19 @@ Refreshing forest-inspired palette with vibrant emerald tones and complementary 
 
 ### Nordic
 
-A Scandinavian-inspired theme with slate blues and cool grays, featuring amber tones for information and arctic blues for success states, inverting traditional color associations.
+A Scandinavian-inspired theme with slate blues and cool grays, with arctic blues for success states, inverting traditional color associations.
 
 <img src="assets/vogix2_nordic.svg" width="100%" alt="Nordic Theme">
 
 ### Desert
 
-An arid landscape-inspired palette with sand and terracotta tones, using warm clay colors for success states and sage greens for errors, with canyon orange for information.
+An arid landscape-inspired palette with sand and terracotta tones, using warm clay colors for success states and sage greens for errors, with canyon orange for links.
 
 <img src="assets/vogix2_desert.svg" width="100%" alt="Desert Theme">
 
 ### Forest Night
 
-A nocturnal forest-inspired theme with deep green to moonlit silver progression, featuring bioluminescent mushroom colors for errors, moonlit blue tones for success states, and dark tree bark browns for information.
+A nocturnal forest-inspired theme with greys from deep green to moonlit silver, featuring bioluminescent mushroom colors for errors and moonlit blue tones for success states.
 
 <img src="assets/vogix2_forest_night.svg" width="100%" alt="Forest Night Theme">
 
@@ -58,19 +58,19 @@ A northern lights-inspired theme with polar night blues transitioning to aurora-
 
 ### Volcanic
 
-A geologically-inspired theme with obsidian black to volcanic ash progression, featuring magma red for errors, sulfur yellow for warnings, mineral blue for success states, and geothermal steam blue-grey for information.
+A geologically-inspired theme with greys from obsidian black to volcanic ash, featuring magma red for errors, sulfur yellow for warnings, mineral blue for success states, and geothermal steam blue for links.
 
 <img src="assets/vogix2_volcanic.svg" width="100%" alt="Volcanic Theme">
 
 ### Crystal Cave
 
-A gemstone-inspired theme with deep cave shadows to crystalline white progression, featuring amethyst purple for errors, citrine amber for warnings, aquamarine blue-green for success states, and rose quartz pink for information, creating a magical subterranean atmosphere rich with mineral brilliance.
+A gemstone-inspired theme with greys from deep cave shadows to crystalline white, featuring amethyst purple for errors, citrine amber for warnings, aquamarine blue-green for success states, and rose quartz pink for links, creating a magical subterranean atmosphere rich with mineral brilliance.
 
 <img src="assets/vogix2_crystal_cave.svg" width="100%" alt="Crystal Cave Theme">
 
 ### Walnut
 
-Dark stained walnut (Juglans nigra): a warm wood-grain ramp climbing from near-black oiled heartwood to creamy pale sapwood.
+Dark stained walnut (Juglans nigra): warm wood-grain greys from near-black oiled heartwood to creamy pale sapwood.
 
 <img src="assets/vogix2_walnut.svg" width="100%" alt="Walnut Theme">
 
