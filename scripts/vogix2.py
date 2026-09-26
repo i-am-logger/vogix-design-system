@@ -7,7 +7,7 @@ checked mechanically instead of trusted. Standard library only.
 
 Sources (docs/research/notes/ explains each choice):
   - sRGB transfer function and the Oklab matrices: `[[source: ottosson-oklab]]`
-    ("Converting from linear sRGB to Oklab", matrices updated 2021-01-25).
+    ("Converting from linear sRGB to Oklab").
     The transfer function thresholds match `[[source: css-color-4]]` section 19.
   - Gamut mapping: `[[source: css-color-4]]` section 14.2.2, binary search with
     local MINDE, deltaEOK, JND 0.02, epsilon 0.0001.
@@ -60,7 +60,7 @@ def to_encoded(v):
     return 12.92 * v if abs(v) <= 0.0031308 else math.copysign(1.055 * abs(v) ** (1 / 2.4) - 0.055, v)
 
 
-# ── Oklab (Ottosson 2020, matrices of 2021-01-25) ─────────────────────────────
+# ── Oklab (Ottosson) ──────────────────────────────────────────────────────────
 def linear_srgb_to_oklab(c):
     r, g, b = c
     lms = (
@@ -169,10 +169,8 @@ def oklab_to_hex(lab):
 
 # ── WCAG 2.1 contrast ─────────────────────────────────────────────────────────
 def relative_luminance(h):
-    # WCAG 2.1 "relative luminance" (`[[source: wcag21]]`) now uses sRGB's
-    # 0.04045 threshold; older copies wrote 0.03928. No 8-bit
-    # value lies between them (10/255 = 0.0392, 11/255 = 0.0431), so for hex
-    # input the two definitions agree exactly.
+    # WCAG 2.1 "relative luminance" (`[[source: wcag21]]`), over the sRGB
+    # transfer function.
     r, g, b = (to_linear(v) for v in hex_to_srgb(h))
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 

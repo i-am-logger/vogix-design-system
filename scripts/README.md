@@ -12,4 +12,3 @@ Python standard library only; run them from the repository root or through
 | `generate-previews.py` | Renders `assets/vogix2_<theme>.svg`; `--check` fails if stale. |
 | `generate-examples.py` | Renders `docs/examples.md` and `docs/conformance/vectors.json`; `--check` fails if stale. |
 | `check-sources.sh` | The source-provenance gate over `docs/research/sources/MANIFEST.toml`. |
-| `convert-vogix16.py` | The one-shot vogix16 → vogix2 conversion (kept for the record; `--report` shows where dropped greys land). |

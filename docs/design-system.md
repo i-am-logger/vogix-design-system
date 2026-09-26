@@ -209,25 +209,3 @@ directly use role names and levels, for example:
   types stay in the foreground scale.
 - **alerts** — an error that needs attention pulses `danger`; one that needs
   action now blinks it.
-
-## 9. From vogix16
-
-vogix2 replaces vogix16 ([decision register](research/notes/v-decisions.md)):
-
-| vogix16 | vogix2 |
-|---|---|
-| base00 background | `background` |
-| base03 foreground-comment | `background-bright` |
-| base05 foreground-text | `foreground` |
-| base07 foreground-bright | `foreground-bright` |
-| base08 success · base09 warning · base0B danger | `success` · `warning` · `danger` |
-| base0C active · base0D link · base0E highlight | `active` · `link` · `highlight` |
-| base01 surface · base02 selection | computed levels of `background`, typically +2 … +6 |
-| base04 border | a computed level of `foreground`, typically −2 … −4 |
-| base06 heading | a computed level of `foreground`, typically +4 … +5 |
-| base0A notice · base0F special | removed |
-
-Each dropped grey lands within 2.4 JND of a computed level on every theme
-(`scripts/convert-vogix16.py --report`). The six role brights did not exist in
-vogix16; they were derived with the rule of section 5 and committed as authored
-colors.

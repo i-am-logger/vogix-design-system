@@ -40,14 +40,14 @@ placing a base16 color, gamut mapping (`[[source: css-color-4]]` defines
 | linear sRGB | Physically correct mixing, perceptually uneven lightness steps. |
 | HSL / HSV | Not perceptual: equal L in HSL differs wildly in perceived lightness across hues. |
 | CIELAB / LCH | Works, but Oklab fixes CIELAB's hue non-linearity in blues, which Ottosson documents, and is simpler to implement. |
-| HCT (Material) | Excellent and the inspiration (note E), but built on CAM16, far heavier to implement in every consumer, for a gain that matters at design time rather than for interpolating between two already-chosen colors. |
+| HCT (Material) | Excellent (note E), but built on CAM16, far heavier to implement in every consumer, for a gain that matters at design time rather than for interpolating between two already-chosen colors. |
 
 ## Claims relied on
 
 | claim | source | where |
 |---|---|---|
 | sRGB transfer function and its 0.04045 threshold | `[[source: css-color-4]]` | section 19, sample code |
-| Oklab's forward and inverse matrices (2021-01-25) | `[[source: ottosson-oklab]]` | "Converting from linear sRGB to Oklab" |
+| Oklab's forward and inverse matrices | `[[source: ottosson-oklab]]` | "Converting from linear sRGB to Oklab" |
 | Oklab's reference XYZ/Oklab pairs | `[[source: ottosson-oklab]]` | "Table of example XYZ and Oklab pairs" |
 | lightness, chroma and hue as orthogonal, even blends | `[[source: ottosson-oklab]]` | "Motivation and derivation of Oklab" |
 

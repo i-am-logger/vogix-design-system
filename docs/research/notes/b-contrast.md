@@ -13,9 +13,6 @@ and that "bright" means *more* prominent, never less. Both need a measure.
 `0.2126 R + 0.7152 G + 0.0722 B` over linearised sRGB channels, and the ratio
 is `(L1 + 0.05) / (L2 + 0.05)` with L1 the lighter, ranging 1:1 to 21:1
 (`[[source: wcag21]]`, definitions "relative luminance" and "contrast ratio").
-The current text uses sRGB's 0.04045 linearisation threshold; older copies
-wrote 0.03928, and no 8-bit value lies between the two, so for hex colors the
-readings agree.
 
 **The bar is 4.5:1** — WCAG's AA minimum for normal text — for the foreground
 pair and for every role, normal and bright, on the background
