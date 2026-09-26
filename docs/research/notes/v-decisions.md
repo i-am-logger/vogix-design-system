@@ -36,26 +36,27 @@ need levels beyond bright or darker than the background.
 importer's job (base16), not a theme's. **Reverses if:** hand-authoring brights
 proves to be pure busywork across themes.
 
-### D5. Bright is one third of the way to the polarity's extreme — *awaiting the owner's review*
+### D5. Bright is one third of the way to the polarity's extreme — *accepted*
 
 When an end must be derived, lightness moves a third of the remaining way to
 white (dark) or black (light), keeping hue and chroma. **Why:** a first rule
 using the theme's foreground → foreground-bright step pushed most dark-theme
 brights to pure white; a fraction of the remaining headroom is scale-free and
-never reaches the extreme. **Reverses if:** reviewed brights consistently need
-hand correction in one direction.
+never reaches the extreme. The owner reviewed the 150 derived brights and
+accepted them. **Reverses if:** future brights consistently need hand
+correction in one direction.
 
-### D6. A base16 color can sit at any level of its scale — *ruler open*
+### D6. A base16 color is placed by the palette's greys, guarded by contrast — *resolved*
 
 base16 gives one color per role and does not say where on the scale it sits.
-**The owner's call:** the palette places it — it may land at +4 or +7, not
-only at an end. **Which ruler is open.** The reference currently measures the
-color's lightness along the palette's own `base05` → `base07`; over the 303
-base16 themes vogix vendors that put 1425 of 1818 roles at the normal end
-(measured under the first, 8-level scale), because most accents are darker
-than `base05`. Measuring along all eight greys (`base00` → `base07`) spreads
-them toward the bright end but builds normals much closer to the background,
-and fewer themes then pass the 4.5:1 audit.
+**The owner's call:** the palette places it, anywhere from 0 to +10, measured
+by its lightness along the palette's eight greys `base00` → `base07`; if that
+would leave the normal below 4.5:1, the level moves toward 0. Over the 303
+base16 themes vogix vendors, the 1818 role colors land at every level (719 at
+0, the rest spread 1 … 10), and every normal the importer builds passes 4.5:1;
+the 625 that do not are level 0, the theme's own color, already below 4.5:1.
+**Superseded:** a ruler along `base05` → `base07` only, which put almost every
+color at the normal end.
 
 ### D7. The runtime lives in vogix; this repo is the design system
 

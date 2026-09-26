@@ -1017,28 +1017,28 @@
     },
     "levels": {
       "danger": 0,
-      "success": 0,
-      "warning": 3,
-      "link": 0,
-      "highlight": 0,
-      "active": 0
+      "success": 7,
+      "warning": 8,
+      "link": 6,
+      "highlight": 1,
+      "active": 6
     },
     "output": {
       "background": "#282c34",
       "danger": "#e06c75",
-      "success": "#98c379",
-      "warning": "#dfba75",
-      "link": "#61afef",
-      "highlight": "#c678dd",
-      "active": "#56b6c2",
+      "success": "#83ad64",
+      "warning": "#d0ac67",
+      "link": "#4b9ad8",
+      "highlight": "#c375d9",
+      "active": "#3ea0ac",
       "foreground": "#abb2bf",
       "background-bright": "#545862",
       "danger-bright": "#ff8e96",
-      "success-bright": "#b0dc91",
-      "warning-bright": "#f4cf89",
-      "link-bright": "#7fccff",
-      "highlight-bright": "#e898ff",
-      "active-bright": "#75d4e0",
+      "success-bright": "#a1cd82",
+      "warning-bright": "#eac580",
+      "link-bright": "#6fbdfe",
+      "highlight-bright": "#e596fd",
+      "active-bright": "#66c5d1",
       "foreground-bright": "#ffffff"
     }
   }

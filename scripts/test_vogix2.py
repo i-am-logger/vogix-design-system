@@ -222,19 +222,26 @@ class Import(unittest.TestCase):
             at_k = v.level(out, role, k)
             self.assertLess(v.delta_eok(v.hex_to_oklab(at_k), v.hex_to_oklab(given)), v.JND, role)
 
-    def test_base16_level_comes_from_the_palette(self):
-        # Darker than this dark theme's foreground: the normal end, level 0.
-        _, levels = v.import_base16(self.BASE16)
-        self.assertEqual(levels["danger"], 0)
-        # As light as its foreground-bright: the bright end, level +10.
+    def test_base16_level_comes_from_the_greys(self):
+        # Lightness along base00 -> base07 gives the level: a color as light as
+        # base07 is the bright end, +10.
         _, levels = v.import_base16(dict(self.BASE16, base08="#ffffff"))
         self.assertEqual(levels["danger"], 10)
-        # Halfway along base05 -> base07 in lightness: a middle level.
-        mid = v.oklab_to_hex(v.oklch_to_oklab((
-            (v.hex_to_oklab("#abb2bf")[0] + v.hex_to_oklab("#ffffff")[0]) / 2,
-            0.08, 20)))  # fmt: skip
-        _, levels = v.import_base16(dict(self.BASE16, base08=mid))
-        self.assertIn(levels["danger"], (4, 5, 6))
+        # A color as dark as base00 can only be the normal itself, level 0.
+        _, levels = v.import_base16(dict(self.BASE16, base08="#3a2b2d"))
+        self.assertEqual(levels["danger"], 0)
+
+    def test_base16_normal_stays_legible(self):
+        # The guard: whatever the placement, a normal passes 4.5:1 unless the
+        # given color is the normal itself (level 0).
+        out, levels = v.import_base16(self.BASE16)
+        for role, j in levels.items():
+            if j > 0:
+                self.assertGreaterEqual(v.contrast(out[role], out["background"]), 4.5, role)
+
+    def test_base16_places_mid_scale(self):
+        _, levels = v.import_base16(self.BASE16)
+        self.assertTrue(any(0 < j < 10 for j in levels.values()), levels)
 
     def test_ends_through_generalises_derive_bright(self):
         for h, pol in (("#e06c75", "dark"), ("#b32a26", "light")):

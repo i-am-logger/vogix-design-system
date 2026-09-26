@@ -309,28 +309,39 @@ def polarity_of(background, foreground):
     return "dark" if hex_to_oklab(background)[0] < hex_to_oklab(foreground)[0] else "light"
 
 
+AA_TEXT = 4.5
+
+
 def import_base16(colors, steps=STEPS):
     """base16 -> vogix2, using the whole palette.
 
     base16 has one color per role and says nothing about where on the role's
     scale it sits: it may be the normal end, the bright end, or any level
-    between. The palette decides. Its own foreground pair -- base05 (ANSI 7)
-    and base07 (ANSI 15) -- is this theme's normal -> bright in lightness, so
-    it is the ruler: a role color's lightness, measured along that span and
-    clamped, gives its level j (0..steps). The role's ends are then built so
-    that level j is the given color (`ends_through`). Returns (vogix2 colors,
-    the level each role's given color was placed at).
+    between. The palette decides. Its eight greys, `base00` -> `base07`, are the
+    theme's own lightness ruler: a role color's Oklab lightness measured along
+    that span, clamped, gives its level j (0..steps). The role's ends are then
+    built so that level j is the given color (`ends_through`).
+
+    Guard: the normal end is text, so if placing the color at j would leave
+    the normal below WCAG AA (4.5:1) on the background, j moves toward 0 until
+    it passes -- or reaches 0, where the given color is the normal itself.
+    Returns (vogix2 colors, the level each role's given color was placed at).
     """
     c = {k.lower(): val.lower() for k, val in colors.items()}
     out = {SLOTS[ansi]: c[key.lower()] for ansi, key in ANSI_FROM_BASE16.items()}
     polarity = polarity_of(out["background"], out["foreground"])
-    lf, lfb = hex_to_oklab(out["foreground"])[0], hex_to_oklab(out["foreground-bright"])[0]
+    l0, l7 = hex_to_oklab(c["base00"])[0], hex_to_oklab(c["base07"])[0]
     levels = {}
     for role in ROLES:
         given = out[role]
-        t = 0.0 if lfb == lf else min(1.0, max(0.0, (hex_to_oklab(given)[0] - lf) / (lfb - lf)))
+        t = 0.0 if l7 == l0 else min(1.0, max(0.0, (hex_to_oklab(given)[0] - l0) / (l7 - l0)))
         j = round(t * steps)
-        out[role], out[f"{role}-bright"] = ends_through(given, j + 1, steps + 1, polarity)
+        while True:
+            normal, bright = ends_through(given, j + 1, steps + 1, polarity)
+            if j == 0 or contrast(normal, out["background"]) >= AA_TEXT:
+                break
+            j -= 1
+        out[role], out[f"{role}-bright"] = normal, bright
         levels[role] = j
     return {s: out[s] for s in SLOTS}, levels
 

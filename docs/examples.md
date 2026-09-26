@@ -90,18 +90,19 @@ chroma, its lightness moved a third of the way to white (dark) or black (light).
 tinted-theming's example palette from the base16 styling guide. Each base16
 slot goes to the vogix2 slot of its ANSI number. A role's one base16 color may
 sit anywhere from 0 to +10 on its scale: its lightness, measured along the
-palette's own `base05` → `base07` (foreground → foreground-bright), gives its
-level, and both ends are built so that level is the given color.
+palette's greys `base00` → `base07`, gives its level, and both ends are built
+so that level is the given color — moved toward 0 if the normal would fall
+below 4.5:1 (here `danger`, whose own color is already below it).
 
 | ANSI | vogix2 | base16 | given at level | normal | bright |
 |---|---|---|---|---|---|
 | 0/8 | background | `base00` `#282c34` | — | `#282c34` | `#545862` |
 | 1/9 | danger | `base08` `#e06c75` | +0 | `#e06c75` | `#ff8e96` |
-| 2/10 | success | `base0B` `#98c379` | +0 | `#98c379` | `#b0dc91` |
-| 3/11 | warning | `base0A` `#e5c07b` | +3 | `#dfba75` | `#f4cf89` |
-| 4/12 | link | `base0D` `#61afef` | +0 | `#61afef` | `#7fccff` |
-| 5/13 | highlight | `base0E` `#c678dd` | +0 | `#c678dd` | `#e898ff` |
-| 6/14 | active | `base0C` `#56b6c2` | +0 | `#56b6c2` | `#75d4e0` |
+| 2/10 | success | `base0B` `#98c379` | +7 | `#83ad64` | `#a1cd82` |
+| 3/11 | warning | `base0A` `#e5c07b` | +8 | `#d0ac67` | `#eac580` |
+| 4/12 | link | `base0D` `#61afef` | +6 | `#4b9ad8` | `#6fbdfe` |
+| 5/13 | highlight | `base0E` `#c678dd` | +1 | `#c375d9` | `#e596fd` |
+| 6/14 | active | `base0C` `#56b6c2` | +6 | `#3ea0ac` | `#66c5d1` |
 | 7/15 | foreground | `base05` `#abb2bf` | — | `#abb2bf` | `#ffffff` |
 
 `base01`, `base02`, `base04`, `base06` are computed levels at runtime;

@@ -177,11 +177,16 @@ blue → link, magenta → highlight, cyan → active.
 
 **base16** gives one color per role, and it may belong anywhere on the role's
 scale — the normal end, the bright end, or a level between. The whole palette
-places it: the palette's own `base05` → `base07` (foreground →
-foreground-bright) is its normal → bright in lightness, so the role color's
-lightness measured along that span, clamped, gives its level, 0 to +10. Both
-ends are then built — same hue and chroma, under the bright rule of section 5
-— so that level is the given color.
+places it:
+
+1. The palette's eight greys, `base00` → `base07`, are its lightness ruler.
+   The role color's Oklab lightness measured along that span, clamped, gives
+   its level, 0 to +10.
+2. Both ends are built — same hue and chroma, under the bright rule of
+   section 5 — so that level is the given color.
+3. **Guard:** the normal is text, so if that would leave the normal below
+   4.5:1 on the background, the level moves toward 0 until it passes, or
+   reaches 0, where the given color is the normal itself.
 
 `base01`, `base02`, `base04` and `base06` are greys between the ANSI greys;
 vogix2 does not store them — they are computed levels of the grey scales at
