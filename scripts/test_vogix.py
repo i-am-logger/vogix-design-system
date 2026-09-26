@@ -2,7 +2,7 @@
 
 import unittest
 
-import vogix2 as v
+import vogix as v
 
 # Ottosson's "Table of example XYZ and Oklab pairs", rounded to three decimals
 # by the source itself. `[[source: ottosson-oklab]]`

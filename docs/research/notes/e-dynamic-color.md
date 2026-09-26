@@ -4,9 +4,9 @@
 
 ## Why this note exists
 
-vogix2's computed scales follow the idea of Android's dynamic color: a
+vogix's computed scales follow the idea of Android's dynamic color: a
 palette computed deterministically from a few inputs, where every role is a
-tone of a tonal palette. This note records what vogix2 takes from it and where
+tone of a tonal palette. This note records what vogix takes from it and where
 it differs.
 
 ## What Material does
@@ -20,7 +20,7 @@ it differs.
 - **Contrast from tone**: tone is linearised Y, so a tone difference fixes a
   contrast ratio (`[[source: material-contrast]]`, class comment).
 
-## What vogix2 takes
+## What vogix takes
 
 1. **Computed levels, deterministic.** A scale is a function of three stored
    colors (background, the color, its bright) and the step count; any
@@ -28,11 +28,11 @@ it differs.
 2. **Hold lightness, reduce chroma** when out of gamut (note C).
 3. **Hue and chroma are the role's identity**; lightness is what varies.
 
-## Where vogix2 differs
+## Where vogix differs
 
-| Material | vogix2 | why |
+| Material | vogix | why |
 |---|---|---|
-| A palette spans tone 0–100 | A scale spans the theme's background → normal → bright (−10 … +10) | A vogix2 theme is an ANSI palette; its 16 colors are design decisions, not a seed's extremes. |
+| A palette spans tone 0–100 | A scale spans the theme's background → normal → bright (−10 … +10) | A vogix theme is an ANSI palette; its 16 colors are design decisions, not a seed's extremes. |
 | Roles pick fixed tones (primary = T40 …) | Roles are the ANSI slots; levels are sampled between them and the background | ANSI compatibility is the shape of the system. |
 | Seed color → whole scheme | 16 stored colors → 8 scales, each color with 20 levels around it | vogix themes are editorial: the hue filling a role is the theme's cultural choice. |
 | HCT (CAM16) | Oklab | Note A: far simpler for every consumer to implement, for interpolating between already-chosen colors. |

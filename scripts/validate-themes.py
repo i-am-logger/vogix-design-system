@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Structure of every vogix2 theme file.
+"""Structure of every vogix theme file.
 
 Fails (exit 1) unless each theme directory has night.toml and day.toml, and
 each file:
   - parses as TOML
   - has polarity "dark" (night) or "light" (day)
-  - has a [colors] table with exactly the 16 vogix2 slots, each "#rrggbb"
+  - has a [colors] table with exactly the 16 vogix slots, each "#rrggbb"
 
 and the hand-written listings agree with the theme directories:
   - no top-level directory other than the non-theme ones below
@@ -18,7 +18,7 @@ Colour quality (contrast, ordering, polarity) is audit-themes.py's job.
 import re
 import sys
 
-import vogix2 as v
+import vogix as v
 
 HEX = re.compile(r"^#[0-9a-f]{6}$")
 NON_THEMES = {"assets", "docs", "scripts"}
@@ -40,7 +40,7 @@ def check(path, polarity):
     if missing:
         errors.append(f"missing {', '.join(missing)}")
     if extra:
-        errors.append(f"not vogix2 slots: {', '.join(extra)}")
+        errors.append(f"not vogix slots: {', '.join(extra)}")
     for slot, value in colors.items():
         if not isinstance(value, str) or not HEX.match(value):
             errors.append(f"{slot} = {value!r} is not lowercase #rrggbb")
@@ -63,7 +63,7 @@ def listings(names):
         errors.append(f"README.md's theme table lists {n}, which is not a theme")
     gallery = (v.ROOT / "THEMES.md").read_text()
     for n in names:
-        if f"assets/vogix2_{n}.svg" not in gallery:
+        if f"assets/vogix_{n}.svg" not in gallery:
             errors.append(f"THEMES.md does not show {n}")
     return errors
 

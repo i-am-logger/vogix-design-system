@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the SVG theme previews FROM the theme files (the source of truth).
 
-assets/vogix2_<theme>.svg shows, for night (left) and day (right), the eight
-vogix2 scales in ANSI order at the default -10..+10: level -10 is the
+assets/vogix_<theme>.svg shows, for night (left) and day (right), the eight
+vogix scales in ANSI order at the default -10..+10: level -10 is the
 background, 0 the theme's normal color (ANSI n, outlined), +10 its bright
 (ANSI n+8, outlined); the rest are computed by the reference. Run with --check
 to fail if any committed SVG is out of date.
@@ -13,7 +13,7 @@ to fail if any committed SVG is out of date.
 
 import sys
 
-import vogix2 as v
+import vogix as v
 
 ASSETS = v.ROOT / "assets"
 STEPS = v.STEPS
@@ -67,7 +67,7 @@ def main():
     stale = []
     expected = set()
     for d in v.theme_dirs():
-        path = ASSETS / f"vogix2_{d.name}.svg"
+        path = ASSETS / f"vogix_{d.name}.svg"
         expected.add(path.name)
         svg = render(d.name)
         if check:

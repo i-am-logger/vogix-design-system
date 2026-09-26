@@ -1,4 +1,4 @@
-"""The vogix2 reference: every number the design system states comes from here.
+"""The vogix reference: every number the design system states comes from here.
 
 This is not the runtime -- vogix implements the spec. It is the executable
 form of docs/design-system.md, small enough to read in one sitting, so the
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import tomllib
 
-# ── the vogix2 slots, by ANSI number ─────────────────────────────────────────
+# ── the vogix slots, by ANSI number ─────────────────────────────────────────
 #
 # ANSI n is a scale's normal end, ANSI n+8 its bright end. Names are roles,
 # never hues: the hue that fills a role is the theme's choice.
@@ -206,7 +206,7 @@ def mix(a, b, t):
 
 
 def level(colors, name, j, steps=STEPS):
-    """Level j (-steps..+steps) of scale `name` in a vogix2 palette.
+    """Level j (-steps..+steps) of scale `name` in a vogix palette.
 
     Below 0: |j|/steps of the way from `name` toward `background`.
     Above 0: j/steps of the way from `name` toward `name-bright`.
@@ -376,10 +376,10 @@ def too_close(colors):
 #
 # base16, base24 and ANSI name their slots by hue. Each hue slot already has an
 # ANSI number -- base16's own styling guide says so (`[[source: base16-styling]]`,
-# the "ANSI" column; base24's in `[[source: base24-styling]]`) -- and a vogix2
+# the "ANSI" column; base24's in `[[source: base24-styling]]`) -- and a vogix
 # slot IS an ANSI number, so the import goes through it. The hue -> role step
 # is the conventional one (ANSI 1 red -> danger, 2 green -> success, ...); a
-# theme that wants another convention states its colors as vogix2 directly.
+# theme that wants another convention states its colors as vogix directly.
 ANSI_FROM_BASE16 = {
     0: "base00", 1: "base08", 2: "base0B", 3: "base0A", 4: "base0D", 5: "base0E",
     6: "base0C", 7: "base05", 8: "base03", 15: "base07",
@@ -400,7 +400,7 @@ PLACEMENT_STEPS = 10
 
 
 def import_base16(colors):
-    """base16 -> vogix2, using the whole palette.
+    """base16 -> vogix, using the whole palette.
 
     base16 has one color per role and says nothing about where on the role's
     scale it sits. The palette decides:
@@ -413,7 +413,7 @@ def import_base16(colors):
        j moves toward 0 until it passes -- or reaches 0, where the given color
        is the normal itself (and the theme may then fail the audit).
 
-    Returns (vogix2 colors, the level each role's given color was placed at).
+    Returns (vogix colors, the level each role's given color was placed at).
     """
     c = {k.lower(): val.lower() for k, val in colors.items()}
     out = {SLOTS[ansi]: c[key.lower()] for ansi, key in ANSI_FROM_BASE16.items()}
@@ -435,14 +435,14 @@ def import_base16(colors):
 
 
 def import_base24(colors):
-    """base24 -> vogix2: every slot has a source, nothing is derived."""
+    """base24 -> vogix: every slot has a source, nothing is derived."""
     c = {k.lower(): val.lower() for k, val in colors.items()}
     keys = {**ANSI_FROM_BASE16, **BASE24_BRIGHTS}
     return {SLOTS[ansi]: c[keys[ansi].lower()] for ansi in range(16)}
 
 
 def import_ansi16(colors):
-    """ANSI 16 (keys color00..color15) -> vogix2: the identity on ANSI numbers."""
+    """ANSI 16 (keys color00..color15) -> vogix: the identity on ANSI numbers."""
     c = {k.lower(): val.lower() for k, val in colors.items()}
     return {SLOTS[i]: c[f"color{i:02d}"] for i in range(16)}
 

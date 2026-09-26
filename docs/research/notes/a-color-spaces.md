@@ -4,12 +4,12 @@
 
 ## Why this note exists
 
-A vogix2 scale is a set of colors on the lines from a color toward the
+A vogix scale is a set of colors on the lines from a color toward the
 background and toward its bright. "On the line" needs a space in which a straight line looks like an even
 progression to a person. This note records which space, and why not the
 alternatives.
 
-## What vogix2 takes
+## What vogix takes
 
 **Theme colors are sRGB.** Theme files hold `#rrggbb`, the encoding every
 consumer (terminals, GTK, QML, CSS) takes. Decoding to linear light uses the
@@ -24,7 +24,7 @@ ottosson-oklab]]`, "Motivation and derivation"). Both are exactly what a scale
 needs: equal steps of the parameter read as equal steps of the color, and a
 role keeps its hue from normal to bright. The conversion is two 3×3 matrices
 around a cube root, public domain, with reference values published alongside
-("Table of example XYZ and Oklab pairs"), which `scripts/test_vogix2.py`
+("Table of example XYZ and Oklab pairs"), which `scripts/test_vogix.py`
 reproduces.
 
 **OkLCh is Oklab in polar form** (lightness, chroma, hue), used where a rule
@@ -32,7 +32,7 @@ talks about lightness or keeps hue and chroma fixed: deriving a bright end,
 placing a base16 color, gamut mapping (`[[source: css-color-4]]` defines
 `oklch()` over the same space).
 
-## What vogix2 does not use
+## What vogix does not use
 
 | space | why not |
 |---|---|

@@ -1,11 +1,11 @@
 # V — decisions
 
-The register of vogix2's design decisions: what is decided, why, and what
+The register of the Vogix design system's decisions: what is decided, why, and what
 would reverse it.
 
 ### D1. A theme is the 16 ANSI colors, named by role
 
-vogix2 slot n is ANSI n; slot n+8 is its `-bright`. Names are roles —
+vogix slot n is ANSI n; slot n+8 is its `-bright`. Names are roles —
 background, danger, success, warning, link, highlight, active, foreground —
 never hues. **Why:** one palette that is both an ANSI terminal palette and a
 functional design system; base16 and base24 already assign ANSI numbers
@@ -57,11 +57,11 @@ stays at 0 as given. Placement is fixed at tenths so a base16 theme imports to
 one set of 16 colors whatever step count a consumer renders. **Reverses if:**
 imported scales systematically look wrong against their base16 source.
 
-### D7. The runtime lives in vogix; this repo is the design system
+### D7. The runtime lives in the Vogix app; this repo is the design system
 
 This repo holds the spec, research, theme data, previews and a small
-reference that makes every number checkable; vogix implements the spec and
-must reproduce `docs/conformance/vectors.json`. **Why:** vogix is the only
+reference that makes every number checkable; the Vogix app implements the spec
+and must reproduce `docs/conformance/vectors.json`. **Why:** the app is the only
 consumer and owns loading and templates. **Reverses if:** a second consumer
 wants the math as a library.
 
@@ -69,8 +69,8 @@ wants the math as a library.
 
 base24 calls them "Darker Background" and "The Darkest Background", darker
 than `base00`, with no ANSI number, and falls both back to `base00`;
-`base00` stays `background`. **Why:** vogix2 has no level darker than the
-background. **Reverses if:** vogix2 grows levels darker than
+`base00` stays `background`. **Why:** the scheme has no level darker than the
+background. **Reverses if:** the scheme grows levels darker than
 the background.
 
 ### D9. Animations step one level per frame
@@ -84,7 +84,7 @@ other than the level count.
 ### D10. Legibility is corrected at runtime; theme files stay as designed
 
 Text colors have a 4.5:1 bar and `background-bright` 3:1 on the background.
-A consumer that finds a shortfall — in a vogix2 theme or an import — never
+A consumer that finds a shortfall — in a vogix theme or an import — never
 rejects the palette: it accepts it as is with a warning, or corrects it at
 runtime by moving each short color just far enough from the background
 (same hue and chroma), then re-deriving any bright no longer more prominent

@@ -1,5 +1,5 @@
 {
-  description = "vogix2 color themes and design system for the Vogix theming system";
+  description = "Vogix color themes and design system";
 
   outputs =
     _:

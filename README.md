@@ -1,8 +1,8 @@
-# vogix2 Themes
+# Vogix Themes
 
 Color themes and the design system for [Vogix](https://github.com/i-am-logger/vogix).
 
-<img src="assets/vogix2_yoga.svg" width="100%" alt="The default yoga theme: eight scales, night and day">
+<img src="assets/vogix_yoga.svg" width="100%" alt="The default yoga theme: eight scales, night and day">
 
 > The default **yoga** theme. Each row is a scale from −10 (the background)
 > through 0 (the theme's normal color, ANSI n) to +10 (its bright, ANSI n+8);
@@ -10,7 +10,7 @@ Color themes and the design system for [Vogix](https://github.com/i-am-logger/vo
 
 ## The idea
 
-A vogix2 theme is **16 colors, one per ANSI slot, named by role** —
+A vogix theme is **16 colors, one per ANSI slot, named by role** —
 `background`, `danger`, `success`, `warning`, `link`, `highlight`, `active`,
 `foreground`, and each one's `-bright`. So every theme is a working ANSI
 terminal palette *and* a functional design system: colors mean something
@@ -50,7 +50,7 @@ scripts/              the reference implementation and checks
 
 ```toml
 # Yoga theme - night variant
-# Scheme: vogix2
+# Scheme: vogix
 
 polarity = "dark"
 

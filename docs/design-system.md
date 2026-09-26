@@ -1,10 +1,11 @@
-# vogix2 Design System
+# Vogix Design System
 
 > Functional colors for minimalist minds — ANSI-shaped, computed in between.
 
-<img src="../assets/vogix2_yoga.svg" width="100%" alt="The yoga theme: eight scales from −10 to +10, night and day">
+<img src="../assets/vogix_yoga.svg" width="100%" alt="The yoga theme: eight scales from −10 to +10, night and day">
 
-vogix2 is the design system behind [Vogix](https://github.com/i-am-logger/vogix).
+This is the design system behind [Vogix](https://github.com/i-am-logger/vogix);
+its color scheme is called `vogix`.
 A theme is **16 colors, one per ANSI slot, named by role**. Every other color
 is computed from them: each of the 8 colors gets a scale running from the
 background, through the color, to its bright — the same result in every
@@ -12,7 +13,7 @@ consumer.
 
 This page states the rules. [examples.md](examples.md) shows every rule
 applied with numbers, all computed by the reference implementation
-(`scripts/vogix2.py`); [research/](research/) holds the evidence and the
+(`scripts/vogix.py`); [research/](research/) holds the evidence and the
 decision register.
 
 ## 1. Functional, not decorative
@@ -31,7 +32,7 @@ information the user needs?** If not, use the background or foreground scale.
 
 Slot n is ANSI color n; slot n+8 is its bright variant.
 
-| ANSI | vogix2 | ANSI | vogix2 | use |
+| ANSI | vogix | ANSI | vogix | use |
 |---|---|---|---|---|
 | 0 | `background` | 8 | `background-bright` | surfaces, from the main background up to comments and subtle text |
 | 1 | `danger` | 9 | `danger-bright` | errors, destructive actions, critical alerts |
@@ -51,7 +52,7 @@ further configuration.
 
 ```toml
 # Yoga theme - night variant
-# Scheme: vogix2
+# Scheme: vogix
 
 polarity = "dark"            # "dark" for night.toml, "light" for day.toml
 
@@ -119,9 +120,9 @@ A theme file stores 16 colors. Each of the 8 colors (ANSI 0–7) has 20 levels
 around it — −10 … −1 below, +1 … +10 above, where +10 is its bright
 (ANSI 8–15) — so 21 colors per scale counting the color itself:
 
-| input | colors in the input | used as vogix2 slots | slots computed | levels per color | total vogix2 colors |
+| input | colors in the input | used as vogix slots | slots computed | levels per color | total vogix colors |
 |---|---|---|---|---|---|
-| vogix2 theme | 16 | 16 | 0 | 20 | **168** |
+| vogix theme | 16 | 16 | 0 | 20 | **168** |
 | ansi16 | 16 | 16 | 0 | 20 | **168** |
 | base16 | 16 | 4 greys + roles placed at 0 | the 6 brights + the normal of every role placed above 0 | 20 | **168** |
 | base24 | 24 | 16 | 0 | 20 | **168** |
@@ -154,7 +155,7 @@ and every bright must be more prominent than its normal: further from the
 background in lightness and in contrast.
 
 **Theme files are never rewritten.** A theme states its colors as designed.
-When a palette — a vogix2 theme or an import — misses a bar, the consumer
+When a palette — a vogix theme or an import — misses a bar, the consumer
 either **accepts it as is** and warns about each shortfall, or **corrects** it
 at runtime:
 
@@ -180,12 +181,12 @@ is below 3:1.
 
 ## 7. Importing other schemes
 
-Every foreign slot goes to the vogix2 slot of its ANSI number
+Every foreign slot goes to the vogix slot of its ANSI number
 ([note D](research/notes/d-scheme-shapes.md)). Hue-named slots take the
 conventional role: red → danger, green → success, yellow → warning,
 blue → link, magenta → highlight, cyan → active.
 
-| ANSI | vogix2 | ansi16 | base16 | base24 |
+| ANSI | vogix | ansi16 | base16 | base24 |
 |---|---|---|---|---|
 | 0 | background | color00 | base00 | base00 |
 | 1 | danger | color01 | base08 | base08 |
@@ -224,7 +225,7 @@ places it:
    left then is handled by section 6.
 
 `base01`, `base02`, `base04` and `base06` are greys between the ANSI greys;
-vogix2 does not store them — they are computed levels of the grey scales at
+the scheme does not store them — they are computed levels of the grey scales at
 runtime. `base09` and `base0F` have no ANSI number and are dropped.
 base24's `base10` and `base11` ("Darker Background", "The Darkest
 Background") are dropped too: base24's own guide falls both back to `base00`

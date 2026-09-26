@@ -6,9 +6,9 @@
   # Set root explicitly for flake compatibility
   devenv.root = lib.mkDefault (builtins.toString ./.);
 
-  # This repo is the vogix2 design system: the spec, its research, the theme
+  # This repo is the Vogix design system: the spec, its research, the theme
   # data and the reference that checks every number the spec states. It has no
-  # runtime; vogix implements the spec. The only toolchain is python3 (stdlib
+  # runtime; the Vogix app implements the spec. The only toolchain is python3 (stdlib
   # only, so the reference runs anywhere) and the formatters.
   packages = [
     pkgs.git
@@ -37,7 +37,7 @@
 
   enterShell = ''
     {
-      echo "vogix2-themes — the vogix2 design system"
+      echo "vogix-themes — the Vogix design system"
       echo
       echo "Available scripts:"
       echo "  dev-ci        - Full pipeline (same as CI: devenv test)"

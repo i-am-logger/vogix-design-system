@@ -11,7 +11,7 @@ made much lighter without losing chroma. Every computed color must still be a
 displayable `#rrggbb`, and the choice of *how* to bring it back decides whether
 a scale keeps its hue.
 
-## What vogix2 takes
+## What vogix takes
 
 **CSS Color 4's binary search with local MINDE** (`[[source: css-color-4]]`
 section 14.2.2): in OkLCh, hold lightness and hue, binary-search chroma
@@ -24,9 +24,9 @@ Holding lightness is what a scale needs: a mapped level keeps the lightness
 of its point on the line, so the scale's lightness progression survives. Holding hue keeps a role recognisable. The
 local-MINDE acceptance is why a hue may turn by a few degrees at low chroma
 (the clipped color is within one JND of the target, not identical);
-`scripts/test_vogix2.py` bounds it.
+`scripts/test_vogix.py` bounds it.
 
-## What vogix2 does not use
+## What vogix does not use
 
 | method | why not |
 |---|---|

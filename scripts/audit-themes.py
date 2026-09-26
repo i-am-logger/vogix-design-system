@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The objective quality bars of every vogix2 theme.
+"""The objective quality bars of every vogix theme.
 
 Fails (exit 1) if any variant violates:
   - the greys are ordered: background -> background-bright -> foreground ->
@@ -13,9 +13,9 @@ Fails (exit 1) if any variant violates:
 
 Warns (exit 0), never rewriting a theme file:
   - every `background-bright` below 3:1, with the color a consumer uses in
-    correct mode (`vogix2.correct_palette`);
+    correct mode (`vogix.correct_palette`);
   - every pair that should be distinguishable but is closer than two JND
-    (`vogix2.too_close`): roles from each other and from `foreground`, and a
+    (`vogix.too_close`): roles from each other and from `foreground`, and a
     color from its bright.
 
 Hue choice (success green or red, …) is editorial and NOT checked.
@@ -24,7 +24,7 @@ Sources: `[[source: wcag21]]` (contrast), `[[source: ottosson-oklab]]` (lightnes
 
 import sys
 
-import vogix2 as v
+import vogix as v
 
 AA_TEXT = v.AA_TEXT
 

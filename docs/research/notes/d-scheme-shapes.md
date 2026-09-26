@@ -4,7 +4,7 @@
 
 ## Why this note exists
 
-vogix2's slots are the 16 ANSI colors, renamed by role. To import every
+vogix's slots are the 16 ANSI colors, renamed by role. To import every
 existing base16, base24 and ANSI theme, each foreign slot needs an ANSI
 number. This note records where those numbers come from.
 
@@ -13,10 +13,10 @@ number. This note records where those numbers come from.
 ECMA-48 defines SGR 30–37 / 40–47 as the eight colors — black, red, green,
 yellow, blue, magenta, cyan, white — in that order (`[[source: ecma-48]]`,
 section 8.3.117, SGR). The "bright" eight (ANSI 8–15) are the xterm/aixterm
-extension every terminal ships. vogix2 names ANSI n by role and ANSI n+8 as
+extension every terminal ships. vogix names ANSI n by role and ANSI n+8 as
 its `-bright`:
 
-| ANSI | ECMA-48 name | vogix2 |
+| ANSI | ECMA-48 name | vogix |
 |---|---|---|
 | 0 / 8 | black | background / background-bright |
 | 1 / 9 | red | danger / danger-bright |
@@ -28,7 +28,7 @@ its `-bright`:
 | 7 / 15 | white | foreground / foreground-bright |
 
 The hue → role step (red → danger, …) is the conventional one; it applies only
-when importing a hue-named scheme. A vogix2 theme states roles, and may fill
+when importing a hue-named scheme. A vogix theme states roles, and may fill
 danger with any hue (aikido's danger is green).
 
 ## base16
@@ -42,7 +42,7 @@ base16's own styling guide carries an "ANSI" column
 ANSI 9–14 *copies* of 1–6 (`[[source: tinted-shell-base16]]`, lines 17–22).
 
 So base16 gives each role **one** color, and nothing says whether it is the
-role's normal, its bright, or neither. vogix2's import (spec, "Importing")
+role's normal, its bright, or neither. vogix's import (spec, "Importing")
 places it from the whole palette: its lightness measured along the palette's
 greys `base00` → `base07` gives its level, 0 to +10; both ends are built
 through it, guarded so the normal stays at 4.5:1.
@@ -58,11 +58,11 @@ both ends of every scale and nothing is derived. `base10`/`base11` —
 dark theme, with no ANSI number and a fallback to `base00`
 (`[[source: base24-styling]]`) — are dropped: `base00` stays the background,
 as tinted-shell's ANSI 0 (`[[source: tinted-shell-base24]]`). They have no
-vogix2 slot.
+vogix slot.
 
 ## What does not map
 
-| slot | base16 meaning | why no vogix2 slot |
+| slot | base16 meaning | why no vogix slot |
 |---|---|---|
 | `base01`, `base02` | lighter background, selection | levels of the background scale |
 | `base04`, `base06` | dark / light foreground | levels of the foreground scale (below and above 0) |
