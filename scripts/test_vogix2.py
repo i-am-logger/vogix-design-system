@@ -282,6 +282,15 @@ class Correction(unittest.TestCase):
         self.assertEqual(v.correct_palette(once), (once, []))
 
 
+class Distinct(unittest.TestCase):
+    def test_flags_a_role_equal_to_foreground(self):
+        c = dict(v.load(v.ROOT / "yoga" / "night.toml")["colors"], success="#a89c90")
+        self.assertIn(("success", "foreground", 0.0), v.too_close(c))
+
+    def test_distinct_palette_has_no_warning(self):
+        self.assertEqual(v.too_close(v.load(v.ROOT / "yoga" / "night.toml")["colors"]), [])
+
+
 class Slots(unittest.TestCase):
     def test_ansi_order(self):
         self.assertEqual(len(v.SLOTS), 16)

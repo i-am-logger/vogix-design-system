@@ -11,9 +11,12 @@ Fails (exit 1) if any variant violates:
   - the file's declared polarity matches its colors (dark: the background is
     darker than the foreground)
 
-Warns (exit 0) for every `background-bright` below 3:1, showing the color a
-consumer uses in correct mode (`vogix2.correct_palette`). Theme files are the
-design as authored and are never rewritten; correction happens at runtime.
+Warns (exit 0), never rewriting a theme file:
+  - every `background-bright` below 3:1, with the color a consumer uses in
+    correct mode (`vogix2.correct_palette`);
+  - every pair that should be distinguishable but is closer than two JND
+    (`vogix2.too_close`): roles from each other and from `foreground`, and a
+    color from its bright.
 
 Hue choice (success green or red, …) is editorial and NOT checked.
 Sources: `[[source: wcag21]]` (contrast), `[[source: ottosson-oklab]]` (lightness).
@@ -57,6 +60,7 @@ def main():
     failed = 0
     count = 0
     warned = 0
+    close = 0
     for d in v.theme_dirs():
         for variant in v.POLARITIES:
             count += 1
@@ -65,6 +69,10 @@ def main():
                 print(f"  FAIL {d.name}/{variant}.toml: {e}")
                 failed += 1
             fixed, _ = v.correct_palette(t["colors"])
+            for a, b, de in v.too_close(t["colors"]):
+                close += 1
+                if "--verbose" in sys.argv:
+                    print(f"  warn {d.name}/{variant}.toml: {a} and {b} are {de / v.JND:.1f} JND apart")
             for slot, c, b in v.shortfalls(t["colors"]):
                 if slot == "background-bright":
                     warned += 1
@@ -78,6 +86,7 @@ def main():
         f"  warn {warned} variants have background-bright below {v.SUBTLE}:1"
         " (corrected at runtime; --verbose lists them)"
     )
+    print(f"  warn {close} color pairs closer than {v.DISTINCT / v.JND:.0f} JND (--verbose lists them)")
     return 0
 
 

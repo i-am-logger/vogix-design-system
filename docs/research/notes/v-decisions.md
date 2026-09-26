@@ -91,3 +91,12 @@ runtime by moving each short color just far enough from the background
 than its normal. **Why:** a theme file is the design as its author made it;
 legibility is enforced where the colors are used. **Reverses if:** a
 corrected palette looks wrong enough that authors would rather fix the file.
+
+### D11. Indistinguishable colors are warned about, never corrected
+
+The six roles must differ from each other and from `foreground`, and every
+color from its bright, by at least two JND (deltaEOK 0.04). Closer pairs are
+warned about and left as they are. **Why:** unlike a contrast shortfall,
+there is no neutral fix: which color should move, and where, is the theme
+author's call. **Reverses if:** a monochrome theme style needs an explicit
+exemption rather than a warning.

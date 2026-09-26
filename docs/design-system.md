@@ -167,6 +167,11 @@ at runtime:
 `background` is never changed. Scales and levels are computed from the
 corrected palette.
 
+A consumer also **warns**, without correcting, when colors that must be told
+apart are closer than two JND (deltaEOK 0.04): the six roles from each other
+and from `foreground`, and any color from its bright. Which one should move is
+a design decision, so nothing is moved.
+
 This repository's own themes are audited (`scripts/audit-themes.py`): they
 must meet the text bars, bright-over-normal and grey ordering
 (`background` → `background-bright` → `foreground` → `foreground-bright`),

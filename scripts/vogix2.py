@@ -352,6 +352,26 @@ def correct_palette(colors):
     return out, changes
 
 
+# Colors that must stay distinguishable: the six roles from each other and
+# from `foreground`, and every color from its bright. Closer than this in
+# deltaEOK (two JND) is warned about, never corrected: which color should
+# move is a design decision.
+DISTINCT = 2 * JND
+
+
+def too_close(colors):
+    """[(slot a, slot b, deltaEOK)] for every pair that should be
+    distinguishable but is closer than DISTINCT."""
+    pairs = [(a, b) for i, a in enumerate(ROLES + ["foreground"]) for b in (ROLES + ["foreground"])[i + 1 :]]
+    pairs += [(n, f"{n}-bright") for n in SCALES[1:]]
+    out = []
+    for a, b in pairs:
+        d = delta_eok(hex_to_oklab(colors[a]), hex_to_oklab(colors[b]))
+        if d < DISTINCT:
+            out.append((a, b, d))
+    return out
+
+
 # ── importing foreign schemes ─────────────────────────────────────────────────
 #
 # base16, base24 and ANSI name their slots by hue. Each hue slot already has an
