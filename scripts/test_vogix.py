@@ -368,6 +368,33 @@ class Distinct(unittest.TestCase):
         self.assertEqual(v.too_close(v.load(v.ROOT / "yoga" / "night.toml")["colors"]), [])
 
 
+class Names(unittest.TestCase):
+    YOGA = v.load(v.ROOT / "yoga" / "night.toml")["colors"]
+
+    def test_slots_and_levels_resolve(self):
+        c = self.YOGA
+        self.assertEqual(v.resolve(c, "danger"), c["danger"])
+        self.assertEqual(v.resolve(c, "danger-bright"), c["danger-bright"])
+        self.assertEqual(v.resolve(c, "danger[0]"), c["danger"])
+        self.assertEqual(v.resolve(c, "danger[+10]"), c["danger-bright"])
+        self.assertEqual(v.resolve(c, "danger[-10]"), c["background"])
+        self.assertEqual(v.resolve(c, "danger[-8]"), v.level(c, "danger", -8))
+        self.assertEqual(v.resolve(c, "link[+3]", 5), v.level(c, "link", 3, 5))
+
+    def test_malformed_names_are_rejected(self):
+        for bad in (
+            "danger[8]",
+            "danger[+0]",
+            "danger[-08]",
+            "danger-bright[+1]",
+            "notice",
+            "danger[]",
+            "Danger",
+        ):
+            with self.assertRaises(ValueError, msg=bad):
+                v.resolve(self.YOGA, bad)
+
+
 class Slots(unittest.TestCase):
     def test_ansi_order(self):
         self.assertEqual(len(v.SLOTS), 16)

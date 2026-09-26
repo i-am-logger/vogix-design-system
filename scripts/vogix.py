@@ -241,6 +241,25 @@ def level(colors, name, j, steps=STEPS):
     return mix(colors[name], toward, abs(j) / steps)
 
 
+NAME = re.compile(r"^(?P<slot>[a-z]+)(?:\[(?P<level>0|[+-][1-9][0-9]*)\])?$")
+
+
+def resolve(colors, name, steps=STEPS):
+    """The color a name refers to.
+
+    A name is a slot (`danger`, `danger-bright`) or a color with a level in
+    brackets: `danger[-8]`, `danger[0]`, `danger[+3]`. A nonzero level carries
+    its sign. Levels count in the consumer's step count; `danger[0]` is
+    `danger` and `danger[+steps]` is `danger-bright`.
+    """
+    if name in SLOTS:
+        return normalize(colors[name])
+    m = NAME.match(name)
+    if not m or m["slot"] not in SCALES or m["level"] is None:
+        raise ValueError(f"not a slot or level name: {name!r}")
+    return level(colors, m["slot"], int(m["level"]), steps)
+
+
 def scale(colors, name, steps=STEPS):
     """Levels -steps..+steps of scale `name`, in order (2 * steps + 1 colors)."""
     return [level(colors, name, j, steps) for j in range(-steps, steps + 1)]

@@ -113,3 +113,12 @@ use it, and a theme's declared `polarity` must agree. **Why:** a single rule
 cannot disagree with itself on a mid-grey background. **Reverses if:** a
 palette with a mid-tone background needs a declared direction that differs
 from its colors.
+
+### D13. Levels are named `color[level]`
+
+A level is written as the color's slot name with the signed level in
+brackets: `danger[-8]`, `danger[0]`, `danger[+3]`. **Why:** a hyphen alone
+would collide with `-bright` (`danger-8` against `danger-bright`), the
+brackets read as an index into the scale, and the explicit sign keeps tints
+and emphasis visibly apart. **Reverses if:** a consumer's configuration
+format cannot express brackets in a key.

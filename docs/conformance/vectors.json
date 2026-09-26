@@ -3783,6 +3783,50 @@
       }
     }
   ],
+  "names": [
+    {
+      "palette": "yoga/night",
+      "name": "danger",
+      "steps": 10,
+      "hex": "#f0635a"
+    },
+    {
+      "palette": "yoga/night",
+      "name": "danger-bright",
+      "steps": 10,
+      "hex": "#ff9085"
+    },
+    {
+      "palette": "yoga/night",
+      "name": "danger[0]",
+      "steps": 10,
+      "hex": "#f0635a"
+    },
+    {
+      "palette": "yoga/night",
+      "name": "danger[+3]",
+      "steps": 10,
+      "hex": "#f57167"
+    },
+    {
+      "palette": "yoga/night",
+      "name": "danger[-8]",
+      "steps": 10,
+      "hex": "#482e2c"
+    },
+    {
+      "palette": "yoga/night",
+      "name": "background[-4]",
+      "steps": 10,
+      "hex": "#232020"
+    },
+    {
+      "palette": "yoga/night",
+      "name": "foreground[+10]",
+      "steps": 10,
+      "hex": "#f7f4ee"
+    }
+  ],
   "shortfalls": [
     {
       "palette": "yoga/night",

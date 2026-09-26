@@ -260,6 +260,18 @@ def vectors():
                 dict(BASE16, base08="#ffffff"),
             )
         ],
+        "names": [
+            {"palette": "yoga/night", "name": n, "steps": 10, "hex": v.resolve(yoga, n)}
+            for n in (
+                "danger",
+                "danger-bright",
+                "danger[0]",
+                "danger[+3]",
+                "danger[-8]",
+                "background[-4]",
+                "foreground[+10]",
+            )
+        ],
         "shortfalls": [
             {"palette": t, "shortfalls": [[s, round(r, 6), b] for s, r, b in v.shortfalls(c)]}
             for t, c in themes.items()

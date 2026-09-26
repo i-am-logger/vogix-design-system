@@ -111,6 +111,11 @@ background          the color (ANSI n)   its bright (ANSI n + 8)
   different ([note A](research/notes/a-color-spaces.md)) — then gamut-mapped
   to sRGB and rounded to `#rrggbb`.
 - For the background scale itself, the lower half is `background`.
+- **Naming.** A level is written as the color's slot name with the level in
+  brackets, signed unless it is 0: `danger[-8]`, `danger[0]`, `danger[+3]`.
+  `danger[0]` is `danger`, and `danger[+10]` is `danger-bright` at the default
+  step count. Levels count in the consumer's step count. Only the 8 colors
+  take a level; `danger-bright[+1]` is not a name.
 - Levels below 0 are **tints** for fills: a diff line's background, a tinted
   selection, an error banner. Their contrast is not guaranteed, so they are
   never used for static text.
@@ -261,7 +266,8 @@ directly use slot names and levels, for example:
   `foreground` below 50 %, `warning` below 80 %, `danger` above; the selected
   process `active`.
 - **git diff** — added lines `success`, removed `danger`, changed `warning`;
-  a changed line's background a low tint of the same color, such as level −8.
+  a changed line's background a low tint of the same color, such as
+  `danger[-8]`.
 - **eza / ls** — permission errors `danger`, broken links `warning`; file
   types stay in the foreground scale.
 - **alerts** — an error that needs attention pulses `danger`; one that needs
@@ -338,3 +344,6 @@ printed in its source. Every step that affects a hex value:
     deltaEOK of the two hex colors is below 0.04.
 14. **Animation**: a pulse is levels 0 … *s* … 1 and a blink −*s* … *s* …
     −(*s* − 1), one level per frame (section 7).
+15. **Names**: a slot name, or one of the 8 color names followed by
+    `[0]` or `[` sign digits `]` with a sign (`+` or `−` written as ASCII
+    `-`) and no leading zero, resolves to that level (step 8).
