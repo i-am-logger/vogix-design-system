@@ -3,46 +3,43 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, v2]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# A thin wrapper over `devenv test`, the same command a contributor runs
+# locally, which runs the tasks."test:*" set in devenv.nix. Add a check by
+# adding a task there, never a step here.
 jobs:
-  themes:
-    name: Themes (structure / audit / previews)
+  devenv-checks:
+    name: devenv test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: |
+      !(
+        (github.event_name == 'pull_request' && startsWith(github.event.pull_request.title, 'chore(main): release')) ||
+        (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release'))
+      )
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Validate theme structure (16 colors, hex, polarity)
-        run: python3 scripts/validate-themes.py
-      - name: Audit ramps + WCAG AA contrast
-        run: python3 scripts/audit-themes.py
-      - name: Previews up to date (TOML -> SVG)
-        run: python3 scripts/generate-previews.py --check
 
-  lint:
-    name: Lint + format (ruff)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v22
         with:
-          python-version: "3.12"
-      - run: pip install "ruff==0.15.15"
-      - run: ruff check scripts/
-      - run: ruff format --check scripts/
+          extra-conf: |
+            extra-substituters = https://cache.nixos.org https://devenv.cachix.org
+            extra-trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
 
-  shell:
-    name: Shell format (shfmt)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: shfmt
-        run: |
-          curl -sSfL "https://github.com/mvdan/sh/releases/download/v3.10.0/shfmt_v3.10.0_linux_amd64" -o /tmp/shfmt
-          chmod +x /tmp/shfmt
-          /tmp/shfmt -d scripts/
+      - name: Install devenv
+        run: nix profile install nixpkgs#devenv
+
+      - name: Build the dev shell
+        run: devenv shell true
+
+      - name: devenv test
+        run: devenv test

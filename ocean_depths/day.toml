@@ -1,22 +1,22 @@
 # Ocean Depths theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#eef9ff"
-base01 = "#cfe7f3"
-base02 = "#a8cbe0"
-base03 = "#5d839c"
-base04 = "#436a8d"
-base05 = "#2a4d68"
-base06 = "#1b3447"
-base07 = "#0a1722"
-base08 = "#08718f"
-base09 = "#ad571a"
-base0A = "#8f6a17"
-base0B = "#c41e45"
-base0C = "#0a8068"
-base0D = "#1d6fa0"
-base0E = "#6f4cc4"
-base0F = "#3a6b80"
+background        = "#eef9ff"  # ANSI 0
+danger            = "#c41e45"  # ANSI 1
+success           = "#08718f"  # ANSI 2
+warning           = "#ad571a"  # ANSI 3
+link              = "#1d6fa0"  # ANSI 4
+highlight         = "#6f4cc4"  # ANSI 5
+active            = "#0a8068"  # ANSI 6
+foreground        = "#2a4d68"  # ANSI 7
+background-bright = "#5d839c"  # ANSI 8
+danger-bright     = "#7a001e"  # ANSI 9
+success-bright    = "#004059"  # ANSI 10
+warning-bright    = "#6e2500"  # ANSI 11
+link-bright       = "#003d6b"  # ANSI 12
+highlight-bright  = "#420f8b"  # ANSI 13
+active-bright     = "#004b38"  # ANSI 14
+foreground-bright = "#0a1722"  # ANSI 15

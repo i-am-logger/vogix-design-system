@@ -1,23 +1,23 @@
 # Yoga theme - day variant
 # Same monochromatic base as aikido, conventional functional colors
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#f7f4ee"
-base01 = "#ece5d8"
-base02 = "#d2c8bd"
-base03 = "#a89c90"
-base04 = "#6c5d52"
-base05 = "#51463e"
-base06 = "#3b342f"
-base07 = "#232020"
-base08 = "#2f7d32"
-base09 = "#8f6210"
-base0A = "#1f6f9c"
-base0B = "#c0312b"
-base0C = "#157a8c"
-base0D = "#1f5fa6"
-base0E = "#8b3fb0"
-base0F = "#8a5a24"
+background        = "#f7f4ee"  # ANSI 0
+danger            = "#c0312b"  # ANSI 1
+success           = "#2f7d32"  # ANSI 2
+warning           = "#8f6210"  # ANSI 3
+link              = "#1f5fa6"  # ANSI 4
+highlight         = "#8b3fb0"  # ANSI 5
+active            = "#157a8c"  # ANSI 6
+foreground        = "#51463e"  # ANSI 7
+background-bright = "#a89c90"  # ANSI 8
+danger-bright     = "#7d0000"  # ANSI 9
+success-bright    = "#004a00"  # ANSI 10
+warning-bright    = "#573200"  # ANSI 11
+link-bright       = "#003073"  # ANSI 12
+highlight-bright  = "#580079"  # ANSI 13
+active-bright     = "#004656"  # ANSI 14
+foreground-bright = "#232020"  # ANSI 15

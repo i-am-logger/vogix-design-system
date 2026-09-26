@@ -1,23 +1,23 @@
 # White theme - day variant
 # Classic P4 white CRT phosphor — neutral monochrome
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#ebecf0"
-base01 = "#d4d5db"
-base02 = "#b9bac2"
-base03 = "#8d8f99"
-base04 = "#6a6c75"
-base05 = "#47484f"
-base06 = "#2c2d33"
-base07 = "#121316"
-base08 = "#257033"
-base09 = "#8a5410"
-base0A = "#786309"
-base0B = "#b32a26"
-base0C = "#1a6f78"
-base0D = "#2a5fbc"
-base0E = "#7338a0"
-base0F = "#435682"
+background        = "#ebecf0"  # ANSI 0
+danger            = "#b32a26"  # ANSI 1
+success           = "#257033"  # ANSI 2
+warning           = "#8a5410"  # ANSI 3
+link              = "#2a5fbc"  # ANSI 4
+highlight         = "#7338a0"  # ANSI 5
+active            = "#1a6f78"  # ANSI 6
+foreground        = "#47484f"  # ANSI 7
+background-bright = "#8d8f99"  # ANSI 8
+danger-bright     = "#740000"  # ANSI 9
+success-bright    = "#004202"  # ANSI 10
+warning-bright    = "#552800"  # ANSI 11
+link-bright       = "#002c85"  # ANSI 12
+highlight-bright  = "#47006f"  # ANSI 13
+active-bright     = "#004049"  # ANSI 14
+foreground-bright = "#121316"  # ANSI 15

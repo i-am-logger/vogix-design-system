@@ -1,22 +1,22 @@
 # Blue theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#d7e8f7"
-base01 = "#b6d4ee"
-base02 = "#92bbe2"
-base03 = "#6f9fcb"
-base04 = "#4a7aa6"
-base05 = "#2c5278"
-base06 = "#193553"
-base07 = "#081a30"
-base08 = "#176b3c"
-base09 = "#8f4a0c"
-base0A = "#8a5a00"
-base0B = "#c0223a"
-base0C = "#0f6f86"
-base0D = "#1659a8"
-base0E = "#6e2fb0"
-base0F = "#1d6b66"
+background        = "#d7e8f7"  # ANSI 0
+danger            = "#c0223a"  # ANSI 1
+success           = "#176b3c"  # ANSI 2
+warning           = "#8f4a0c"  # ANSI 3
+link              = "#1659a8"  # ANSI 4
+highlight         = "#6e2fb0"  # ANSI 5
+active            = "#0f6f86"  # ANSI 6
+foreground        = "#2c5278"  # ANSI 7
+background-bright = "#6f9fcb"  # ANSI 8
+danger-bright     = "#790014"  # ANSI 9
+success-bright    = "#003f13"  # ANSI 10
+warning-bright    = "#592000"  # ANSI 11
+link-bright       = "#002b76"  # ANSI 12
+highlight-bright  = "#44007b"  # ANSI 13
+active-bright     = "#003f53"  # ANSI 14
+foreground-bright = "#081a30"  # ANSI 15

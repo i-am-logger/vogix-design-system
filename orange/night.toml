@@ -1,22 +1,22 @@
 # Orange theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#1f1004"
-base01 = "#33190a"
-base02 = "#4d2810"
-base03 = "#6e3a14"
-base04 = "#9c581f"
-base05 = "#d98c4f"
-base06 = "#ecb98c"
-base07 = "#fff3e6"
-base08 = "#7bc96f"
-base09 = "#ffb627"
-base0A = "#ffd95e"
-base0B = "#ff5c4d"
-base0C = "#5cc8d6"
-base0D = "#5aa9f0"
-base0E = "#c08cf0"
-base0F = "#d98a6a"
+background        = "#1f1004"  # ANSI 0
+danger            = "#ff5c4d"  # ANSI 1
+success           = "#7bc96f"  # ANSI 2
+warning           = "#ffb627"  # ANSI 3
+link              = "#5aa9f0"  # ANSI 4
+highlight         = "#c08cf0"  # ANSI 5
+active            = "#5cc8d6"  # ANSI 6
+foreground        = "#d98c4f"  # ANSI 7
+background-bright = "#6e3a14"  # ANSI 8
+danger-bright     = "#ff9586"  # ANSI 9
+success-bright    = "#94e388"  # ANSI 10
+warning-bright    = "#ffcc61"  # ANSI 11
+link-bright       = "#7dc8ff"  # ANSI 12
+highlight-bright  = "#dcaaff"  # ANSI 13
+active-bright     = "#76e1ef"  # ANSI 14
+foreground-bright = "#fff3e6"  # ANSI 15

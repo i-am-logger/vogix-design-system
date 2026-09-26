@@ -1,23 +1,23 @@
 # Amber theme - night variant
 # Classic P3 amber CRT phosphor
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#190f00"
-base01 = "#2b1c02"
-base02 = "#412c0a"
-base03 = "#5d4416"
-base04 = "#856330"
-base05 = "#c79a4e"
-base06 = "#e6c386"
-base07 = "#fbecc6"
-base08 = "#d39a2e"
-base09 = "#ff9d2e"
-base0A = "#ffc34a"
-base0B = "#ff5a47"
-base0C = "#ffb05a"
-base0D = "#e8b86e"
-base0E = "#ffd27a"
-base0F = "#a07a3e"
+background        = "#190f00"  # ANSI 0
+danger            = "#ff5a47"  # ANSI 1
+success           = "#d39a2e"  # ANSI 2
+warning           = "#ff9d2e"  # ANSI 3
+link              = "#e8b86e"  # ANSI 4
+highlight         = "#ffd27a"  # ANSI 5
+active            = "#ffb05a"  # ANSI 6
+foreground        = "#c79a4e"  # ANSI 7
+background-bright = "#5d4416"  # ANSI 8
+danger-bright     = "#ff9482"  # ANSI 9
+success-bright    = "#f2b751"  # ANSI 10
+warning-bright    = "#ffbb6e"  # ANSI 11
+link-bright       = "#fdcc82"  # ANSI 12
+highlight-bright  = "#ffdf87"  # ANSI 13
+active-bright     = "#ffc780"  # ANSI 14
+foreground-bright = "#fbecc6"  # ANSI 15

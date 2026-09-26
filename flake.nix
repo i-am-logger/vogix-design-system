@@ -1,11 +1,11 @@
 {
-  description = "vogix16 color scheme themes for the Vogix theming system";
+  description = "vogix2 color themes and design system for the Vogix theming system";
 
   outputs =
-    { self }:
+    _:
     {
       # Expose the themes directory
-      # Structure: vogix16/{theme}/{variant}.toml
+      # Structure: {theme}/{night,day}.toml
       themes = ./.;
     };
 }

@@ -1,22 +1,22 @@
 # Futuristic theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#f4f7ff"
-base01 = "#e3e7f4"
-base02 = "#c4cbe0"
-base03 = "#8b93ac"
-base04 = "#5a6486"
-base05 = "#3a4159"
-base06 = "#232838"
-base07 = "#0d1018"
-base08 = "#1b6e30"
-base09 = "#b45309"
-base0A = "#9a6400"
-base0B = "#d6203f"
-base0C = "#0e7490"
-base0D = "#3656c9"
-base0E = "#8b39c4"
-base0F = "#0f766e"
+background        = "#f4f7ff"  # ANSI 0
+danger            = "#d6203f"  # ANSI 1
+success           = "#1b6e30"  # ANSI 2
+warning           = "#b45309"  # ANSI 3
+link              = "#3656c9"  # ANSI 4
+highlight         = "#8b39c4"  # ANSI 5
+active            = "#0e7490"  # ANSI 6
+foreground        = "#3a4159"  # ANSI 7
+background-bright = "#8b93ac"  # ANSI 8
+danger-bright     = "#850017"  # ANSI 9
+success-bright    = "#004100"  # ANSI 10
+warning-bright    = "#702300"  # ANSI 11
+link-bright       = "#121f92"  # ANSI 12
+highlight-bright  = "#570088"  # ANSI 13
+active-bright     = "#00425a"  # ANSI 14
+foreground-bright = "#0d1018"  # ANSI 15

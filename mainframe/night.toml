@@ -1,22 +1,22 @@
 # Mainframe theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#1f1300"
-base01 = "#2e1d00"
-base02 = "#4a3100"
-base03 = "#6e4a00"
-base04 = "#a06b00"
-base05 = "#d99000"
-base06 = "#ffb000"
-base07 = "#ffd27f"
-base08 = "#7ad900"
-base09 = "#ffb000"
-base0A = "#ffd24d"
-base0B = "#ff5c33"
-base0C = "#ff9e3d"
-base0D = "#ffe08a"
-base0E = "#ff7a1a"
-base0F = "#c98a2e"
+background        = "#1f1300"  # ANSI 0
+danger            = "#ff5c33"  # ANSI 1
+success           = "#7ad900"  # ANSI 2
+warning           = "#ffb000"  # ANSI 3
+link              = "#ffe08a"  # ANSI 4
+highlight         = "#ff7a1a"  # ANSI 5
+active            = "#ff9e3d"  # ANSI 6
+foreground        = "#d99000"  # ANSI 7
+background-bright = "#6e4a00"  # ANSI 8
+danger-bright     = "#ff9578"  # ANSI 9
+success-bright    = "#90f037"  # ANSI 10
+warning-bright    = "#ffc85b"  # ANSI 11
+link-bright       = "#ffe993"  # ANSI 12
+highlight-bright  = "#ffa66e"  # ANSI 13
+active-bright     = "#ffbc75"  # ANSI 14
+foreground-bright = "#ffd27f"  # ANSI 15

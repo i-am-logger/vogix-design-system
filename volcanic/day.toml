@@ -1,22 +1,22 @@
 # Volcanic theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#e8e0d6"
-base01 = "#cabdb0"
-base02 = "#a89788"
-base03 = "#6f5d51"
-base04 = "#4b3a31"
-base05 = "#382a23"
-base06 = "#271d18"
-base07 = "#15100d"
-base08 = "#2a6189"
-base09 = "#985112"
-base0A = "#7e5a06"
-base0B = "#b22d12"
-base0C = "#2b6259"
-base0D = "#30568a"
-base0E = "#664389"
-base0F = "#7c4a1a"
+background        = "#e8e0d6"  # ANSI 0
+danger            = "#b22d12"  # ANSI 1
+success           = "#2a6189"  # ANSI 2
+warning           = "#985112"  # ANSI 3
+link              = "#30568a"  # ANSI 4
+highlight         = "#664389"  # ANSI 5
+active            = "#2b6259"  # ANSI 6
+foreground        = "#382a23"  # ANSI 7
+background-bright = "#6f5d51"  # ANSI 8
+danger-bright     = "#730000"  # ANSI 9
+success-bright    = "#00355a"  # ANSI 10
+warning-bright    = "#5f2400"  # ANSI 11
+link-bright       = "#062c5d"  # ANSI 12
+highlight-bright  = "#3d185b"  # ANSI 13
+active-bright     = "#003831"  # ANSI 14
+foreground-bright = "#15100d"  # ANSI 15

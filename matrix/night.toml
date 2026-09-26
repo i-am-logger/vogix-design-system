@@ -1,22 +1,22 @@
 # Matrix theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#021202"
-base01 = "#0a2a0a"
-base02 = "#124712"
-base03 = "#1c6b1c"
-base04 = "#2a9d2a"
-base05 = "#00e000"
-base06 = "#7dff7d"
-base07 = "#e6ffe6"
-base08 = "#00e000"
-base09 = "#ffcc33"
-base0A = "#bfff40"
-base0B = "#ff4d4d"
-base0C = "#5effc8"
-base0D = "#33ffff"
-base0E = "#ff66ff"
-base0F = "#d9a441"
+background        = "#021202"  # ANSI 0
+danger            = "#ff4d4d"  # ANSI 1
+success           = "#00e000"  # ANSI 2
+warning           = "#ffcc33"  # ANSI 3
+link              = "#33ffff"  # ANSI 4
+highlight         = "#ff66ff"  # ANSI 5
+active            = "#5effc8"  # ANSI 6
+foreground        = "#00e000"  # ANSI 7
+background-bright = "#1c6b1c"  # ANSI 8
+danger-bright     = "#ff8e86"  # ANSI 9
+success-bright    = "#3ef838"  # ANSI 10
+warning-bright    = "#ffdb52"  # ANSI 11
+link-bright       = "#68ffff"  # ANSI 12
+highlight-bright  = "#ff9aff"  # ANSI 13
+active-bright     = "#85ffd6"  # ANSI 14
+foreground-bright = "#e6ffe6"  # ANSI 15

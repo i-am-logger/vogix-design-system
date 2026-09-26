@@ -1,22 +1,22 @@
 # Crystal Cave theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#f2edf8"
-base01 = "#e1d8ed"
-base02 = "#cbbce0"
-base03 = "#9d85b9"
-base04 = "#6e5494"
-base05 = "#473262"
-base06 = "#312047"
-base07 = "#1a1226"
-base08 = "#0a7361"
-base09 = "#8a5f06"
-base0A = "#7d620f"
-base0B = "#7521c0"
-base0C = "#0a786f"
-base0D = "#a8325f"
-base0E = "#5f37a6"
-base0F = "#3a6f16"
+background        = "#f2edf8"  # ANSI 0
+danger            = "#7521c0"  # ANSI 1
+success           = "#0a7361"  # ANSI 2
+warning           = "#8a5f06"  # ANSI 3
+link              = "#a8325f"  # ANSI 4
+highlight         = "#5f37a6"  # ANSI 5
+active            = "#0a786f"  # ANSI 6
+foreground        = "#473262"  # ANSI 7
+background-bright = "#9d85b9"  # ANSI 8
+danger-bright     = "#46007e"  # ANSI 9
+success-bright    = "#004335"  # ANSI 10
+warning-bright    = "#533100"  # ANSI 11
+link-bright       = "#6f0032"  # ANSI 12
+highlight-bright  = "#390076"  # ANSI 13
+active-bright     = "#00463f"  # ANSI 14
+foreground-bright = "#1a1226"  # ANSI 15

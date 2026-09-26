@@ -1,22 +1,22 @@
 # Retro theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#f3ead6"
-base01 = "#e8ddc5"
-base02 = "#d7ccb6"
-base03 = "#ab9f88"
-base04 = "#847a6a"
-base05 = "#564f43"
-base06 = "#3a342b"
-base07 = "#221f1a"
-base08 = "#467036"
-base09 = "#955714"
-base0A = "#7c6311"
-base0B = "#b53e30"
-base0C = "#2b6f6b"
-base0D = "#3a5e96"
-base0E = "#74498f"
-base0F = "#8a4f24"
+background        = "#f3ead6"  # ANSI 0
+danger            = "#b53e30"  # ANSI 1
+success           = "#467036"  # ANSI 2
+warning           = "#955714"  # ANSI 3
+link              = "#3a5e96"  # ANSI 4
+highlight         = "#74498f"  # ANSI 5
+active            = "#2b6f6b"  # ANSI 6
+foreground        = "#564f43"  # ANSI 7
+background-bright = "#ab9f88"  # ANSI 8
+danger-bright     = "#790000"  # ANSI 9
+success-bright    = "#194103"  # ANSI 10
+warning-bright    = "#5d2900"  # ANSI 11
+link-bright       = "#0f3165"  # ANSI 12
+highlight-bright  = "#461b5e"  # ANSI 13
+active-bright     = "#00403d"  # ANSI 14
+foreground-bright = "#221f1a"  # ANSI 15

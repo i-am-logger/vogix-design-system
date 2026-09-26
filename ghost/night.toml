@@ -1,22 +1,22 @@
 # Ghost theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#16181d"
-base01 = "#1f232b"
-base02 = "#2b313c"
-base03 = "#3d4654"
-base04 = "#5c6678"
-base05 = "#9aa6ba"
-base06 = "#c6d0e0"
-base07 = "#e8edf5"
-base08 = "#7fc8a0"
-base09 = "#d8b070"
-base0A = "#cdb4e6"
-base0B = "#e06b86"
-base0C = "#79d2f0"
-base0D = "#8aa0f0"
-base0E = "#b388e0"
-base0F = "#8fa0c0"
+background        = "#16181d"  # ANSI 0
+danger            = "#e06b86"  # ANSI 1
+success           = "#7fc8a0"  # ANSI 2
+warning           = "#d8b070"  # ANSI 3
+link              = "#8aa0f0"  # ANSI 4
+highlight         = "#b388e0"  # ANSI 5
+active            = "#79d2f0"  # ANSI 6
+foreground        = "#9aa6ba"  # ANSI 7
+background-bright = "#3d4654"  # ANSI 8
+danger-bright     = "#ff8da7"  # ANSI 9
+success-bright    = "#97e1b8"  # ANSI 10
+warning-bright    = "#f0c887"  # ANSI 11
+link-bright       = "#a7beff"  # ANSI 12
+highlight-bright  = "#d3a7ff"  # ANSI 13
+active-bright     = "#8de6ff"  # ANSI 14
+foreground-bright = "#e8edf5"  # ANSI 15

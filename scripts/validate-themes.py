@@ -1,101 +1,67 @@
 #!/usr/bin/env python3
-"""
-Validate all themes have proper structure with all required colors.
+"""Structure of every vogix2 theme file.
+
+Fails (exit 1) unless each theme directory has night.toml and day.toml, and
+each file:
+  - parses as TOML
+  - has polarity "dark" (night) or "light" (day)
+  - has a [colors] table with exactly the 16 vogix2 slots, each "#rrggbb"
+
+Colour quality (contrast, ordering) is audit-themes.py's job.
 """
 
 import re
-from pathlib import Path
+import sys
+
+import vogix2 as v
+
+HEX = re.compile(r"^#[0-9a-f]{6}$")
 
 
-def test_theme_structure(theme_dir):
-    """Test that a theme directory has all required variants and colors."""
-    day_file = theme_dir / "day.toml"
-    night_file = theme_dir / "night.toml"
-
+def check(path, polarity):
     errors = []
-
-    # Check both variants exist
-    if not day_file.exists():
-        errors.append("Missing day.toml")
-    if not night_file.exists():
-        errors.append("Missing night.toml")
-
-    if errors:
-        return False, "; ".join(errors)
-
-    # Check each variant has all colors
-    required_bases = [f"base{i:02X}" for i in range(16)]
-
-    for variant_file, variant_name in [(day_file, "day"), (night_file, "night")]:
-        content = variant_file.read_text()
-
-        # Check polarity
-        if "polarity" not in content:
-            errors.append(f"{variant_name}: Missing polarity")
-
-        # Check all base colors
-        missing = []
-        for base in required_bases:
-            if not re.search(rf'{base}\s*=\s*"#[0-9a-fA-F]{{6}}"', content):
-                missing.append(base)
-
-        if missing:
-            errors.append(f"{variant_name} missing: {', '.join(missing)}")
-
-    if errors:
-        return False, "; ".join(errors)
-
-    return True, "Complete structure"
+    try:
+        t = v.load(path)
+    except Exception as e:  # noqa: BLE001 -- any parse failure is a finding
+        return [f"not valid TOML: {e}"]
+    if t.get("polarity") != polarity:
+        errors.append(f'polarity is {t.get("polarity")!r}, want "{polarity}"')
+    colors = t.get("colors")
+    if not isinstance(colors, dict):
+        return errors + ["no [colors] table"]
+    missing = [s for s in v.SLOTS if s not in colors]
+    extra = sorted(set(colors) - set(v.SLOTS))
+    if missing:
+        errors.append(f"missing {', '.join(missing)}")
+    if extra:
+        errors.append(f"not vogix2 slots: {', '.join(extra)}")
+    for slot, value in colors.items():
+        if not isinstance(value, str) or not HEX.match(value):
+            errors.append(f"{slot} = {value!r} is not lowercase #rrggbb")
+    return errors
 
 
 def main():
-    """Test all theme directories."""
-    # Theme directories are in project root, one level up from scripts/
-    project_root = Path(__file__).parent.parent
-
-    # Find all theme directories (exclude docs, scripts, assets, .git)
-    exclude_dirs = {"docs", "scripts", "assets", ".git"}
-    theme_dirs = sorted(
-        [
-            d
-            for d in project_root.iterdir()
-            if d.is_dir() and d.name not in exclude_dirs and not d.name.startswith(".")
-        ]
-    )
-
-    print("Theme Structure Validation")
-    print("=" * 60)
-    print(f"Testing {len(theme_dirs)} themes for complete structure...\n")
-
-    passed = 0
-    failed = []
-
-    for theme_dir in theme_dirs:
-        theme_name = theme_dir.name
-        success, message = test_theme_structure(theme_dir)
-
-        status = "OK" if success else "FAIL"
-        print(f"[{status}] {theme_name:20s} {message}")
-
-        if success:
-            passed += 1
-        else:
-            failed.append((theme_name, message))
-
-    print("\n" + "=" * 60)
-    print(f"Results: {passed}/{len(theme_dirs)} themes have complete structure")
-
-    if failed:
-        print("\nFailed themes:")
-        for name, error in failed:
-            print(f"  - {name}: {error}")
+    dirs = v.theme_dirs()
+    failed = 0
+    for d in dirs:
+        for variant, polarity in v.POLARITIES.items():
+            path = d / f"{variant}.toml"
+            if not path.exists():
+                print(f"  FAIL {d.name}: {variant}.toml is missing")
+                failed += 1
+                continue
+            for e in check(path, polarity):
+                print(f"  FAIL {d.name}/{variant}.toml: {e}")
+                failed += 1
+    if not dirs:
+        print("  FAIL no theme directories found")
         return 1
-    else:
-        print("\nAll themes have complete structure")
-        return 0
+    if failed:
+        return 1
+    print(f"  ok   {len(dirs)} themes, {2 * len(dirs)} variants, 16 slots each")
+    return 0
 
 
 if __name__ == "__main__":
-    import sys
-
     sys.exit(main())

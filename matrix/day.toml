@@ -1,22 +1,22 @@
 # Matrix theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#eafff0"
-base01 = "#c7f7d0"
-base02 = "#93dba0"
-base03 = "#5cb070"
-base04 = "#2f8c46"
-base05 = "#1c6e30"
-base06 = "#0e4a1e"
-base07 = "#04210c"
-base08 = "#1a7a26"
-base09 = "#8a5e00"
-base0A = "#4f7400"
-base0B = "#c01818"
-base0C = "#0f7a66"
-base0D = "#0a7a8c"
-base0E = "#a01ba0"
-base0F = "#6b5210"
+background        = "#eafff0"  # ANSI 0
+danger            = "#c01818"  # ANSI 1
+success           = "#1a7a26"  # ANSI 2
+warning           = "#8a5e00"  # ANSI 3
+link              = "#0a7a8c"  # ANSI 4
+highlight         = "#a01ba0"  # ANSI 5
+active            = "#0f7a66"  # ANSI 6
+foreground        = "#1c6e30"  # ANSI 7
+background-bright = "#5cb070"  # ANSI 8
+danger-bright     = "#770000"  # ANSI 9
+success-bright    = "#004700"  # ANSI 10
+warning-bright    = "#533100"  # ANSI 11
+link-bright       = "#004655"  # ANSI 12
+highlight-bright  = "#620063"  # ANSI 13
+active-bright     = "#004737"  # ANSI 14
+foreground-bright = "#04210c"  # ANSI 15

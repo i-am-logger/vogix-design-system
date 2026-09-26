@@ -1,22 +1,22 @@
 # Aikido theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#f4f1ea"
-base01 = "#e7e0d2"
-base02 = "#cdc4b7"
-base03 = "#a39a8c"
-base04 = "#6d6457"
-base05 = "#4f483f"
-base06 = "#3a352f"
-base07 = "#23211e"
-base08 = "#bd3b2c"
-base09 = "#8f6010"
-base0A = "#876a2e"
-base0B = "#3f6b3a"
-base0C = "#3d6b78"
-base0D = "#1d4f86"
-base0E = "#6a4c9c"
-base0F = "#7c5a36"
+background        = "#f4f1ea"  # ANSI 0
+danger            = "#3f6b3a"  # ANSI 1
+success           = "#bd3b2c"  # ANSI 2
+warning           = "#8f6010"  # ANSI 3
+link              = "#1d4f86"  # ANSI 4
+highlight         = "#6a4c9c"  # ANSI 5
+active            = "#3d6b78"  # ANSI 6
+foreground        = "#4f483f"  # ANSI 7
+background-bright = "#a39a8c"  # ANSI 8
+danger-bright     = "#123e0e"  # ANSI 9
+success-bright    = "#7f0000"  # ANSI 10
+warning-bright    = "#573100"  # ANSI 11
+link-bright       = "#00285b"  # ANSI 12
+highlight-bright  = "#3e1d6a"  # ANSI 13
+active-bright     = "#0a3d49"  # ANSI 14
+foreground-bright = "#23211e"  # ANSI 15

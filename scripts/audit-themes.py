@@ -1,97 +1,62 @@
 #!/usr/bin/env python3
-"""Audit every theme for the objective vogix16 quality bars.
+"""The objective quality bars of every vogix2 theme.
 
 Fails (exit 1) if any variant violates:
-  - base00-07 is a STRICTLY MONOTONE luminance ramp (dark asc / light desc)
-  - base05 (main text) on base00 (bg) meets WCAG AA >= 4.5:1
-  - each functional color base08-0F meets >= 4.5:1 on base00
+  - the greys are ordered: background -> background-bright -> foreground ->
+    foreground-bright, strictly away from the background in Oklab lightness
+  - foreground and foreground-bright on background meet WCAG AA text, 4.5:1
+  - every role, normal and bright, on background meets 4.5:1
+  - every bright is more prominent than its normal: further from the
+    background in Oklab lightness, and higher WCAG contrast against it
 
-Hue choice (success=green vs red, etc.) is editorial/cultural and NOT checked.
+Hue choice (success green or red, …) is editorial and NOT checked.
+Sources: `[[source: wcag21]]` (contrast), `[[source: ottosson-oklab]]` (lightness).
 """
 
-import re
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).parent.parent
-SKIP = {"docs", "scripts", "assets"}
+import vogix2 as v
 
-
-def parse(p):
-    d = {}
-    for line in p.read_text().splitlines():
-        m = re.match(r'\s*(base[0-9A-Fa-f]{2})\s*=\s*"(#[0-9a-fA-F]{6})"', line)
-        if m:
-            d["base" + m.group(1)[4:].upper()] = m.group(2)
-    return d
+AA_TEXT = 4.5
 
 
-def _lin(x):
-    x = int(x, 16) / 255
-    return x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4
+def audit(colors):
+    errors = []
+    bg = colors["background"]
+    L = {s: v.hex_to_oklab(colors[s])[0] for s in v.SLOTS}
+    away = 1 if L["foreground"] > L["background"] else -1
 
+    greys = ["background", "background-bright", "foreground", "foreground-bright"]
+    for a, b in zip(greys, greys[1:]):
+        if (L[b] - L[a]) * away <= 0:
+            errors.append(f"{b} is not further from the background than {a}")
 
-def lum(h):
-    h = h.lstrip("#")
-    return 0.2126 * _lin(h[0:2]) + 0.7152 * _lin(h[2:4]) + 0.0722 * _lin(h[4:6])
+    for s in ["foreground", "foreground-bright"] + [r for role in v.ROLES for r in (role, f"{role}-bright")]:
+        c = v.contrast(colors[s], bg)
+        if c < AA_TEXT:
+            errors.append(f"{s} on background is {c:.2f}:1, want >= {AA_TEXT}")
 
-
-def contrast(a, b):
-    la, lb = lum(a), lum(b)
-    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
-
-
-def audit(name, colors):
-    issues = []
-    ramp = [colors.get(f"base{i:02d}") for i in range(8)]
-    if not all(ramp):
-        issues.append("ramp missing base00-07")
-    else:
-        ls = [lum(c) for c in ramp]
-        asc = all(ls[i] < ls[i + 1] for i in range(7))
-        desc = all(ls[i] > ls[i + 1] for i in range(7))
-        if not (asc or desc):
-            bad = [
-                f"base0{i}->base0{i + 1}"
-                for i in range(7)
-                if not (ls[i] < ls[i + 1]) and not (ls[i] > ls[i + 1])
-            ]
-            issues.append(f"ramp non-monotone ({', '.join(bad)})")
-    bg, fg = colors.get("base00"), colors.get("base05")
-    if bg and fg:
-        cr = contrast(bg, fg)
-        if cr < 4.5:
-            issues.append(f"text contrast base05/base00 = {cr:.2f}:1 (< 4.5)")
-    for c in "89ABCDEF":
-        fn = colors.get(f"base0{c}")
-        if bg and fn:
-            cr = contrast(bg, fn)
-            if cr < 4.5:
-                issues.append(f"base0{c} on base00 = {cr:.2f}:1 (< 4.5)")
-    return issues
+    for role in v.ROLES + ["foreground"]:
+        n, b = role, f"{role}-bright"
+        if (L[b] - L[n]) * away <= 0:
+            errors.append(f"{b} is not further from the background than {n} in lightness")
+        if v.contrast(colors[b], bg) <= v.contrast(colors[n], bg):
+            errors.append(f"{b} does not contrast more with the background than {n}")
+    return errors
 
 
 def main():
-    themes = sorted(
-        d.name for d in ROOT.iterdir() if d.is_dir() and d.name not in SKIP and not d.name.startswith(".")
-    )
     failed = 0
-    for t in themes:
-        for variant in ("night", "day"):
-            p = ROOT / t / f"{variant}.toml"
-            if not p.exists():
-                continue
-            issues = audit(f"{t}/{variant}", parse(p))
-            if issues:
+    count = 0
+    for d in v.theme_dirs():
+        for variant in v.POLARITIES:
+            count += 1
+            for e in audit(v.load(d / f"{variant}.toml")["colors"]):
+                print(f"  FAIL {d.name}/{variant}.toml: {e}")
                 failed += 1
-                print(f"[FAIL] {t}/{variant}: " + "; ".join(issues))
-            else:
-                print(f"[OK]   {t}/{variant}")
-    print("=" * 60)
     if failed:
-        print(f"{failed} variant(s) failed the ramp/contrast bars.")
         return 1
-    print("All themes pass: monotone ramps + WCAG AA contrast.")
+    print(f"  ok   {count} variants pass ordering, WCAG AA and bright > normal")
     return 0
 
 

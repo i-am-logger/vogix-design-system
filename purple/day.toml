@@ -1,22 +1,22 @@
 # Purple theme - day variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#ebe2f6"
-base01 = "#cdb9e6"
-base02 = "#b7a0d6"
-base03 = "#9580bc"
-base04 = "#7a619e"
-base05 = "#473461"
-base06 = "#322343"
-base07 = "#191222"
-base08 = "#1f7340"
-base09 = "#8f4e0c"
-base0A = "#7e6308"
-base0B = "#b3253f"
-base0C = "#0c7064"
-base0D = "#3450bf"
-base0E = "#8a3a8f"
-base0F = "#6f34a3"
+background        = "#ebe2f6"  # ANSI 0
+danger            = "#b3253f"  # ANSI 1
+success           = "#1f7340"  # ANSI 2
+warning           = "#8f4e0c"  # ANSI 3
+link              = "#3450bf"  # ANSI 4
+highlight         = "#8a3a8f"  # ANSI 5
+active            = "#0c7064"  # ANSI 6
+foreground        = "#473461"  # ANSI 7
+background-bright = "#9580bc"  # ANSI 8
+danger-bright     = "#720018"  # ANSI 9
+success-bright    = "#004414"  # ANSI 10
+warning-bright    = "#592300"  # ANSI 11
+link-bright       = "#121b8a"  # ANSI 12
+highlight-bright  = "#58005e"  # ANSI 13
+active-bright     = "#004138"  # ANSI 14
+foreground-bright = "#191222"  # ANSI 15

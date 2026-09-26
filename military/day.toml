@@ -1,23 +1,23 @@
 # Military theme - day variant
 # Night-vision tactical green — P39 phosphor
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#dcf2df"
-base01 = "#bce0c2"
-base02 = "#9ccda6"
-base03 = "#74ad81"
-base04 = "#4f7d5b"
-base05 = "#34593e"
-base06 = "#1d3a26"
-base07 = "#08160c"
-base08 = "#177033"
-base09 = "#8a5410"
-base0A = "#6b5d00"
-base0B = "#b51f1a"
-base0C = "#0a705e"
-base0D = "#1a5f96"
-base0E = "#6e34ab"
-base0F = "#4c5f2a"
+background        = "#dcf2df"  # ANSI 0
+danger            = "#b51f1a"  # ANSI 1
+success           = "#177033"  # ANSI 2
+warning           = "#8a5410"  # ANSI 3
+link              = "#1a5f96"  # ANSI 4
+highlight         = "#6e34ab"  # ANSI 5
+active            = "#0a705e"  # ANSI 6
+foreground        = "#34593e"  # ANSI 7
+background-bright = "#74ad81"  # ANSI 8
+danger-bright     = "#720000"  # ANSI 9
+success-bright    = "#004204"  # ANSI 10
+warning-bright    = "#552800"  # ANSI 11
+link-bright       = "#003266"  # ANSI 12
+highlight-bright  = "#440079"  # ANSI 13
+active-bright     = "#004133"  # ANSI 14
+foreground-bright = "#08160c"  # ANSI 15

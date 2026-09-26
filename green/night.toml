@@ -1,23 +1,23 @@
 # Green theme - night variant
 # Classic P1 green CRT phosphor
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#04140a"
-base01 = "#0c2014"
-base02 = "#163524"
-base03 = "#235138"
-base04 = "#3a7a58"
-base05 = "#69b58c"
-base06 = "#a4dabd"
-base07 = "#dcf3e6"
-base08 = "#3ad07a"
-base09 = "#e0a341"
-base0A = "#e6cf52"
-base0B = "#f0635f"
-base0C = "#43c9b0"
-base0D = "#5ab0e6"
-base0E = "#b985e8"
-base0F = "#8a9d6a"
+background        = "#04140a"  # ANSI 0
+danger            = "#f0635f"  # ANSI 1
+success           = "#3ad07a"  # ANSI 2
+warning           = "#e0a341"  # ANSI 3
+link              = "#5ab0e6"  # ANSI 4
+highlight         = "#b985e8"  # ANSI 5
+active            = "#43c9b0"  # ANSI 6
+foreground        = "#69b58c"  # ANSI 7
+background-bright = "#235138"  # ANSI 8
+danger-bright     = "#ff9089"  # ANSI 9
+success-bright    = "#5beb93"  # ANSI 10
+warning-bright    = "#fbbd5d"  # ANSI 11
+link-bright       = "#78ceff"  # ANSI 12
+highlight-bright  = "#d9a4ff"  # ANSI 13
+active-bright     = "#62e4ca"  # ANSI 14
+foreground-bright = "#dcf3e6"  # ANSI 15

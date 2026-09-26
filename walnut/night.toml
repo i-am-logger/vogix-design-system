@@ -1,23 +1,23 @@
 # Walnut theme - night variant
 # Dark stained wood
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#160f09"
-base01 = "#241910"
-base02 = "#34261a"
-base03 = "#4c3a28"
-base04 = "#6e563e"
-base05 = "#a8896a"
-base06 = "#cbac8a"
-base07 = "#f1ddc9"
-base08 = "#7d9850"
-base09 = "#c2701c"
-base0A = "#d4ac3e"
-base0B = "#dc5544"
-base0C = "#5fa39a"
-base0D = "#6f9ad0"
-base0E = "#b083c4"
-base0F = "#a87a48"
+background        = "#160f09"  # ANSI 0
+danger            = "#dc5544"  # ANSI 1
+success           = "#7d9850"  # ANSI 2
+warning           = "#c2701c"  # ANSI 3
+link              = "#6f9ad0"  # ANSI 4
+highlight         = "#b083c4"  # ANSI 5
+active            = "#5fa39a"  # ANSI 6
+foreground        = "#a8896a"  # ANSI 7
+background-bright = "#4c3a28"  # ANSI 8
+danger-bright     = "#ff7d6a"  # ANSI 9
+success-bright    = "#a1be74"  # ANSI 10
+warning-bright    = "#ec974b"  # ANSI 11
+link-bright       = "#90bcf4"  # ANSI 12
+highlight-bright  = "#d3a4e7"  # ANSI 13
+active-bright     = "#82c6bd"  # ANSI 14
+foreground-bright = "#f1ddc9"  # ANSI 15

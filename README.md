@@ -1,140 +1,109 @@
-# vogix16 Themes
+# vogix2 Themes
 
-Color themes for the [vogix16 design system](docs/design-system.md), used by [Vogix](https://github.com/i-am-logger/vogix).
+Color themes and the design system for [Vogix](https://github.com/i-am-logger/vogix).
 
-<img src="assets/vogix16_yoga.svg" width="100%" alt="The default yoga theme (dark + light)">
+<img src="assets/vogix2_yoga.svg" width="100%" alt="The default yoga theme: eight scales, night and day">
 
-> The default **yoga** theme, dark + light. Browse all 25 in the [theme gallery](THEMES.md). All previews are generated from the theme TOMLs by `scripts/generate-previews.py`.
+> The default **yoga** theme. Each row is a scale: level 1 is the theme's
+> normal color (ANSI n), level 8 its bright (ANSI n+8), the levels between
+> computed. Browse all 25 in the [theme gallery](THEMES.md).
 
-## Design System
+## The idea
 
-The vogix16 scheme is a semantic design system where colors convey functional meaning:
+A vogix2 theme is **16 colors, one per ANSI slot, named by role** —
+`background`, `danger`, `success`, `warning`, `link`, `highlight`, `active`,
+`foreground`, and each one's `-bright`. So every theme is a working ANSI
+terminal palette *and* a functional design system: colors mean something
+(danger, success, the active item), and the hue that fills a role is the
+theme's choice.
 
-- **Monochromatic base** (base00-base07): UI structure from background to bright
-- **Functional colors** (base08-base0F): Semantic purpose (success, warning, notice, danger, etc.)
+Between each normal and its bright, a consumer computes any number of levels —
+8, 16, 256 — in Oklab, so the steps look even and the role keeps its hue.
+base16, base24 and ANSI themes import onto the same 16 slots.
 
-See [docs/design-system.md](docs/design-system.md) for the complete philosophy and color usage guidelines.
+- **[Design system](docs/design-system.md)** — the spec: slots, file format,
+  scales, legibility, importing.
+- **[Worked examples](docs/examples.md)** — every rule applied, with numbers.
+- **[Research](docs/research/)** — pinned primary sources, notes, and the
+  decision register.
+- **[Conformance vectors](docs/conformance/vectors.json)** — what an
+  implementation must reproduce.
 
-## Repository Structure
+## Repository structure
 
 ```
-vogix16-themes/
-├── {theme}/              # Theme directories
-│   ├── day.toml          # Light polarity variant
-│   └── night.toml        # Dark polarity variant
-├── assets/               # Theme preview SVGs
-├── docs/
-│   └── design-system.md  # vogix16 scheme philosophy
-└── scripts/              # Theme development tools
+{theme}/              day.toml (light) and night.toml (dark)
+assets/               generated SVG previews
+docs/
+  design-system.md    the spec
+  examples.md         generated worked examples
+  conformance/        generated conformance vectors
+  research/           sources (sha256-pinned) and notes
+scripts/              the reference implementation and checks
 ```
 
-## Theme Format
-
-Each variant file contains:
+## Theme format
 
 ```toml
-# Theme name - variant name
-# Scheme: vogix16
+# Yoga theme - night variant
+# Scheme: vogix2
 
-polarity = "dark"  # or "light"
+polarity = "dark"
 
 [colors]
-base00 = "#262626"  # Background
-base01 = "#333333"  # Surface
-base02 = "#3b3028"  # Selection
-base03 = "#54433a"  # Comments
-base04 = "#6c5d53"  # Borders
-base05 = "#a29990"  # Text
-base06 = "#cbc3bc"  # Headings
-base07 = "#f6f5f0"  # Bright
-base08 = "#d7503c"  # Success
-base09 = "#835538"  # Warning
-base0A = "#bfa46f"  # Notice
-base0B = "#4d5645"  # Danger
-base0C = "#8694a8"  # Active
-base0D = "#658fbd"  # Link
-base0E = "#896ea4"  # Highlight
-base0F = "#7a5c42"  # Special
+background        = "#232020"  # ANSI 0
+danger            = "#f0635a"  # ANSI 1
+success           = "#6cc06c"  # ANSI 2
+warning           = "#e6a23c"  # ANSI 3
+link              = "#6aa0e6"  # ANSI 4
+highlight         = "#c98be0"  # ANSI 5
+active            = "#5ec8d8"  # ANSI 6
+foreground        = "#a89c90"  # ANSI 7
+background-bright = "#51463e"  # ANSI 8
+danger-bright     = "#ff9085"  # ANSI 9
+success-bright    = "#88dd87"  # ANSI 10
+warning-bright    = "#ffbc59"  # ANSI 11
+link-bright       = "#89c0ff"  # ANSI 12
+highlight-bright  = "#e7a7ff"  # ANSI 13
+active-bright     = "#78e0f1"  # ANSI 14
+foreground-bright = "#f7f4ee"  # ANSI 15
 ```
 
-> The functional **role** is fixed by slot (`base08` is always success, `base0B` danger, …) — the **hue** is the theme's editorial/cultural choice. This example is `aikido` (Japanese convention: success red, danger green); a Western theme like `yoga` uses green for success and red for danger. See [docs/design-system.md](docs/design-system.md).
+## Available themes
 
-## Available Themes
-
-19 themes organized into 4 categories:
+25 themes, each with a night (dark) and a day (light) variant:
 
 | Category | Themes |
 |----------|--------|
-| **Natural** | aikido, arctic_aurora, crystal_cave, desert, forest_night, green, nordic, ocean_depths, sepia, volcanic |
-| **Hacker** | cyberspace, ghost, mainframe, matrix |
+| **Natural** | aikido, arctic_aurora, crystal_cave, desert, forest_night, green, nordic, ocean_depths, sepia, volcanic, walnut, yoga |
+| **Hacker** | amber, cyber, cyberspace, ghost, mainframe, matrix, military, white |
 | **Modern** | blue, futuristic, purple |
 | **Vintage** | orange, retro |
 
-**[View Full Theme Gallery with Previews →](THEMES.md)**
+**[Theme gallery with previews →](THEMES.md)**
 
-## Usage with Vogix
+## Development
 
-This repository is used as a flake input in Vogix:
+The environment is [devenv](https://devenv.sh); `devenv test` runs exactly
+what CI runs:
 
-```nix
-{
-  inputs.vogix16-themes.url = "github:i-am-logger/vogix16-themes";
-}
-```
+| task | checks |
+|---|---|
+| `test:fmt` | treefmt (ruff, nixpkgs-fmt, shfmt, shellcheck) |
+| `test:sources` | every cited source is pinned and hashes right |
+| `test:reference` | the reference implementation's own properties |
+| `test:themes` | structure and quality of every theme |
+| `test:previews` | the SVG previews match the theme files |
+| `test:examples` | the worked examples and vectors match the reference |
 
-## Theme Development
+See [scripts/README.md](scripts/README.md) for the scripts.
 
-### Creating a New Theme
+### Creating a theme
 
-1. Create a new directory with your theme name (lowercase, underscores for spaces)
-2. Add `day.toml` (light polarity) and `night.toml` (dark polarity) variants
-3. Follow the [design system guidelines](docs/design-system.md)
-4. Test with the validation scripts
-
-### Development Scripts
-
-Scripts in `scripts/` help with theme development:
-
-```bash
-# Extract colors from SVG mockups
-python3 scripts/extract-themes.py
-
-# Validate theme structure
-python3 scripts/validate-themes.py
-
-# Verify colors match SVG sources
-python3 scripts/verify-theme-colors.py
-
-# Preview theme colors in terminal
-./scripts/preview-themes.sh
-```
-
-See [scripts/README.md](scripts/README.md) for detailed documentation.
-
-### SVG Assets
-
-The `assets/` directory contains SVG previews of each theme, showing both dark and light variants side-by-side. These are used for:
-
-- Visual reference when designing themes
-- Documentation and README display
-- Color extraction via `extract-themes.py`
-
-## Contributing
-
-1. Fork this repository
-2. Create your theme following the format above
-3. Run validation scripts to ensure correctness
-4. Submit a pull request with:
-   - Theme files (`{name}/day.toml`, `{name}/night.toml`)
-   - SVG preview (`assets/vogix16_{name}.svg`) - optional but appreciated
-   - Brief description of the theme's inspiration
-
-### Theme Guidelines
-
-- **Monochromatic base**: base00-base07 should form a cohesive progression
-- **Functional colors**: base08-base0F maintain semantic meaning per the design system
-- **Contrast**: Ensure sufficient contrast for accessibility
-- **Both variants**: Include both day (light) and night (dark) variants
+1. Create `{name}/night.toml` and `{name}/day.toml` with all 16 slots.
+2. Choose hues per role; keep structure in the background and foreground scales.
+3. `devenv shell -- dev-previews`, then `devenv test`.
+4. Add the theme to [THEMES.md](THEMES.md).
 
 ## License
 

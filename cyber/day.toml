@@ -1,23 +1,23 @@
 # Cyber theme - day variant
 # Neon futuristic cyan
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#e6faf7"
-base01 = "#c2eee8"
-base02 = "#97dcd3"
-base03 = "#5fb3a9"
-base04 = "#33867d"
-base05 = "#1b5b54"
-base06 = "#0c3530"
-base07 = "#03100f"
-base08 = "#077a45"
-base09 = "#8f5400"
-base0A = "#6f6200"
-base0B = "#b80e34"
-base0C = "#06756f"
-base0D = "#0f5cb5"
-base0E = "#742db0"
-base0F = "#09655c"
+background        = "#e6faf7"  # ANSI 0
+danger            = "#b80e34"  # ANSI 1
+success           = "#077a45"  # ANSI 2
+warning           = "#8f5400"  # ANSI 3
+link              = "#0f5cb5"  # ANSI 4
+highlight         = "#742db0"  # ANSI 5
+active            = "#06756f"  # ANSI 6
+foreground        = "#1b5b54"  # ANSI 7
+background-bright = "#5fb3a9"  # ANSI 8
+danger-bright     = "#710013"  # ANSI 9
+success-bright    = "#00471b"  # ANSI 10
+warning-bright    = "#572900"  # ANSI 11
+link-bright       = "#002b81"  # ANSI 12
+highlight-bright  = "#470079"  # ANSI 13
+active-bright     = "#00443f"  # ANSI 14
+foreground-bright = "#03100f"  # ANSI 15

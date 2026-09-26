@@ -1,23 +1,23 @@
 # White theme - night variant
 # Classic P4 white CRT phosphor — neutral monochrome
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#121316"
-base01 = "#1f2024"
-base02 = "#2f3036"
-base03 = "#4b4d54"
-base04 = "#73757e"
-base05 = "#a4a6b0"
-base06 = "#cdcfd8"
-base07 = "#f2f3f8"
-base08 = "#5cc274"
-base09 = "#e0993f"
-base0A = "#e6cf4a"
-base0B = "#f05f5f"
-base0C = "#48bcc4"
-base0D = "#5c9ce6"
-base0E = "#b27ae0"
-base0F = "#7f93b8"
+background        = "#121316"  # ANSI 0
+danger            = "#f05f5f"  # ANSI 1
+success           = "#5cc274"  # ANSI 2
+warning           = "#e0993f"  # ANSI 3
+link              = "#5c9ce6"  # ANSI 4
+highlight         = "#b27ae0"  # ANSI 5
+active            = "#48bcc4"  # ANSI 6
+foreground        = "#a4a6b0"  # ANSI 7
+background-bright = "#4b4d54"  # ANSI 8
+danger-bright     = "#ff8d89"  # ANSI 9
+success-bright    = "#79df8f"  # ANSI 10
+warning-bright    = "#feb55d"  # ANSI 11
+link-bright       = "#7dbeff"  # ANSI 12
+highlight-bright  = "#d59cff"  # ANSI 13
+active-bright     = "#68d9e1"  # ANSI 14
+foreground-bright = "#f2f3f8"  # ANSI 15

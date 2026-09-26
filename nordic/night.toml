@@ -1,22 +1,22 @@
 # Nordic theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#2e3440"
-base01 = "#3b4252"
-base02 = "#434c5e"
-base03 = "#4c566a"
-base04 = "#7b88a1"
-base05 = "#abb5c9"
-base06 = "#d8dee9"
-base07 = "#eceff4"
-base08 = "#8fbcbb"
-base09 = "#ebcb8b"
-base0A = "#d8a878"
-base0B = "#e0828c"
-base0C = "#88c0d0"
-base0D = "#81a1c1"
-base0E = "#c8a3c2"
-base0F = "#a3be8c"
+background        = "#2e3440"  # ANSI 0
+danger            = "#e0828c"  # ANSI 1
+success           = "#8fbcbb"  # ANSI 2
+warning           = "#ebcb8b"  # ANSI 3
+link              = "#81a1c1"  # ANSI 4
+highlight         = "#c8a3c2"  # ANSI 5
+active            = "#88c0d0"  # ANSI 6
+foreground        = "#abb5c9"  # ANSI 7
+background-bright = "#4c566a"  # ANSI 8
+danger-bright     = "#ffa0aa"  # ANSI 9
+success-bright    = "#a8d5d4"  # ANSI 10
+warning-bright    = "#fbdb9a"  # ANSI 11
+link-bright       = "#a0c1e2"  # ANSI 12
+highlight-bright  = "#e2bcdc"  # ANSI 13
+active-bright     = "#a0d8e9"  # ANSI 14
+foreground-bright = "#eceff4"  # ANSI 15

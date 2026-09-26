@@ -1,22 +1,22 @@
 # Retro theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#221f1a"
-base01 = "#322d26"
-base02 = "#463f35"
-base03 = "#5f574a"
-base04 = "#847a6a"
-base05 = "#b5aa94"
-base06 = "#d7ccb6"
-base07 = "#f3ead6"
-base08 = "#8faf6a"
-base09 = "#e0a24e"
-base0A = "#d8c862"
-base0B = "#e07a6e"
-base0C = "#6cb5b0"
-base0D = "#7e9dcb"
-base0E = "#b793c4"
-base0F = "#c98f63"
+background        = "#221f1a"  # ANSI 0
+danger            = "#e07a6e"  # ANSI 1
+success           = "#8faf6a"  # ANSI 2
+warning           = "#e0a24e"  # ANSI 3
+link              = "#7e9dcb"  # ANSI 4
+highlight         = "#b793c4"  # ANSI 5
+active            = "#6cb5b0"  # ANSI 6
+foreground        = "#b5aa94"  # ANSI 7
+background-bright = "#5f574a"  # ANSI 8
+danger-bright     = "#ff9a8d"  # ANSI 9
+success-bright    = "#acce87"  # ANSI 10
+warning-bright    = "#fbbc69"  # ANSI 11
+link-bright       = "#9dbeed"  # ANSI 12
+highlight-bright  = "#d6b1e3"  # ANSI 13
+active-bright     = "#89d3cd"  # ANSI 14
+foreground-bright = "#f3ead6"  # ANSI 15

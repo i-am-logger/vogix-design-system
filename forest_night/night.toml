@@ -1,22 +1,22 @@
 # Forest Night theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#0e1712"
-base01 = "#17241b"
-base02 = "#283a2c"
-base03 = "#3d5340"
-base04 = "#5f7e63"
-base05 = "#8aa892"
-base06 = "#b7c8bd"
-base07 = "#eef2ec"
-base08 = "#7fb0c9"
-base09 = "#e0b96a"
-base0A = "#d0904c"
-base0B = "#d96a6a"
-base0C = "#8fd4ea"
-base0D = "#9ec98a"
-base0E = "#c79bd1"
-base0F = "#c79b6f"
+background        = "#0e1712"  # ANSI 0
+danger            = "#d96a6a"  # ANSI 1
+success           = "#7fb0c9"  # ANSI 2
+warning           = "#e0b96a"  # ANSI 3
+link              = "#9ec98a"  # ANSI 4
+highlight         = "#c79bd1"  # ANSI 5
+active            = "#8fd4ea"  # ANSI 6
+foreground        = "#8aa892"  # ANSI 7
+background-bright = "#3d5340"  # ANSI 8
+danger-bright     = "#ff8e8c"  # ANSI 9
+success-bright    = "#9bcde6"  # ANSI 10
+warning-bright    = "#f6ce7f"  # ANSI 11
+link-bright       = "#b4e0a0"  # ANSI 12
+highlight-bright  = "#e2b5ed"  # ANSI 13
+active-bright     = "#a1e6fd"  # ANSI 14
+foreground-bright = "#eef2ec"  # ANSI 15

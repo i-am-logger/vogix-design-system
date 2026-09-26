@@ -1,22 +1,22 @@
 # Arctic Aurora theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#0f1724"
-base01 = "#1c2735"
-base02 = "#2d3d50"
-base03 = "#3f546b"
-base04 = "#6b8cae"
-base05 = "#a9c0d9"
-base06 = "#d5e3f0"
-base07 = "#f0f8ff"
-base08 = "#5f9de0"
-base09 = "#f0a35e"
-base0A = "#f1d06a"
-base0B = "#5ce6a0"
-base0C = "#56c2f5"
-base0D = "#8fb4dd"
-base0E = "#c89bf0"
-base0F = "#7fd4c4"
+background        = "#0f1724"  # ANSI 0
+danger            = "#5ce6a0"  # ANSI 1
+success           = "#5f9de0"  # ANSI 2
+warning           = "#f0a35e"  # ANSI 3
+link              = "#8fb4dd"  # ANSI 4
+highlight         = "#c89bf0"  # ANSI 5
+active            = "#56c2f5"  # ANSI 6
+foreground        = "#a9c0d9"  # ANSI 7
+background-bright = "#3f546b"  # ANSI 8
+danger-bright     = "#71f9b2"  # ANSI 9
+success-bright    = "#80bfff"  # ANSI 10
+warning-bright    = "#ffbb76"  # ANSI 11
+link-bright       = "#a8cef8"  # ANSI 12
+highlight-bright  = "#e2b4ff"  # ANSI 13
+active-bright     = "#75dbff"  # ANSI 14
+foreground-bright = "#f0f8ff"  # ANSI 15

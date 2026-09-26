@@ -1,22 +1,22 @@
 # Purple theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#191222"
-base01 = "#241a30"
-base02 = "#322343"
-base03 = "#473461"
-base04 = "#7a619e"
-base05 = "#b7a0d6"
-base06 = "#cdb9e6"
-base07 = "#ebe2f6"
-base08 = "#6fb98a"
-base09 = "#e0a85a"
-base0A = "#ead07a"
-base0B = "#e06a82"
-base0C = "#52c6b0"
-base0D = "#9aa8e8"
-base0E = "#d98fd0"
-base0F = "#b884e0"
+background        = "#191222"  # ANSI 0
+danger            = "#e06a82"  # ANSI 1
+success           = "#6fb98a"  # ANSI 2
+warning           = "#e0a85a"  # ANSI 3
+link              = "#9aa8e8"  # ANSI 4
+highlight         = "#d98fd0"  # ANSI 5
+active            = "#52c6b0"  # ANSI 6
+foreground        = "#b7a0d6"  # ANSI 7
+background-bright = "#473461"  # ANSI 8
+danger-bright     = "#ff8ca3"  # ANSI 9
+success-bright    = "#8cd7a6"  # ANSI 10
+warning-bright    = "#fac173"  # ANSI 11
+link-bright       = "#b4c3ff"  # ANSI 12
+highlight-bright  = "#f6aaec"  # ANSI 13
+active-bright     = "#6fe1ca"  # ANSI 14
+foreground-bright = "#ebe2f6"  # ANSI 15

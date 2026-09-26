@@ -1,22 +1,22 @@
 # Cyberspace theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#06121f"
-base01 = "#0c2436"
-base02 = "#143a52"
-base03 = "#1d5872"
-base04 = "#2e8fa3"
-base05 = "#5fd9e0"
-base06 = "#9defee"
-base07 = "#dafffb"
-base08 = "#39ff8b"
-base09 = "#fcee0a"
-base0A = "#a6ff00"
-base0B = "#ff2a6d"
-base0C = "#00fff9"
-base0D = "#3ad1ff"
-base0E = "#c64dff"
-base0F = "#ff6bb0"
+background        = "#06121f"  # ANSI 0
+danger            = "#ff2a6d"  # ANSI 1
+success           = "#39ff8b"  # ANSI 2
+warning           = "#fcee0a"  # ANSI 3
+link              = "#3ad1ff"  # ANSI 4
+highlight         = "#c64dff"  # ANSI 5
+active            = "#00fff9"  # ANSI 6
+foreground        = "#5fd9e0"  # ANSI 7
+background-bright = "#1d5872"  # ANSI 8
+danger-bright     = "#ff829b"  # ANSI 9
+success-bright    = "#7cffa8"  # ANSI 10
+warning-bright    = "#fff625"  # ANSI 11
+link-bright       = "#71e5ff"  # ANSI 12
+highlight-bright  = "#df8bff"  # ANSI 13
+active-bright     = "#61ffff"  # ANSI 14
+foreground-bright = "#dafffb"  # ANSI 15

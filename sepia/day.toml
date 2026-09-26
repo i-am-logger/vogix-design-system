@@ -1,23 +1,23 @@
 # Sepia theme - day variant
 # Old photograph warmth
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "light"
 
 [colors]
-base00 = "#f3e8d6"
-base01 = "#e0cfb0"
-base02 = "#c9b088"
-base03 = "#a78c5e"
-base04 = "#7c633f"
-base05 = "#574329"
-base06 = "#39291a"
-base07 = "#1d1409"
-base08 = "#466e1e"
-base09 = "#9c5208"
-base0A = "#866018"
-base0B = "#b12c22"
-base0C = "#1c6f5e"
-base0D = "#2a6090"
-base0E = "#71438c"
-base0F = "#7e5026"
+background        = "#f3e8d6"  # ANSI 0
+danger            = "#b12c22"  # ANSI 1
+success           = "#466e1e"  # ANSI 2
+warning           = "#9c5208"  # ANSI 3
+link              = "#2a6090"  # ANSI 4
+highlight         = "#71438c"  # ANSI 5
+active            = "#1c6f5e"  # ANSI 6
+foreground        = "#574329"  # ANSI 7
+background-bright = "#a78c5e"  # ANSI 8
+danger-bright     = "#730000"  # ANSI 9
+success-bright    = "#1b4000"  # ANSI 10
+warning-bright    = "#602500"  # ANSI 11
+link-bright       = "#003460"  # ANSI 12
+highlight-bright  = "#45165d"  # ANSI 13
+active-bright     = "#004132"  # ANSI 14
+foreground-bright = "#1d1409"  # ANSI 15

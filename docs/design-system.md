@@ -1,170 +1,174 @@
-# Vogix16 Scheme Design System
+# vogix2 Design System
 
-> Functional colors for minimalist minds.
+> Functional colors for minimalist minds — ANSI-shaped, computed in between.
 
-<img src="../assets/vogix16_yoga.svg" width="100%" alt="The default yoga theme (dark + light)">
+<img src="../assets/vogix2_yoga.svg" width="100%" alt="The yoga theme: eight scales, night and day">
 
-## Color Scheme Philosophies
+vogix2 is the design system behind [Vogix](https://github.com/i-am-logger/vogix).
+A theme is **16 colors, one per ANSI slot, named by role**. Between each
+role's normal color and its bright color, a consumer computes as many levels
+as it needs — 8, 16, 256 — with the same result everywhere.
 
-Vogix supports 4 color schemes, each with a distinct philosophy. This document focuses on the vogix16 scheme, which is the default in Vogix.
+This page states the rules. [examples.md](examples.md) shows every rule
+applied with numbers, all computed by the reference implementation
+(`scripts/vogix2.py`); [research/](research/) holds the evidence and the
+decision register.
 
-| Scheme | Philosophy | Use Case |
-|--------|------------|----------|
-| **vogix16** | Semantic design system - colors convey functional meaning | Users who want colors to communicate status (errors, warnings, success) |
-| **base16** | Syntax highlighting standard - 16 colors for code categories | Developers wanting consistent syntax highlighting across editors |
-| **base24** | Extended syntax highlighting with bright colors | Developers wanting more color variety in syntax highlighting |
-| **ansi16** | Terminal ANSI standard - traditional color mappings | Users wanting familiar terminal color behavior |
+## 1. Functional, not decorative
 
-The documentation below focuses on the **vogix16 scheme philosophy**. Other schemes follow their respective standards.
+A color is used only when it tells the user something: an error, a success,
+the active item, a link. Structure — borders, file types, decoration — stays
+in the neutral background/foreground scales. The **role** of a slot is fixed;
+the **hue** that fills it is the theme's editorial and cultural choice:
+`yoga` paints success green and danger red, `aikido` (the Japanese
+convention) paints success red and danger green. Same roles, opposite hues.
 
-Vogix uses vogix16 as the default scheme unless configured otherwise.
+Ask of every colored element: **does this color communicate status, state, or
+information the user needs?** If not, use the background or foreground scale.
 
-## Vogix16 Scheme Definition
+## 2. The 16 slots
 
-The vogix16 scheme is inspired by Base16, but with key differences:
+Slot n is ANSI color n; slot n+8 is its bright variant.
 
-### Base Colors (Monochromatic UI Foundation)
+| ANSI | vogix2 | ANSI | vogix2 | use |
+|---|---|---|---|---|
+| 0 | `background` | 8 | `background-bright` | surfaces, from the main background up to comments and subtle text |
+| 1 | `danger` | 9 | `danger-bright` | errors, destructive actions, critical alerts |
+| 2 | `success` | 10 | `success-bright` | success, completion, additions |
+| 3 | `warning` | 11 | `warning-bright` | warnings, pending changes, rising load |
+| 4 | `link` | 12 | `link-bright` | links, interactive elements, primary actions |
+| 5 | `highlight` | 13 | `highlight-bright` | focus, highlighted content, secondary actions |
+| 6 | `active` | 14 | `active-bright` | the current selection, the active element |
+| 7 | `foreground` | 15 | `foreground-bright` | text, from body text up to the brightest emphasis |
 
-When using vogix16 in NixOS/home-manager, these colors are exposed with semantic names:
+A terminal given these 16 colors in ANSI order is themed correctly with no
+further configuration.
 
-- **base00** (`background`): Main background - Primary surface color (darkest in dark mode, lightest in light mode)
-- **base01** (`background-surface`): Alternative surfaces - Secondary panels, cards, subtle containers
-- **base02** (`background-selection`): Selection background - Hover states, active selections
-- **base03** (`foreground-comment`): Comments - Disabled content, subtle text, placeholders
-- **base04** (`foreground-border`): Borders & dividers - Separators, outlines, structural elements
-- **base05** (`foreground-text`): Main text - Primary content text and interface elements
-- **base06** (`foreground-heading`): Headings - Emphasized content, important text
-- **base07** (`foreground-bright`): High contrast - Highest visibility elements (lightest in dark mode, darkest in light mode)
+## 3. Theme files
 
-### Functional Colors (Semantic Purpose Colors)
+`<theme>/night.toml` (dark) and `<theme>/day.toml` (light):
 
-When using vogix16 in NixOS/home-manager, these colors are exposed with semantic names:
+```toml
+# Yoga theme - night variant
+# Scheme: vogix2
 
-- **base08** (`success`): Success/confirmed - Success states, completed actions, positive indicators
-- **base09** (`warning`): Warning/caution - Warning indicators, important notifications, cautionary elements
-- **base0A** (`notice`): Notice/attention - Status notifications, announcements, noteworthy information
-- **base0B** (`danger`): Error/danger - Error states, destructive actions, critical alerts
-- **base0C** (`active`): Active/current - Current selection, active element, focused content
-- **base0D** (`link`): Links/interactive - Clickable elements, links, primary actions, informational content
-- **base0E** (`highlight`): Focus/highlight - Focus indicators, highlighted content, secondary actions
-- **base0F** (`special`): Special states - System messages, specialized indicators, tertiary elements
+polarity = "dark"            # "dark" for night.toml, "light" for day.toml
 
-> **Important**: vogix16 defines functional colors by their semantic purpose, not by specific hues. The *role* (e.g. base08 = success) is fixed; the *hue* that fills it is the theme's editorial/cultural choice. While traditional Western associations (green for success, red for errors) may be used, they are not required — e.g. the **yoga** theme follows the Western convention (success green, danger red) while **aikido** follows the Japanese convention (success red, danger green). Same roles, opposite hues. What matters is that each functional color maintains its semantic meaning consistently across all interfaces and themes.
+[colors]
+background        = "#232020"  # ANSI 0
+danger            = "#f0635a"  # ANSI 1
+# … all 16 slots, lowercase #rrggbb
+foreground-bright = "#f7f4ee"  # ANSI 15
+```
 
-### Key Differences from Base16
+All 16 slots are required: a theme states its colors.
 
-1. **Monochromatic Base**: The base colors (base00-base07) form a monochromatic scale but aren't limited to grayscale. They can be any color family (green, blue, sepia, etc.), as long as they form a cohesive progression from darkest to lightest (or vice versa for light themes).
+## 4. Scales
 
-2. **Dark and Light Variants**: Themes have both dark and light variants. In dark variants, base00 is the darkest color and base07 is the lightest. In light variants, this is reversed: base00 is the lightest and base07 is the darkest.
+Each of the eight ANSI pairs is a **scale**: level 1 is the normal color
+(ANSI n), level N is the bright color (ANSI n+8). N is chosen by the consumer.
 
-3. **Strict Functional Color Usage**: Colors are assigned based on semantic function rather than aesthetics. Each functional color has a consistent purpose (e.g., base08 always represents success) even if the actual color used varies between themes.
+**Level k of N** is the point (k − 1)/(N − 1) along the straight line from
+normal to bright in **Oklab**, converted to sRGB, gamut-mapped, and rounded
+to `#rrggbb`. Levels 1 and N are the theme's own colors, exactly.
 
-4. **Not an ANSI Color Scheme**: vogix16 is a design system, not an ANSI terminal color scheme. Applications receive vogix16 colors through their own configuration files with semantic color names, not through ANSI escape codes.
+- **Oklab** makes equal steps look equal and keeps a role's hue from end to
+  end ([note A](research/notes/a-color-spaces.md)).
+- **Gamut mapping** follows CSS Color 4's binary search with local MINDE:
+  hold lightness and hue, reduce chroma until displayable, accepting a result
+  within one JND (deltaEOK 0.02) ([note C](research/notes/c-gamut-mapping.md)).
+- **Any N.** A coarse scale is a sample of a finer one. Past the largest
+  8-bit channel distance between the two ends, adjacent levels repeat a hex
+  value; that is the output's precision, not the model's.
 
-## Semantic Color Usage
+## 5. Bright means more prominent
 
-The core principle of vogix16 is using functional colors only when they convey information the user needs to know.
+On a dark theme bright is lighter; on a light theme, darker. Either way a
+bright end is further from the background than its normal, in Oklab lightness
+and in WCAG contrast.
 
-### Decision Framework
+When an importer must derive a missing end, it keeps the color's Oklab hue
+and chroma and moves its lightness **one third of the remaining way** to white
+(dark) or black (light), then gamut-maps. The inverse gives a normal end from
+a bright one.
 
-Ask yourself: **"Does this color communicate status, state, or information the user needs?"**
+## 6. Legibility
 
-**YES - Use Functional Colors:**
-- Error states, failures → `danger`
-- Success confirmations, completions → `success`
-- Warnings, cautions, alerts → `warning`
-- Important notices → `notice`
-- Resource utilization levels (CPU at 90% vs 10%)
-- Temperature/status gradients (cool → warm → hot)
-- Currently active/selected/focused items → `active`
-- Interactive elements, links → `link`
-- Highlighted content, focus indicators → `highlight`
-- Added/removed/modified content (git diffs, file changes)
+Every theme is audited (`scripts/audit-themes.py`):
 
-**NO - Use Monochromatic Base Colors:**
-- UI borders, dividers, structural elements
-- File type differentiation (unless indicating errors/warnings)
-- Syntax highlighting purely for aesthetics
-- Category labels without status meaning
-- Navigation elements
-- Decorative accents
-- Organizational groupings
+- `background` → `background-bright` → `foreground` → `foreground-bright`
+  move steadily away from the background in lightness;
+- `foreground`, `foreground-bright`, and every role, normal and bright, reach
+  WCAG 2.1 AA text contrast, **4.5:1**, on `background`
+  ([note B](research/notes/b-contrast.md));
+- every bright is more prominent than its normal.
 
-### Practical Examples
+## 7. Importing other schemes
 
-**System Monitor (btop):**
-- ✓ CPU gradient: low → `foreground-comment`, moderate → `warning`, high → `danger` (semantic: user needs to know utilization)
-- ✓ Selected item → `active` (semantic: indicates current focus)
-- ✗ Box borders → all use `foreground-border` (not semantic: just structure)
+Every foreign slot goes to the vogix2 slot of its ANSI number
+([note D](research/notes/d-scheme-shapes.md)). Hue-named slots take the
+conventional role: red → danger, green → success, yellow → warning,
+blue → link, magenta → highlight, cyan → active.
 
-**Version Control (git):**
-- ✓ Added lines → `success` (semantic: successful addition)
-- ✓ Removed lines → `danger` (semantic: deletion)
-- ✓ Modified hunks → `warning` (semantic: pending changes)
-- ✗ File paths, line numbers → monochromatic (not semantic: just structure)
+| ANSI | vogix2 | ansi16 | base16 | base24 |
+|---|---|---|---|---|
+| 0 | background | color00 | base00 | base00 |
+| 1 | danger | color01 | base08 | base08 |
+| 2 | success | color02 | base0B | base0B |
+| 3 | warning | color03 | base0A | base0A |
+| 4 | link | color04 | base0D | base0D |
+| 5 | highlight | color05 | base0E | base0E |
+| 6 | active | color06 | base0C | base0C |
+| 7 | foreground | color07 | base05 | base05 |
+| 8 | background-bright | color08 | base03 | base03 |
+| 9 | danger-bright | color09 | *placed* | base12 |
+| 10 | success-bright | color10 | *placed* | base14 |
+| 11 | warning-bright | color11 | *placed* | base13 |
+| 12 | link-bright | color12 | *placed* | base16 |
+| 13 | highlight-bright | color13 | *placed* | base17 |
+| 14 | active-bright | color14 | *placed* | base15 |
+| 15 | foreground-bright | color15 | base07 | base07 |
 
-**File Listings (ls/eza):**
-- ✓ Permission errors → `danger` (semantic: access denied)
-- ✓ Symbolic link errors → `warning` (semantic: broken link)
-- ✗ File types (directories, executables) → monochromatic (not semantic: just categorization)
+**ansi16 and base24** give both ends of every scale; nothing is computed.
 
-## Application Integration
+**base16** gives one color per role, and it may belong anywhere on the role's
+scale — the normal end, the bright end, or a level between. The whole palette
+places it: the palette's own `base05` → `base07` (foreground →
+foreground-bright) is its normal → bright in lightness, so the role color's
+lightness measured along that span, clamped, gives its level k of N. Both
+ends are then built — same hue and chroma, under the bright rule of section 5
+— so that level k is the given color.
 
-### Direct Configuration (Recommended)
+`base01`, `base02`, `base04`, `base06`, `base09`, `base0F` (and base24's
+`base10`, `base11`) have no ANSI number and no vogix2 slot.
 
-Applications should integrate with vogix16 by:
-- Reading vogix16 configuration files with semantic color names
-- Mapping semantic names to their own color requirements
-- Following vogix16's minimalist principles in their color usage
+## 8. Using the colors
 
-**Supported applications**: btop, alacritty (UI), neovim, vim, tmux, and more (see `nix/modules/applications/`)
+Terminal emulators get the 16 colors in ANSI order. Applications configured
+directly use role names and levels, for example:
 
-#### Example: btop (System Monitor)
+- **btop** — borders `background-bright`; text `foreground`; CPU load from
+  `foreground` through `warning` to `danger`; selection `active`.
+- **git diff** — added `success`, removed `danger`, changed `warning`; a
+  hunk's background a low level of the same scale.
+- **eza / ls** — permission errors `danger`, broken links `warning`; file
+  types stay in the foreground scale.
 
-btop demonstrates proper semantic color usage:
+## 9. From vogix16
 
-**Monochromatic (structural elements):**
-- All box borders → `foreground-border` (same color, no semantic meaning)
-- Main text → `foreground-text`
-- Titles → `foreground-heading`
-- Graph text → `foreground-text`
+vogix2 replaces vogix16 ([decision register](research/notes/v-decisions.md)):
 
-**Semantic (functional indicators):**
-- CPU usage gradient: low → `foreground-comment`, moderate → `warning`, high → `danger`
-- Temperature gradient: cool → `foreground-comment`, warm → `warning`, hot → `danger`
-- Memory usage: low → `foreground-comment`, moderate → `warning`, high → `danger`
-- Selected item → `active` (indicates current focus)
+| vogix16 | vogix2 |
+|---|---|
+| base00 background | `background` |
+| base03 foreground-comment | `background-bright` |
+| base05 foreground-text | `foreground` |
+| base07 foreground-bright | `foreground-bright` |
+| base08 success · base09 warning · base0B danger | `success` · `warning` · `danger` |
+| base0C active · base0D link · base0E highlight | `active` · `link` · `highlight` |
+| base01 surface · base02 selection · base06 heading | levels of the background / foreground scales |
+| base04 border | no slot (open: see decision D8) |
+| base0A notice · base0F special | removed |
 
-The key principle: Resource utilization levels ARE semantic information. The user needs to know when CPU is at 90% (danger) vs 50% (warning) vs 10% (normal). This is not decorative - it's functional color usage.
-
-#### Example: git (Version Control)
-
-Another proper semantic usage:
-
-**Semantic:**
-- Added lines → `success` (successful addition)
-- Removed lines → `danger` (deletion/removal)
-- Modified hunks → `warning` (changes pending review)
-
-**Monochromatic:**
-- File paths, line numbers, diff headers → monochromatic scale
-
-### Terminal Emulator ANSI (Minimal Passthrough)
-
-Terminal emulators (alacritty, Linux console) provide minimal ANSI color mappings:
-
-**Minimal ANSI Mapping**:
-- ANSI colors 0,7,8,15 → Monochromatic base (background, foreground, comments, bright)
-- ANSI colors 1,9 (red) → `danger` (semantic: errors)
-- ANSI colors 2,10 (green) → `success` (semantic: success states)
-- ANSI colors 3,11 (yellow) → `warning` (semantic: warnings)
-- ANSI colors 4,5,6,12,13,14 (blue/magenta/cyan) → Monochromatic foreground shades
-
-This minimal mapping ensures:
-- Terminal remains minimal by default
-- Only semantic colors appear through ANSI passthrough
-- Applications needing more colors should use direct vogix16 configs
-- No "accidental" decorative colors from unconfigured applications
-
-**Key Principle**: ANSI passthrough is a practical necessity, not the primary integration method. For full vogix16 support, applications should be configured directly with semantic color names.
-
+The six role brights did not exist in vogix16; they were derived with the rule
+of section 5 and committed as authored colors (`scripts/convert-vogix16.py`).

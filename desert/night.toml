@@ -1,22 +1,22 @@
 # Desert theme - night variant
-# Scheme: vogix16
+# Scheme: vogix2
 
 polarity = "dark"
 
 [colors]
-base00 = "#291f17"
-base01 = "#382b21"
-base02 = "#48392d"
-base03 = "#5b4a3c"
-base04 = "#80695a"
-base05 = "#a89484"
-base06 = "#d2c6b4"
-base07 = "#f6f1e7"
-base08 = "#d2703f"
-base09 = "#d99a3e"
-base0A = "#e6c468"
-base0B = "#8fa06f"
-base0C = "#5bb3aa"
-base0D = "#e57d35"
-base0E = "#cd8b86"
-base0F = "#9ec46a"
+background        = "#291f17"  # ANSI 0
+danger            = "#8fa06f"  # ANSI 1
+success           = "#d2703f"  # ANSI 2
+warning           = "#d99a3e"  # ANSI 3
+link              = "#e57d35"  # ANSI 4
+highlight         = "#cd8b86"  # ANSI 5
+active            = "#5bb3aa"  # ANSI 6
+foreground        = "#a89484"  # ANSI 7
+background-bright = "#5b4a3c"  # ANSI 8
+danger-bright     = "#b0c28f"  # ANSI 9
+success-bright    = "#fa9564"  # ANSI 10
+warning-bright    = "#f7b65d"  # ANSI 11
+link-bright       = "#ff9d58"  # ANSI 12
+highlight-bright  = "#eeaaa4"  # ANSI 13
+active-bright     = "#7bd2c9"  # ANSI 14
+foreground-bright = "#f6f1e7"  # ANSI 15
