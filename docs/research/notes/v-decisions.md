@@ -32,7 +32,7 @@ need to extend beyond the theme's ends (e.g. a darker-than-background surface).
 importer's job (base16), not a theme's. **Reverses if:** hand-authoring brights
 proves to be pure busywork across themes.
 
-### D5. Bright is one third of the way to the polarity's extreme
+### D5. Bright is one third of the way to the polarity's extreme — *awaiting the owner's review*
 
 When an end must be derived, lightness moves a third of the remaining way to
 white (dark) or black (light), keeping hue and chroma. **Why:** a first rule
@@ -41,13 +41,16 @@ brights to pure white; a fraction of the remaining headroom is scale-free and
 never reaches the extreme. **Reverses if:** reviewed brights consistently need
 hand correction in one direction.
 
-### D6. A base16 color can sit at any level of its scale
+### D6. A base16 color can sit at any level of its scale — *ruler open*
 
 base16 gives one color per role and does not say where on the scale it sits.
-The palette decides: its lightness along the palette's own `base05` → `base07`
-gives level k, and both ends are built so level k is that color. **Why:** the
-owner's call — the whole 16-color palette, not a fixed assumption, places the
-color.
+**The owner's call:** the palette places it — it may land at level 4 or 7, not
+only at an end. **Which ruler is open.** The reference currently measures the
+color's lightness along the palette's own `base05` → `base07`; over the 303
+base16 themes vogix vendors that puts 1425 of 1818 roles at level 1, because
+most accents are darker than `base05`. Measuring along all eight greys
+(`base00` → `base07`) spreads them (mostly levels 4–7) but builds normals much
+closer to the background, and fewer themes then pass the 4.5:1 audit.
 
 ### D7. The runtime lives in vogix; this repo is the design system
 
