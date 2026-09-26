@@ -11,6 +11,10 @@ Fails (exit 1) if any variant violates:
   - the file's declared polarity matches its colors (dark: the background is
     darker than the foreground)
 
+Warns (exit 0) for every `background-bright` below 3:1, showing the color a
+consumer uses in correct mode (`vogix2.correct_palette`). Theme files are the
+design as authored and are never rewritten; correction happens at runtime.
+
 Hue choice (success green or red, …) is editorial and NOT checked.
 Sources: `[[source: wcag21]]` (contrast), `[[source: ottosson-oklab]]` (lightness).
 """
@@ -52,6 +56,7 @@ def audit(colors, polarity=None):
 def main():
     failed = 0
     count = 0
+    warned = 0
     for d in v.theme_dirs():
         for variant in v.POLARITIES:
             count += 1
@@ -59,9 +64,20 @@ def main():
             for e in audit(t["colors"], t.get("polarity")):
                 print(f"  FAIL {d.name}/{variant}.toml: {e}")
                 failed += 1
+            fixed, _ = v.correct_palette(t["colors"])
+            for slot, c, b in v.shortfalls(t["colors"]):
+                if slot == "background-bright":
+                    warned += 1
+                    if "--verbose" in sys.argv:
+                        where = f"{d.name}/{variant}.toml"
+                        print(f"  warn {where}: {slot} {c:.2f}:1 < {b}:1, corrected to {fixed[slot]}")
     if failed:
         return 1
-    print(f"  ok   {count} variants pass ordering, WCAG AA and bright > normal")
+    print(f"  ok   {count} variants pass ordering, WCAG AA text and bright > normal")
+    print(
+        f"  warn {warned} variants have background-bright below {v.SUBTLE}:1"
+        " (corrected at runtime; --verbose lists them)"
+    )
     return 0
 
 

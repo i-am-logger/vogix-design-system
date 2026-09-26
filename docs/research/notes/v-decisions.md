@@ -80,3 +80,14 @@ animation is the same fixed sequence of colors on every consumer; each is
 defined as one seamless loop period (20 and 40 frames). **Why:** deterministic
 and precomputable. **Reverses if:** an animation needs easing or a length
 other than the level count.
+
+### D10. Legibility is corrected at runtime; theme files stay as designed
+
+Text colors have a 4.5:1 bar and `background-bright` 3:1 on the background.
+A consumer that finds a shortfall — in a vogix2 theme or an import — never
+rejects the palette: it accepts it as is with a warning, or corrects it at
+runtime by moving each short color just far enough from the background
+(same hue and chroma), then re-deriving any bright no longer more prominent
+than its normal. **Why:** a theme file is the design as its author made it;
+legibility is enforced where the colors are used. **Reverses if:** a
+corrected palette looks wrong enough that authors would rather fix the file.

@@ -249,6 +249,39 @@ class Import(unittest.TestCase):
         self.assertEqual(v.import_ansi16(ansi), out)
 
 
+class Correction(unittest.TestCase):
+    def test_correct_reaches_the_bar_minimally(self):
+        bg = "#232020"
+        for color in ("#51463e", "#3a2927", "#f0635a"):
+            for b in (3.0, 4.5):
+                out = v.correct(color, bg, b)
+                self.assertGreaterEqual(v.contrast(out, bg), b)
+                if v.contrast(color, bg) >= b:
+                    self.assertEqual(out, color)
+                else:
+                    self.assertLess(v.contrast(out, bg), b + 0.1)  # just far enough
+
+    def test_correct_keeps_hue(self):
+        out = v.correct("#6a3a36", "#232020", 4.5)
+        h0 = v.oklab_to_oklch(v.hex_to_oklab("#6a3a36"))[2]
+        h1 = v.oklab_to_oklch(v.hex_to_oklab(out))[2]
+        self.assertAlmostEqual(h0, h1, delta=6)
+
+    def test_correct_palette_leaves_no_shortfall_and_never_touches_background(self):
+        for d in v.theme_dirs():
+            for variant in v.POLARITIES:
+                c = v.load(d / f"{variant}.toml")["colors"]
+                fixed, changes = v.correct_palette(c)
+                self.assertEqual(v.shortfalls(fixed), [], d.name)
+                self.assertEqual(fixed["background"], c["background"])
+                self.assertTrue(all(s != "background" for s, _, _ in changes))
+
+    def test_correct_palette_is_idempotent(self):
+        c = v.load(v.ROOT / "yoga" / "night.toml")["colors"]
+        once, _ = v.correct_palette(c)
+        self.assertEqual(v.correct_palette(once), (once, []))
+
+
 class Slots(unittest.TestCase):
     def test_ansi_order(self):
         self.assertEqual(len(v.SLOTS), 16)

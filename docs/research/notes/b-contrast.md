@@ -20,6 +20,14 @@ pair and for every role, normal and bright, on the background
 message is text), so it is held to the text bar, not the 3:1 bar for UI
 components.
 
+**`background-bright` is held to 3:1.** It carries comments and subtle text,
+so it has a bar, set at WCAG's 3:1 for large text and UI rather than 4.5:1,
+so it stays clearly below the foreground.
+
+**Shortfalls are corrected at runtime, not in the theme.** A consumer accepts
+a palette as is (with warnings) or moves each short color just far enough
+away from the background, keeping hue and chroma (spec section 6).
+
 **Tints are exempt.** Levels below 0 run from the background to the color and
 are below the text bar by design; the spec restricts them to fills, never
 text, so the audit holds only the 16 stored colors to 4.5:1.

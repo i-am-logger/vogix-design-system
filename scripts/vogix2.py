@@ -277,6 +277,81 @@ def ends_through(color, t, polarity):
     return normal, bright
 
 
+def correct(color, background, bar):
+    """`color` moved away from the background just far enough to reach `bar`
+    (WCAG contrast) on it: same Oklab hue and chroma, lightness moved toward
+    the far extreme (white on a dark background, black on a light one) by the
+    smallest amount that passes, found by bisection to 1e-4 in lightness, then
+    gamut-mapped. Returns `color` unchanged if it already passes.
+    """
+    if contrast(color, background) >= bar:
+        return color.lower()
+    L, C, h = oklab_to_oklch(hex_to_oklab(color))
+    target = 1.0 if hex_to_oklab(background)[0] < 0.5 else 0.0
+    lo, hi = 0.0, 1.0  # fraction of the way from L to the extreme
+    while hi - lo > 1e-4:
+        mid = (lo + hi) / 2
+        if contrast(oklab_to_hex(oklch_to_oklab((L + (target - L) * mid, C, h))), background) >= bar:
+            hi = mid
+        else:
+            lo = mid
+    return oklab_to_hex(oklch_to_oklab((L + (target - L) * hi, C, h)))
+
+
+# ── legibility bars and runtime correction ────────────────────────────────────
+#
+# Every stored color has a contrast bar against `background` (WCAG 2.1):
+# text 4.5:1 (AA), `background-bright` 3:1 (subtle text such as comments;
+# WCAG's bar for large text and UI). A consumer either accepts a palette as
+# is, warning about each shortfall, or corrects it with `correct_palette`.
+# Theme files are never rewritten.
+SUBTLE = 3.0
+
+
+def bar(slot):
+    """The contrast bar `slot` must reach on the background (None: no bar)."""
+    if slot == "background":
+        return None
+    return SUBTLE if slot == "background-bright" else AA_TEXT
+
+
+def shortfalls(colors):
+    """[(slot, contrast, bar)] for every stored color below its bar."""
+    bg = colors["background"]
+    out = []
+    for s in SLOTS:
+        b = bar(s)
+        if b is not None and contrast(colors[s], bg) < b:
+            out.append((s, contrast(colors[s], bg), b))
+    return out
+
+
+def correct_palette(colors):
+    """The palette with every shortfall corrected: returns (colors, changes).
+
+    1. Each color below its bar is moved just far enough (`correct`).
+    2. Then each bright that is not more prominent than its (corrected)
+       normal -- further from the background in lightness and in contrast --
+       is re-derived from the normal (`derive_bright`).
+    `changes` is [(slot, before, after)].
+    """
+    bg = colors["background"]
+    polarity = polarity_of(bg, colors["foreground"])
+    away = 1 if polarity == "dark" else -1
+    out = dict(colors)
+    for s in SLOTS:
+        b = bar(s)
+        if b is not None:
+            out[s] = correct(out[s], bg, b)
+    for name in SCALES[1:]:
+        n, br = out[name], out[f"{name}-bright"]
+        further = (hex_to_oklab(br)[0] - hex_to_oklab(n)[0]) * away > 0
+        if not (further and contrast(br, bg) > contrast(n, bg)):
+            out[f"{name}-bright"] = derive_bright(n, polarity)
+    changes = [(s, colors[s].lower(), out[s]) for s in SLOTS if out[s] != colors[s].lower()]
+    return out, changes
+
+
 # ── importing foreign schemes ─────────────────────────────────────────────────
 #
 # base16, base24 and ANSI name their slots by hue. Each hue slot already has an

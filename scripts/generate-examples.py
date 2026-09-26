@@ -208,6 +208,18 @@ def vectors():
             "levels": v.import_base16(BASE16)[1],
             "output": v.import_base16(BASE16)[0],
         },
+        "correct": [
+            {
+                "color": c[s],
+                "background": c["background"],
+                "bar": v.bar(s),
+                "corrected": v.correct(c[s], c["background"], v.bar(s)),
+            }
+            for c in themes.values()
+            for s in v.SLOTS
+            if v.bar(s) is not None
+        ],
+        "correct_palette": [{"palette": t, "corrected": v.correct_palette(c)[0]} for t, c in themes.items()],
         "import_base24": {"input": BASE24, "output": v.import_base24(BASE24)},
         "import_ansi16": {"input": ANSI16, "output": v.import_ansi16(ANSI16)},
     }

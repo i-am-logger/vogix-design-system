@@ -142,14 +142,36 @@ and chroma and moves its lightness **one third of the remaining way** to white
 
 ## 6. Legibility
 
-Every theme is audited (`scripts/audit-themes.py`):
+Every stored color has a contrast bar on `background` (WCAG 2.1,
+[note B](research/notes/b-contrast.md)):
 
-- `background` → `background-bright` → `foreground` → `foreground-bright`
-  move steadily away from the background in lightness;
-- `foreground`, `foreground-bright`, and every role, normal and bright, reach
-  WCAG 2.1 AA text contrast, **4.5:1**, on `background`
-  ([note B](research/notes/b-contrast.md));
-- every bright is more prominent than its normal.
+| slot | bar | why |
+|---|---|---|
+| `foreground`, `foreground-bright`, every role and its bright | **4.5:1** | text (WCAG AA) |
+| `background-bright` | **3:1** | subtle text such as comments (WCAG's bar for large text and UI) |
+
+and every bright must be more prominent than its normal: further from the
+background in lightness and in contrast.
+
+**Theme files are never rewritten.** A theme states its colors as designed.
+When a palette — a vogix2 theme or an import — misses a bar, the consumer
+either **accepts it as is** and warns about each shortfall, or **corrects** it
+at runtime:
+
+1. each color below its bar moves away from the background — same hue and
+   chroma, lightness toward white (dark theme) or black (light theme) — by the
+   smallest amount that reaches the bar;
+2. then each bright that is no longer more prominent than its normal is
+   re-derived from the normal with the bright rule of section 5.
+
+`background` is never changed. Scales and levels are computed from the
+corrected palette.
+
+This repository's own themes are audited (`scripts/audit-themes.py`): they
+must meet the text bars, bright-over-normal and grey ordering
+(`background` → `background-bright` → `foreground` → `foreground-bright`),
+and the audit warns — with the corrected color — where `background-bright`
+is below 3:1.
 
 ## 7. Importing other schemes
 
@@ -193,7 +215,8 @@ places it:
    computed; the given color itself is kept exactly.
 3. **Guard:** the normal is text, so if that would leave the normal below
    4.5:1 on the background, the level moves toward 0 until it passes, or
-   reaches 0, where the given color is the normal itself.
+   reaches 0, where the given color is the normal itself — and a shortfall
+   left then is handled by section 6.
 
 `base01`, `base02`, `base04` and `base06` are greys between the ANSI greys;
 vogix2 does not store them — they are computed levels of the grey scales at
@@ -249,3 +272,10 @@ value:
     normal's hex with `background` by WCAG 2.1 contrast.
 11. **Contrast**: WCAG 2.1 relative luminance 0.2126 R + 0.7152 G + 0.0722 B
     over decoded channels; ratio (L₁ + 0.05)/(L₂ + 0.05).
+12. **Correction** (section 6): the far extreme T is 1 when `background`'s
+    Oklab L is below 0.5, else 0. Bisect f in [0, 1], moving lightness to
+    L + (T − L)·f at the color's hue and chroma (steps 4, 6, 7), until
+    hi − lo ≤ 1e-4, keeping the smallest f whose hex reaches the bar; the
+    result is the hex at hi. Slots are corrected in ANSI order, then brights
+    re-derived (step 9) where not more prominent in both lightness and
+    contrast.

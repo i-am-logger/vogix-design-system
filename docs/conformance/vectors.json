@@ -1924,6 +1924,343 @@
       "foreground-bright": "#ffffff"
     }
   },
+  "correct": [
+    {
+      "color": "#f0635a",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#f0635a"
+    },
+    {
+      "color": "#6cc06c",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#6cc06c"
+    },
+    {
+      "color": "#e6a23c",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#e6a23c"
+    },
+    {
+      "color": "#6aa0e6",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#6aa0e6"
+    },
+    {
+      "color": "#c98be0",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#c98be0"
+    },
+    {
+      "color": "#5ec8d8",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#5ec8d8"
+    },
+    {
+      "color": "#a89c90",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#a89c90"
+    },
+    {
+      "color": "#51463e",
+      "background": "#232020",
+      "bar": 3.0,
+      "corrected": "#746960"
+    },
+    {
+      "color": "#ff9085",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#ff9085"
+    },
+    {
+      "color": "#88dd87",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#88dd87"
+    },
+    {
+      "color": "#ffbc59",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#ffbc59"
+    },
+    {
+      "color": "#89c0ff",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#89c0ff"
+    },
+    {
+      "color": "#e7a7ff",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#e7a7ff"
+    },
+    {
+      "color": "#78e0f1",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#78e0f1"
+    },
+    {
+      "color": "#f7f4ee",
+      "background": "#232020",
+      "bar": 4.5,
+      "corrected": "#f7f4ee"
+    },
+    {
+      "color": "#b32a26",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#b32a26"
+    },
+    {
+      "color": "#257033",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#257033"
+    },
+    {
+      "color": "#8a5410",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#8a5410"
+    },
+    {
+      "color": "#2a5fbc",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#2a5fbc"
+    },
+    {
+      "color": "#7338a0",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#7338a0"
+    },
+    {
+      "color": "#1a6f78",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#1a6f78"
+    },
+    {
+      "color": "#47484f",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#47484f"
+    },
+    {
+      "color": "#8d8f99",
+      "background": "#ebecf0",
+      "bar": 3.0,
+      "corrected": "#868791"
+    },
+    {
+      "color": "#740000",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#740000"
+    },
+    {
+      "color": "#004202",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#004202"
+    },
+    {
+      "color": "#552800",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#552800"
+    },
+    {
+      "color": "#002c85",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#002c85"
+    },
+    {
+      "color": "#47006f",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#47006f"
+    },
+    {
+      "color": "#004049",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#004049"
+    },
+    {
+      "color": "#121316",
+      "background": "#ebecf0",
+      "bar": 4.5,
+      "corrected": "#121316"
+    },
+    {
+      "color": "#ff4d6d",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#ff4d6d"
+    },
+    {
+      "color": "#3ff58f",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#3ff58f"
+    },
+    {
+      "color": "#ffb14e",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#ffb14e"
+    },
+    {
+      "color": "#5cc8ff",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#5cc8ff"
+    },
+    {
+      "color": "#c77dff",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#c77dff"
+    },
+    {
+      "color": "#22ffff",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#22ffff"
+    },
+    {
+      "color": "#52ada3",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#52ada3"
+    },
+    {
+      "color": "#0d4a45",
+      "background": "#021515",
+      "bar": 3.0,
+      "corrected": "#326a64"
+    },
+    {
+      "color": "#ff8e9a",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#ff8e9a"
+    },
+    {
+      "color": "#56ff9e",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#56ff9e"
+    },
+    {
+      "color": "#ffc878",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#ffc878"
+    },
+    {
+      "color": "#86ddff",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#86ddff"
+    },
+    {
+      "color": "#dea5ff",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#dea5ff"
+    },
+    {
+      "color": "#64ffff",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#64ffff"
+    },
+    {
+      "color": "#d4f7f2",
+      "background": "#021515",
+      "bar": 4.5,
+      "corrected": "#d4f7f2"
+    }
+  ],
+  "correct_palette": [
+    {
+      "palette": "yoga/night",
+      "corrected": {
+        "background": "#232020",
+        "danger": "#f0635a",
+        "success": "#6cc06c",
+        "warning": "#e6a23c",
+        "link": "#6aa0e6",
+        "highlight": "#c98be0",
+        "active": "#5ec8d8",
+        "foreground": "#a89c90",
+        "background-bright": "#746960",
+        "danger-bright": "#ff9085",
+        "success-bright": "#88dd87",
+        "warning-bright": "#ffbc59",
+        "link-bright": "#89c0ff",
+        "highlight-bright": "#e7a7ff",
+        "active-bright": "#78e0f1",
+        "foreground-bright": "#f7f4ee"
+      }
+    },
+    {
+      "palette": "white/day",
+      "corrected": {
+        "background": "#ebecf0",
+        "danger": "#b32a26",
+        "success": "#257033",
+        "warning": "#8a5410",
+        "link": "#2a5fbc",
+        "highlight": "#7338a0",
+        "active": "#1a6f78",
+        "foreground": "#47484f",
+        "background-bright": "#868791",
+        "danger-bright": "#740000",
+        "success-bright": "#004202",
+        "warning-bright": "#552800",
+        "link-bright": "#002c85",
+        "highlight-bright": "#47006f",
+        "active-bright": "#004049",
+        "foreground-bright": "#121316"
+      }
+    },
+    {
+      "palette": "cyber/night",
+      "corrected": {
+        "background": "#021515",
+        "danger": "#ff4d6d",
+        "success": "#3ff58f",
+        "warning": "#ffb14e",
+        "link": "#5cc8ff",
+        "highlight": "#c77dff",
+        "active": "#22ffff",
+        "foreground": "#52ada3",
+        "background-bright": "#326a64",
+        "danger-bright": "#ff8e9a",
+        "success-bright": "#56ff9e",
+        "warning-bright": "#ffc878",
+        "link-bright": "#86ddff",
+        "highlight-bright": "#dea5ff",
+        "active-bright": "#64ffff",
+        "foreground-bright": "#d4f7f2"
+      }
+    }
+  ],
   "import_base24": {
     "input": {
       "base00": "#282c34",
