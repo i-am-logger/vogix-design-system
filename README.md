@@ -4,9 +4,9 @@ Color themes and the design system for [Vogix](https://github.com/i-am-logger/vo
 
 <img src="assets/vogix2_yoga.svg" width="100%" alt="The default yoga theme: eight scales, night and day">
 
-> The default **yoga** theme. Each row is a scale: level 1 is the theme's
-> normal color (ANSI n), level 8 its bright (ANSI n+8), the levels between
-> computed. Browse all 25 in the [theme gallery](THEMES.md).
+> The default **yoga** theme. Each row is a scale from −10 (the background)
+> through 0 (the theme's normal color, ANSI n) to +10 (its bright, ANSI n+8);
+> the levels between are computed. Browse all 25 in the [theme gallery](THEMES.md).
 
 ## The idea
 
@@ -17,8 +17,10 @@ terminal palette *and* a functional design system: colors mean something
 (danger, success, the active item), and the hue that fills a role is the
 theme's choice.
 
-Between each normal and its bright, a consumer computes any number of levels —
-8, 16, 256 — in Oklab, so the steps look even and the role keeps its hue.
+Each pair becomes a scale of computed levels, −10 … +10 by default: tints
+from the background up to the normal color, emphasis from normal to bright —
+in Oklab, so the steps look even and the role keeps its hue. Pulse and blink
+animations step through the same levels.
 base16, base24 and ANSI themes import onto the same 16 slots.
 
 - **[Design system](docs/design-system.md)** — the spec: slots, file format,

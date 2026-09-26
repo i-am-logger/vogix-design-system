@@ -89,48 +89,89 @@ class Contrast(unittest.TestCase):
         self.assertEqual(v.contrast("#f0635a", "#232020"), v.contrast("#232020", "#f0635a"))
 
 
-class Scale(unittest.TestCase):
+class Segment(unittest.TestCase):
     ENDS = [("#f0635a", "#ffb3a8"), ("#232020", "#51463e"), ("#6cc06c", "#257033"), ("#000000", "#ffffff")]
 
     def test_ends_are_the_given_colors(self):
-        for n in (2, 3, 8, 16, 24, 256):
+        for n in (2, 3, 8, 11, 256):
             for a, b in self.ENDS:
-                s = v.scale(a, b, n)
+                s = v.segment(a, b, n)
                 self.assertEqual(len(s), n)
                 self.assertEqual((s[0], s[-1]), (a, b))
 
     def test_lightness_is_monotonic(self):
-        for n in (8, 16, 256):
+        for n in (8, 11, 256):
             for a, b in self.ENDS:
-                ls = [v.hex_to_oklab(h)[0] for h in v.scale(a, b, n)]
+                ls = [v.hex_to_oklab(h)[0] for h in v.segment(a, b, n)]
                 rising = ls[-1] >= ls[0]
                 for x, y in zip(ls, ls[1:]):
-                    # 8-bit rounding may repeat a level; it may not reverse by
+                    # 8-bit rounding may repeat a point; it may not reverse by
                     # more than the rounding of one channel step.
                     self.assertTrue((y >= x - 2e-3) if rising else (y <= x + 2e-3), (a, b, n, x, y))
 
-    def test_coarser_scale_is_a_sample_of_a_finer_one(self):
-        # Level k of 8 sits where level 1 + (k-1)*(n-1)/7 of n sits, when that
-        # is an integer: the scale is one line, sampled.
+    def test_coarser_is_a_sample_of_finer(self):
         a, b = self.ENDS[0]
-        s8, s15 = v.scale(a, b, 8), v.scale(a, b, 15)
-        self.assertEqual(s8, s15[::2])
+        self.assertEqual(v.segment(a, b, 6), v.segment(a, b, 11)[::2])
 
-    def test_place_finds_a_level_on_its_own_scale(self):
+    def test_place_finds_its_own_points(self):
         a, b = self.ENDS[0]
-        for n in (8, 16):
-            for k, h in enumerate(v.scale(a, b, n), start=1):
+        for n in (8, 11):
+            for k, h in enumerate(v.segment(a, b, n), start=1):
                 got, de = v.place(h, a, b, n)
                 self.assertEqual(got, k)
                 self.assertLess(de, 1e-9)
 
+    def test_between_rejects_out_of_range(self):
+        for k, n in ((0, 8), (9, 8), (1, 1)):
+            with self.assertRaises(ValueError):
+                v.between("#000000", "#ffffff", k, n)
+
+
+class Scale(unittest.TestCase):
+    YOGA = v.load(v.ROOT / "yoga" / "night.toml")["colors"]
+    WHITE = v.load(v.ROOT / "white" / "day.toml")["colors"]
+
+    def test_three_fixed_points(self):
+        for c in (self.YOGA, self.WHITE):
+            for name in v.SCALES:
+                for steps in (5, 10):
+                    s = v.scale(c, name, steps)
+                    self.assertEqual(len(s), 2 * steps + 1)
+                    self.assertEqual(s[0], c["background"])
+                    self.assertEqual(s[steps], c[name])
+                    self.assertEqual(s[-1], c[f"{name}-bright"])
+
+    def test_default_is_ten(self):
+        self.assertEqual(v.STEPS, 10)
+        self.assertEqual(len(v.scale(self.YOGA, "danger")), 21)
+
+    def test_role_scales_move_away_from_the_background(self):
+        for c in (self.YOGA, self.WHITE):
+            away = 1 if v.hex_to_oklab(c["foreground"])[0] > v.hex_to_oklab(c["background"])[0] else -1
+            for name in v.ROLES:
+                ls = [v.hex_to_oklab(h)[0] * away for h in v.scale(c, name)]
+                for x, y in zip(ls, ls[1:]):
+                    self.assertGreaterEqual(y, x - 2e-3, name)
+
+    def test_background_scale_lower_half_is_the_background(self):
+        s = v.scale(self.YOGA, "background")
+        self.assertEqual(set(s[:11]), {self.YOGA["background"]})
+
     def test_level_rejects_out_of_range(self):
-        with self.assertRaises(ValueError):
-            v.level("#000000", "#ffffff", 0, 8)
-        with self.assertRaises(ValueError):
-            v.level("#000000", "#ffffff", 9, 8)
-        with self.assertRaises(ValueError):
-            v.level("#000000", "#ffffff", 1, 1)
+        for j, steps in ((-11, 10), (11, 10), (0, 0)):
+            with self.assertRaises(ValueError):
+                v.level(self.YOGA, "danger", j, steps)
+
+    def test_pulse_and_blink_frames(self):
+        c = self.YOGA
+        p = v.pulse(c, "danger")
+        self.assertEqual(len(p), 21)
+        self.assertEqual((p[0], p[10], p[-1]), (c["danger"], c["danger-bright"], c["danger"]))
+        b = v.blink(c, "danger")
+        self.assertEqual(len(b), 41)
+        self.assertEqual(
+            (b[0], b[10], b[20], b[-1]), (c["background"], c["danger"], c["danger-bright"], c["background"])
+        )
 
 
 class DeriveBright(unittest.TestCase):
@@ -178,22 +219,22 @@ class Import(unittest.TestCase):
         out, levels = v.import_base16(self.BASE16)
         for role, k in levels.items():
             given = self.BASE16[v.ANSI_FROM_BASE16[v.SLOTS.index(role)]]
-            at_k = v.level(out[role], out[f"{role}-bright"], k, 8)
+            at_k = v.level(out, role, k)
             self.assertLess(v.delta_eok(v.hex_to_oklab(at_k), v.hex_to_oklab(given)), v.JND, role)
 
     def test_base16_level_comes_from_the_palette(self):
-        # Darker than this dark theme's foreground: the normal end, level 1.
+        # Darker than this dark theme's foreground: the normal end, level 0.
         _, levels = v.import_base16(self.BASE16)
-        self.assertEqual(levels["danger"], 1)
-        # As light as its foreground-bright: the bright end, level 8.
+        self.assertEqual(levels["danger"], 0)
+        # As light as its foreground-bright: the bright end, level +10.
         _, levels = v.import_base16(dict(self.BASE16, base08="#ffffff"))
-        self.assertEqual(levels["danger"], 8)
+        self.assertEqual(levels["danger"], 10)
         # Halfway along base05 -> base07 in lightness: a middle level.
         mid = v.oklab_to_hex(v.oklch_to_oklab((
             (v.hex_to_oklab("#abb2bf")[0] + v.hex_to_oklab("#ffffff")[0]) / 2,
             0.08, 20)))  # fmt: skip
         _, levels = v.import_base16(dict(self.BASE16, base08=mid))
-        self.assertIn(levels["danger"], (4, 5))
+        self.assertIn(levels["danger"], (4, 5, 6))
 
     def test_ends_through_generalises_derive_bright(self):
         for h, pol in (("#e06c75", "dark"), ("#b32a26", "light")):

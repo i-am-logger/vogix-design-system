@@ -19,12 +19,16 @@ ANSI number, and vogix used them in four places. **Why:** the system is
 exactly ANSI-shaped. **Reverses if:** a consumer shows a real need no level of
 the eight scales meets.
 
-### D3. A scale runs from normal (level 1) to bright (level N)
+### D3. A scale runs background (−10) → normal (0) → bright (+10)
 
-N is the consumer's choice (8, 16, 256, …); level k is (k−1)/(N−1) along the
-Oklab line between the ends, gamut-mapped. **Why:** the theme's own two colors
-are fixed points and everything between is determined. **Reverses if:** scales
-need to extend beyond the theme's ends (e.g. a darker-than-background surface).
+Each ANSI pair's scale has 10 steps on each side of its normal color by
+default: toward the background (tints) and toward the bright (emphasis). Level
+j is j/10 along the Oklab line to the matching end, gamut-mapped. **Why:**
+the owner's call — the lower half gives tinted fills and the dark half of a
+blink; 10 per side is enough to name every visibly different tint below and
+steps finer than one JND above, and matches animation frames. **Superseded:**
+the first version ran normal (1) → bright (N) only. **Reverses if:** apps
+need levels beyond bright or darker than the background.
 
 ### D4. All 16 colors are required in a theme file
 
@@ -86,3 +90,10 @@ scale of N levels — D3 — for the two grey pairs as for the six roles. So
 `base01`/`base02` are levels of background → background-bright and `base06`
 a level of foreground → foreground-bright; `base04` sits between the two grey
 pairs, on neither scale.
+
+### D11. Animations step one level per frame
+
+**The owner's call:** pulse is 0 → +10 → 0 and blink is −10 → +10 → −10, one
+level per frame, so an animation is the same fixed sequence of colors on
+every consumer. **Why:** deterministic and precomputable; a free-running `t`
+would differ with frame timing.

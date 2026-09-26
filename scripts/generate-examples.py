@@ -38,6 +38,7 @@ def lch(h):
 def examples():
     yoga = v.load(v.ROOT / "yoga" / "night.toml")["colors"]
     white = v.load(v.ROOT / "white" / "day.toml")["colors"]
+    bg = yoga["background"]
     out = [
         "# Worked examples",
         "",
@@ -49,40 +50,54 @@ def examples():
         "applied. `docs/conformance/vectors.json` carries the same results for an",
         "implementation to test against.",
         "",
-        "## 1. A scale: yoga night, `danger`, N = 8",
+        f"## 1. A scale: yoga night, `danger`, levels −{v.STEPS} … +{v.STEPS}",
         "",
-        f"`danger` = `{yoga['danger']}` (ANSI 1), `danger-bright` = `{yoga['danger-bright']}` (ANSI 9).",
+        f"`background` = `{bg}`, `danger` = `{yoga['danger']}` (ANSI 1), "
+        f"`danger-bright` = `{yoga['danger-bright']}` (ANSI 9).",
         "",
         "| level | hex | Oklab lightness · chroma · hue | contrast on background |",
         "|---|---|---|---|",
     ]
-    for k, h in enumerate(v.scale(yoga["danger"], yoga["danger-bright"], 8), start=1):
-        tag = " (normal)" if k == 1 else " (bright)" if k == 8 else ""
-        out.append(f"| {k}{tag} | `{h}` | {lch(h)} | {v.contrast(h, yoga['background']):.2f}:1 |")
+    names = {-v.STEPS: " (background)", 0: " (danger)", v.STEPS: " (danger-bright)"}
+    for j, h in zip(range(-v.STEPS, v.STEPS + 1), v.scale(yoga, "danger")):
+        out.append(f"| {j:+d}{names.get(j, '')} | `{h}` | {lch(h)} | {v.contrast(h, bg):.2f}:1 |")
     out += [
         "",
-        "Level *k* is the point (k−1)/(N−1) along the straight line from normal to",
-        "bright in Oklab, gamut-mapped to sRGB. Levels 1 and 8 are the theme's own colors.",
+        "Below 0 the levels run from the background to the normal color in equal Oklab",
+        "steps: tints for fills and the dark half of a blink. They are below the 4.5:1",
+        "text bar by design. Above 0 they run from normal to bright: emphasis.",
         "",
-        "## 2. The same scale at N = 16",
+        "## 2. Pulse and blink",
         "",
-        "N is the consumer's choice; the line is the same, sampled more finely.",
+        "Animations step through the levels, one level per frame.",
         "",
-        " ".join(f"`{h}`" for h in v.scale(yoga["danger"], yoga["danger-bright"], 16)),
+        f"**Pulse** — 0 → +{v.STEPS} → 0, {len(v.pulse(yoga, 'danger'))} frames:",
         "",
-        "## 3. Every scale of a light theme: white day, N = 8",
+        " ".join(f"`{h}`" for h in v.pulse(yoga, "danger")),
         "",
-        "| ANSI | scale | level 1 … level 8 |",
+        f"**Blink** — −{v.STEPS} → +{v.STEPS} → −{v.STEPS}, {len(v.blink(yoga, 'danger'))} frames:",
+        "",
+        " ".join(f"`{h}`" for h in v.blink(yoga, "danger")),
+        "",
+        "## 3. Fewer steps: the same scale with steps = 5",
+        "",
+        "The step count is the consumer's choice; the lines are the same, sampled",
+        "more coarsely.",
+        "",
+        " ".join(f"`{h}`" for h in v.scale(yoga, "danger", 5)),
+        "",
+        f"## 4. Every scale of a light theme: white day, −{v.STEPS} … +{v.STEPS}",
+        "",
+        "| ANSI | scale | −10 … 0 … +10 |",
         "|---|---|---|",
     ]
     for i, s in enumerate(v.SCALES):
-        levels = " ".join(f"`{h}`" for h in v.scale(white[s], white[f"{s}-bright"], 8))
-        out.append(f"| {i}/{i + 8} | {s} | {levels} |")
+        out.append(f"| {i}/{i + 8} | {s} | " + " ".join(f"`{h}`" for h in v.scale(white, s)) + " |")
     out += [
         "",
         'On a light theme "bright" is darker: more prominent against the background.',
         "",
-        "## 4. Deriving a bright end",
+        "## 5. Deriving a bright end",
         "",
         "A role with only its normal color gets a bright end with the same hue and",
         "chroma, its lightness moved a third of the way to white (dark) or black (light).",
@@ -96,26 +111,27 @@ def examples():
     b16, levels = v.import_base16(BASE16)
     out += [
         "",
-        "## 5. Importing base16",
+        "## 6. Importing base16",
         "",
         "tinted-theming's example palette from the base16 styling guide. Each base16",
         "slot goes to the vogix2 slot of its ANSI number. A role's one base16 color may",
-        "sit anywhere on its scale: its lightness, measured along the palette's own",
-        "`base05` → `base07` (foreground → foreground-bright), gives its level, and both",
-        "ends are built so that level is the given color.",
+        "sit anywhere from 0 to +10 on its scale: its lightness, measured along the",
+        "palette's own `base05` → `base07` (foreground → foreground-bright), gives its",
+        "level, and both ends are built so that level is the given color.",
         "",
         "| ANSI | vogix2 | base16 | given at level | normal | bright |",
         "|---|---|---|---|---|---|",
     ]
     for i, s in enumerate(v.SCALES):
         src = v.ANSI_FROM_BASE16[i]
-        lvl = levels.get(s, "—")
+        lvl = f"{levels[s]:+d}" if s in levels else "—"
         out.append(
             f"| {i}/{i + 8} | {s} | `{src}` `{BASE16[src]}` | {lvl} | `{b16[s]}` | `{b16[f'{s}-bright']}` |"
         )
     out += [
         "",
-        "`base01`, `base02`, `base04`, `base06`, `base09` and `base0F` have no vogix2 slot.",
+        "`base01`, `base02`, `base04`, `base06` are computed levels at runtime;",
+        "`base09` and `base0F` have no vogix2 slot.",
         "",
     ]
     return "\n".join(out)
@@ -124,25 +140,21 @@ def examples():
 def vectors():
     yoga = v.load(v.ROOT / "yoga" / "night.toml")["colors"]
     white = v.load(v.ROOT / "white" / "day.toml")["colors"]
-    pairs = [(yoga[s], yoga[f"{s}-bright"]) for s in v.SCALES] + [
-        (white[s], white[f"{s}-bright"]) for s in v.SCALES
-    ]
+    themes = {"yoga/night": yoga, "white/day": white}
+    colors = sorted({h for c in themes.values() for h in c.values()})
     out = {
         "about": "vogix2 conformance vectors, generated by scripts/generate-examples.py. "
         "Hex values must match exactly; oklab floats to within 1e-6 "
         "(rounded to 6 decimals; cube roots differ in the last bit).",
-        "oklab": {h: [round(x, 6) for x in v.hex_to_oklab(h)] for h in sorted({h for p in pairs for h in p})},
+        "oklab": {h: [round(x, 6) for x in v.hex_to_oklab(h)] for h in colors},
         "scales": [
-            {"normal": a, "bright": b, "n": n, "levels": v.scale(a, b, n)} for a, b in pairs for n in (8, 16)
-        ]
-        + [
-            {
-                "normal": yoga["danger"],
-                "bright": yoga["danger-bright"],
-                "n": 256,
-                "levels": v.scale(yoga["danger"], yoga["danger-bright"], 256),
-            }
+            {"theme": t, "scale": s, "steps": n, "levels": v.scale(c, s, n)}
+            for t, c in themes.items()
+            for s in v.SCALES
+            for n in (5, 10)
         ],
+        "pulse": {"theme": "yoga/night", "scale": "danger", "frames": v.pulse(yoga, "danger")},
+        "blink": {"theme": "yoga/night", "scale": "danger", "frames": v.blink(yoga, "danger")},
         "derive_bright": [
             {"normal": h, "polarity": pol, "bright": v.derive_bright(h, pol)}
             for h, pol in (

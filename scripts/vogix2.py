@@ -183,39 +183,75 @@ def contrast(x, y):
 
 
 # ── the scale ─────────────────────────────────────────────────────────────────
-def level(normal, bright, k, n):
-    """Level k (1..n) of the scale from `normal` (level 1) to `bright` (level n).
+#
+# Every scale runs through three of the theme's colors: `background` at level
+# -STEPS, the slot's normal at level 0, its bright at level +STEPS. Levels below
+# 0 are tints (fills, backgrounds, the dark half of a blink); levels above 0 are
+# emphasis. STEPS is the consumer's choice; 10 is the default.
+STEPS = 10
 
-    The point (k-1)/(n-1) along the straight line between the two ends in
-    Oklab, gamut-mapped to sRGB. The ends are returned as given, so a scale
-    always passes through the theme's own colors exactly.
+
+def between(a, b, k, n):
+    """Point k (1..n) on the straight Oklab line from `a` (k = 1) to `b` (k = n).
+
+    The point (k-1)/(n-1) along the line, gamut-mapped to sRGB. The ends are
+    returned as given, so a scale always passes through the theme's own colors
+    exactly.
     """
     if n < 2 or not 1 <= k <= n:
-        raise ValueError(f"level {k} of {n}")
+        raise ValueError(f"point {k} of {n}")
     if k == 1:
-        return normal.lower()
+        return a.lower()
     if k == n:
-        return bright.lower()
+        return b.lower()
     t = (k - 1) / (n - 1)
-    a, b = hex_to_oklab(normal), hex_to_oklab(bright)
-    return oklab_to_hex(tuple(x + (y - x) * t for x, y in zip(a, b)))
+    x, y = hex_to_oklab(a), hex_to_oklab(b)
+    return oklab_to_hex(tuple(p + (q - p) * t for p, q in zip(x, y)))
 
 
-def scale(normal, bright, n):
-    return [level(normal, bright, k, n) for k in range(1, n + 1)]
+def segment(a, b, n):
+    return [between(a, b, k, n) for k in range(1, n + 1)]
+
+
+def level(colors, name, j, steps=STEPS):
+    """Level j (-steps..+steps) of scale `name` in a vogix2 palette.
+
+    -steps is `background`, 0 is `name`, +steps is `name-bright`; each half is
+    `steps` equal Oklab steps. For the background scale the lower half is the
+    background itself.
+    """
+    if steps < 1 or not -steps <= j <= steps:
+        raise ValueError(f"level {j} of ±{steps}")
+    bg, normal, bright = colors["background"], colors[name], colors[f"{name}-bright"]
+    if j <= 0:
+        return between(bg, normal, j + steps + 1, steps + 1)
+    return between(normal, bright, j + 1, steps + 1)
+
+
+def scale(colors, name, steps=STEPS):
+    """Levels -steps..+steps of scale `name`, in order (2 * steps + 1 colors)."""
+    return [level(colors, name, j, steps) for j in range(-steps, steps + 1)]
+
+
+def pulse(colors, name, steps=STEPS):
+    """One pulse as frames: normal -> bright -> normal (levels 0..+steps..0)."""
+    up = [level(colors, name, j, steps) for j in range(0, steps + 1)]
+    return up + up[-2::-1]
+
+
+def blink(colors, name, steps=STEPS):
+    """One blink as frames: -steps -> +steps -> -steps, through the normal."""
+    up = scale(colors, name, steps)
+    return up + up[-2::-1]
 
 
 def place(color, normal, bright, n):
-    """Where a foreign color sits on a scale: (level, deltaEOK to that level).
-
-    Measured by Oklab lightness between the two ends, then the nearest level.
-    Used by importers (base16/base24/ansi16 -> vogix2) and to report what a
-    dropped vogix16 slot becomes.
-    """
+    """Where a foreign color sits on a normal -> bright segment of n points:
+    (point, deltaEOK to it), by Oklab lightness between the ends, clamped."""
     lc, ln, lb = hex_to_oklab(color)[0], hex_to_oklab(normal)[0], hex_to_oklab(bright)[0]
     t = 0.0 if lb == ln else min(1.0, max(0.0, (lc - ln) / (lb - ln)))
     k = round(t * (n - 1)) + 1
-    return k, delta_eok(hex_to_oklab(color), hex_to_oklab(level(normal, bright, k, n)))
+    return k, delta_eok(hex_to_oklab(color), hex_to_oklab(between(normal, bright, k, n)))
 
 
 BRIGHT_FRACTION = 1 / 3
@@ -273,7 +309,7 @@ def polarity_of(background, foreground):
     return "dark" if hex_to_oklab(background)[0] < hex_to_oklab(foreground)[0] else "light"
 
 
-def import_base16(colors, n=8):
+def import_base16(colors, steps=STEPS):
     """base16 -> vogix2, using the whole palette.
 
     base16 has one color per role and says nothing about where on the role's
@@ -281,9 +317,9 @@ def import_base16(colors, n=8):
     between. The palette decides. Its own foreground pair -- base05 (ANSI 7)
     and base07 (ANSI 15) -- is this theme's normal -> bright in lightness, so
     it is the ruler: a role color's lightness, measured along that span and
-    clamped, gives its level k of n. The role's ends are then built so that
-    level k is the given color (`ends_through`). Returns (vogix2 colors, the
-    level each role's given color was placed at).
+    clamped, gives its level j (0..steps). The role's ends are then built so
+    that level j is the given color (`ends_through`). Returns (vogix2 colors,
+    the level each role's given color was placed at).
     """
     c = {k.lower(): val.lower() for k, val in colors.items()}
     out = {SLOTS[ansi]: c[key.lower()] for ansi, key in ANSI_FROM_BASE16.items()}
@@ -293,9 +329,9 @@ def import_base16(colors, n=8):
     for role in ROLES:
         given = out[role]
         t = 0.0 if lfb == lf else min(1.0, max(0.0, (hex_to_oklab(given)[0] - lf) / (lfb - lf)))
-        k = round(t * (n - 1)) + 1
-        out[role], out[f"{role}-bright"] = ends_through(given, k, n, polarity)
-        levels[role] = k
+        j = round(t * steps)
+        out[role], out[f"{role}-bright"] = ends_through(given, j + 1, steps + 1, polarity)
+        levels[role] = j
     return {s: out[s] for s in SLOTS}, levels
 
 

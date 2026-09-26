@@ -2,9 +2,10 @@
 """Generate the SVG theme previews FROM the theme files (the source of truth).
 
 assets/vogix2_<theme>.svg shows, for night (left) and day (right), the eight
-vogix2 scales in ANSI order, each at N=8 levels: level 1 is the theme's normal
-color (ANSI n), level 8 its bright color (ANSI n+8), levels 2-7 computed by
-the reference. Run with --check to fail if any committed SVG is out of date.
+vogix2 scales in ANSI order at the default -10..+10: level -10 is the
+background, 0 the theme's normal color (ANSI n, outlined), +10 its bright
+(ANSI n+8, outlined); the rest are computed by the reference. Run with --check
+to fail if any committed SVG is out of date.
 
   python3 scripts/generate-previews.py           # (re)write all SVGs
   python3 scripts/generate-previews.py --check   # CI: verify up to date
@@ -15,8 +16,8 @@ import sys
 import vogix2 as v
 
 ASSETS = v.ROOT / "assets"
-N = 8
-COL_W, LABEL_W, SW, SH, GAP, ROW, TOP = 500, 150, 38, 26, 4, 36, 78
+STEPS = v.STEPS
+COL_W, LABEL_W, SW, SH, GAP, ROW, TOP = 640, 150, 21, 26, 2, 36, 78
 HEIGHT = TOP + ROW * len(v.SCALES) + 20
 
 
@@ -31,7 +32,7 @@ def column(x0, colors, heading):
         f'  <text x="{x0 + COL_W // 2}" y="34" font-family="sans-serif" font-size="20" '
         f'font-weight="bold" text-anchor="middle" fill="{fgb}">{heading}</text>',
         f'  <text x="{x0 + LABEL_W}" y="62" font-family="monospace" font-size="11" fill="{fg}">'
-        f"level 1 (normal) … level {N} (bright)</text>",
+        f"−{STEPS} (background) … 0 (normal) … +{STEPS} (bright)</text>",
     ]
     for i, name in enumerate(v.SCALES):
         y = TOP + ROW * i
@@ -39,9 +40,9 @@ def column(x0, colors, heading):
             f'  <text x="{x0 + 16}" y="{y + 18}" font-family="monospace" font-size="13" '
             f'fill="{fg}">{i:>2}/{i + 8:<2} {name}</text>'
         )
-        for k, h in enumerate(v.scale(colors[name], colors[f"{name}-bright"], N)):
+        for k, h in enumerate(v.scale(colors, name, STEPS)):
             x = x0 + LABEL_W + k * (SW + GAP)
-            stroke = f' stroke="{fg}" stroke-width="1"' if k in (0, N - 1) else ""
+            stroke = f' stroke="{fg}" stroke-width="1"' if k in (STEPS, 2 * STEPS) else ""
             out.append(f'  <rect x="{x}" y="{y}" width="{SW}" height="{SH}" rx="3" fill="{h}"{stroke}/>')
     return out
 

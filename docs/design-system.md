@@ -2,7 +2,7 @@
 
 > Functional colors for minimalist minds — ANSI-shaped, computed in between.
 
-<img src="../assets/vogix2_yoga.svg" width="100%" alt="The yoga theme: eight scales, night and day">
+<img src="../assets/vogix2_yoga.svg" width="100%" alt="The yoga theme: eight scales from −10 to +10, night and day">
 
 vogix2 is the design system behind [Vogix](https://github.com/i-am-logger/vogix).
 A theme is **16 colors, one per ANSI slot, named by role**. Between each
@@ -65,21 +65,48 @@ All 16 slots are required: a theme states its colors.
 
 ## 4. Scales
 
-Each of the eight ANSI pairs is a **scale**: level 1 is the normal color
-(ANSI n), level N is the bright color (ANSI n+8). N is chosen by the consumer.
+Each of the eight ANSI pairs is a **scale** with levels **−10 … 0 … +10**
+(10 steps per side by default; a consumer may choose another step count):
 
-**Level k of N** is the point (k − 1)/(N − 1) along the straight line from
-normal to bright in **Oklab**, converted to sRGB, gamut-mapped, and rounded
-to `#rrggbb`. Levels 1 and N are the theme's own colors, exactly.
+```
+−10 ················· 0 ················· +10
+background          normal (ANSI n)      bright (ANSI n+8)
+     tints: fills, the dark half of a blink     emphasis
+```
+
+- **Level 0** is the slot's normal color, **+10** its bright, **−10** the
+  theme's `background`. All three are the theme's own colors, exactly.
+- **Level j** between them is the point j/10 along the straight line from
+  normal toward bright (j > 0) or toward background (j < 0), in **Oklab**,
+  converted to sRGB, gamut-mapped, and rounded to `#rrggbb`.
+- For the background scale itself the lower half is the background.
+- Levels below 0 are **tints**, below the text contrast bar by design: use them
+  for fills (a diff line's background, a tinted selection, an error banner),
+  never for text.
+
+Why these choices:
 
 - **Oklab** makes equal steps look equal and keeps a role's hue from end to
   end ([note A](research/notes/a-color-spaces.md)).
 - **Gamut mapping** follows CSS Color 4's binary search with local MINDE:
   hold lightness and hue, reduce chroma until displayable, accepting a result
   within one JND (deltaEOK 0.02) ([note C](research/notes/c-gamut-mapping.md)).
-- **Any N.** A coarse scale is a sample of a finer one. Past the largest
-  8-bit channel distance between the two ends, adjacent levels repeat a hex
-  value; that is the output's precision, not the model's.
+- **Any step count.** Fewer steps sample the same lines more coarsely. Past
+  the largest 8-bit channel distance between two ends, adjacent levels repeat
+  a hex value; that is the output's precision, not the model's.
+
+### Animation
+
+Animations step through the levels, one level per frame, so every theme
+animates identically:
+
+- **pulse**: 0 → +10 → 0 (21 frames) — the text stays readable and glows;
+- **blink**: −10 → +10 → −10 (41 frames) — the text fades into the background
+  and flares to bright.
+
+At 60 frames per second a pulse takes about a third of a second and a blink
+about two thirds. Keep repeating blinks at three per second or fewer
+(WCAG 2.1 success criterion 2.3.1).
 
 ## 5. Bright means more prominent
 
@@ -135,9 +162,9 @@ blue → link, magenta → highlight, cyan → active.
 scale — the normal end, the bright end, or a level between. The whole palette
 places it: the palette's own `base05` → `base07` (foreground →
 foreground-bright) is its normal → bright in lightness, so the role color's
-lightness measured along that span, clamped, gives its level k of N. Both
+lightness measured along that span, clamped, gives its level, 0 to +10. Both
 ends are then built — same hue and chroma, under the bright rule of section 5
-— so that level k is the given color.
+— so that level is the given color.
 
 `base01`, `base02`, `base04` and `base06` are greys between the ANSI greys;
 vogix2 does not store them — they are computed levels of the grey scales at

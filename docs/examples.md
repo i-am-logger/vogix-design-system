@@ -7,46 +7,73 @@ Every number here is computed by the reference implementation. The spec,
 applied. `docs/conformance/vectors.json` carries the same results for an
 implementation to test against.
 
-## 1. A scale: yoga night, `danger`, N = 8
+## 1. A scale: yoga night, `danger`, levels −10 … +10
 
-`danger` = `#f0635a` (ANSI 1), `danger-bright` = `#ff9085` (ANSI 9).
+`background` = `#232020`, `danger` = `#f0635a` (ANSI 1), `danger-bright` = `#ff9085` (ANSI 9).
 
 | level | hex | Oklab lightness · chroma · hue | contrast on background |
 |---|---|---|---|
-| 1 (normal) | `#f0635a` | L 0.676 · C 0.176 · h 26.5° | 5.11:1 |
-| 2 | `#f26a60` | L 0.689 · C 0.170 · h 26.6° | 5.39:1 |
-| 3 | `#f57066` | L 0.703 · C 0.165 · h 26.5° | 5.69:1 |
-| 4 | `#f7776d` | L 0.717 · C 0.159 · h 26.3° | 6.02:1 |
-| 5 | `#f97d73` | L 0.729 · C 0.153 · h 26.2° | 6.32:1 |
-| 6 | `#fb8479` | L 0.744 · C 0.147 · h 26.6° | 6.68:1 |
-| 7 | `#fd8a7f` | L 0.757 · C 0.141 · h 26.6° | 7.02:1 |
-| 8 (bright) | `#ff9085` | L 0.770 · C 0.136 · h 26.6° | 7.38:1 |
+| -10 (background) | `#232020` | L 0.247 · C 0.005 · h 17.5° | 1.00:1 |
+| -9 | `#352726` | L 0.289 · C 0.021 · h 23.2° | 1.13:1 |
+| -8 | `#482e2c` | L 0.332 · C 0.039 · h 24.2° | 1.31:1 |
+| -7 | `#5b3532` | L 0.375 · C 0.055 · h 24.9° | 1.54:1 |
+| -6 | `#6f3c37` | L 0.418 · C 0.073 · h 26.5° | 1.83:1 |
+| -5 | `#84433d` | L 0.463 · C 0.090 · h 26.6° | 2.20:1 |
+| -4 | `#984943` | L 0.504 · C 0.107 · h 26.0° | 2.59:1 |
+| -3 | `#ae5049` | L 0.548 · C 0.125 · h 26.3° | 3.11:1 |
+| -2 | `#c3564e` | L 0.589 · C 0.142 · h 26.5° | 3.67:1 |
+| -1 | `#d95d54` | L 0.633 · C 0.158 · h 26.7° | 4.35:1 |
+| +0 (danger) | `#f0635a` | L 0.676 · C 0.176 · h 26.5° | 5.11:1 |
+| +1 | `#f2685e` | L 0.686 · C 0.172 · h 26.7° | 5.33:1 |
+| +2 | `#f36c63` | L 0.694 · C 0.168 · h 26.2° | 5.49:1 |
+| +3 | `#f57167` | L 0.705 · C 0.164 · h 26.5° | 5.73:1 |
+| +4 | `#f6766b` | L 0.714 · C 0.159 · h 26.8° | 5.95:1 |
+| +5 | `#f87a70` | L 0.723 · C 0.156 · h 26.3° | 6.17:1 |
+| +6 | `#f97f74` | L 0.733 · C 0.151 · h 26.7° | 6.40:1 |
+| +7 | `#fb8378` | L 0.742 · C 0.148 · h 26.6° | 6.64:1 |
+| +8 | `#fc877c` | L 0.750 · C 0.144 · h 26.6° | 6.85:1 |
+| +9 | `#fe8c81` | L 0.761 · C 0.140 · h 26.6° | 7.15:1 |
+| +10 (danger-bright) | `#ff9085` | L 0.770 · C 0.136 · h 26.6° | 7.38:1 |
 
-Level *k* is the point (k−1)/(N−1) along the straight line from normal to
-bright in Oklab, gamut-mapped to sRGB. Levels 1 and 8 are the theme's own colors.
+Below 0 the levels run from the background to the normal color in equal Oklab
+steps: tints for fills and the dark half of a blink. They are below the 4.5:1
+text bar by design. Above 0 they run from normal to bright: emphasis.
 
-## 2. The same scale at N = 16
+## 2. Pulse and blink
 
-N is the consumer's choice; the line is the same, sampled more finely.
+Animations step through the levels, one level per frame.
 
-`#f0635a` `#f1665d` `#f26960` `#f36c63` `#f47066` `#f57368` `#f6766b` `#f7796e` `#f87c71` `#f97f74` `#fa8277` `#fb847a` `#fc877c` `#fd8a7f` `#fe8d82` `#ff9085`
+**Pulse** — 0 → +10 → 0, 21 frames:
 
-## 3. Every scale of a light theme: white day, N = 8
+`#f0635a` `#f2685e` `#f36c63` `#f57167` `#f6766b` `#f87a70` `#f97f74` `#fb8378` `#fc877c` `#fe8c81` `#ff9085` `#fe8c81` `#fc877c` `#fb8378` `#f97f74` `#f87a70` `#f6766b` `#f57167` `#f36c63` `#f2685e` `#f0635a`
 
-| ANSI | scale | level 1 … level 8 |
+**Blink** — −10 → +10 → −10, 41 frames:
+
+`#232020` `#352726` `#482e2c` `#5b3532` `#6f3c37` `#84433d` `#984943` `#ae5049` `#c3564e` `#d95d54` `#f0635a` `#f2685e` `#f36c63` `#f57167` `#f6766b` `#f87a70` `#f97f74` `#fb8378` `#fc877c` `#fe8c81` `#ff9085` `#fe8c81` `#fc877c` `#fb8378` `#f97f74` `#f87a70` `#f6766b` `#f57167` `#f36c63` `#f2685e` `#f0635a` `#d95d54` `#c3564e` `#ae5049` `#984943` `#84433d` `#6f3c37` `#5b3532` `#482e2c` `#352726` `#232020`
+
+## 3. Fewer steps: the same scale with steps = 5
+
+The step count is the consumer's choice; the lines are the same, sampled
+more coarsely.
+
+`#232020` `#482e2c` `#6f3c37` `#984943` `#c3564e` `#f0635a` `#f36c63` `#f6766b` `#f97f74` `#fc877c` `#ff9085`
+
+## 4. Every scale of a light theme: white day, −10 … +10
+
+| ANSI | scale | −10 … 0 … +10 |
 |---|---|---|
-| 0/8 | background | `#ebecf0` `#dddee3` `#cfd1d6` `#c2c3ca` `#b4b6bd` `#a7a9b1` `#9a9ca5` `#8d8f99` |
-| 1/9 | danger | `#b32a26` `#aa2521` `#a11f1c` `#971a16` `#8e1411` `#860d0b` `#7d0605` `#740000` |
-| 2/10 | success | `#257033` `#20692d` `#1b6226` `#165c1f` `#105519` `#0a4f12` `#04480a` `#004202` |
-| 3/11 | warning | `#8a5410` `#824d0d` `#7a470a` `#734107` `#6b3a05` `#643403` `#5c2e01` `#552800` |
-| 4/12 | link | `#2a5fbc` `#2458b4` `#1e50ac` `#1749a4` `#11429c` `#0a3b94` `#04338d` `#002c85` |
-| 5/13 | highlight | `#7338a0` `#6c3199` `#662b92` `#60248b` `#591c84` `#53147d` `#4d0a76` `#47006f` |
-| 6/14 | active | `#1a6f78` `#166871` `#12616a` `#0e5a63` `#0a545d` `#064d56` `#03464f` `#004049` |
-| 7/15 | foreground | `#47484f` `#3f4046` `#37383e` `#2f3035` `#27282d` `#202125` `#191a1d` `#121316` |
+| 0/8 | background | `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#ebecf0` `#e1e2e7` `#d8d9de` `#cecfd5` `#c4c6cc` `#bbbcc4` `#b2b3bb` `#a8aab2` `#9fa1aa` `#9698a1` `#8d8f99` |
+| 1/9 | danger | `#ebecf0` `#e8dadb` `#e5c8c6` `#e1b5b2` `#dca39e` `#d7918a` `#d17f76` `#ca6c63` `#c3584f` `#bb433b` `#b32a26` `#ad2622` `#a6231f` `#a01f1b` `#991b17` `#931713` `#8d130f` `#860e0b` `#800907` `#7a0403` `#740000` |
+| 2/10 | success | `#ebecf0` `#d7dfdc` `#c4d3c8` `#b0c6b5` `#9dbaa2` `#8aad8f` `#77a17c` `#64956a` `#508858` `#3c7c46` `#257033` `#216b2e` `#1e672a` `#1a6225` `#175d21` `#13591c` `#0f5417` `#0b4f12` `#074b0d` `#034607` `#004202` |
+| 3/11 | warning | `#ebecf0` `#e2dcda` `#d8cdc4` `#cfbdaf` `#c5ae9a` `#bb9f85` `#b28f70` `#a8805b` `#9e7245` `#94632e` `#8a5410` `#854f0e` `#7f4b0c` `#7a460a` `#744208` `#6f3e06` `#6a3904` `#643503` `#5f3002` `#5a2c01` `#552800` |
+| 4/12 | link | `#ebecf0` `#d7deec` `#c3d0e8` `#afc2e3` `#9cb4de` `#89a6d9` `#7698d4` `#638ace` `#507cc8` `#3e6ec2` `#2a5fbc` `#265ab6` `#2155b1` `#1d50ab` `#194ba6` `#1446a0` `#10419b` `#0b3b95` `#063690` `#03318a` `#002c85` |
+| 5/13 | highlight | `#ebecf0` `#dedae9` `#d2c8e1` `#c6b6da` `#b9a4d2` `#ad93ca` `#a181c2` `#966fba` `#8a5eb1` `#7e4ba9` `#7338a0` `#6e339b` `#6a2f96` `#652a91` `#61258c` `#5d2087` `#581b82` `#54157d` `#4f0f79` `#4b0774` `#47006f` |
+| 6/14 | active | `#ebecf0` `#d7dfe3` `#c3d2d7` `#b0c5cb` `#9cb9be` `#88acb2` `#75a0a6` `#61939b` `#4c878f` `#367b83` `#1a6f78` `#176a73` `#14656e` `#126069` `#0f5c65` `#0c5760` `#09525b` `#064e57` `#044952` `#02444e` `#004049` |
+| 7/15 | foreground | `#ebecf0` `#d9dadf` `#c8c9cd` `#b6b7bd` `#a5a6ac` `#95969c` `#84858c` `#74767c` `#65666d` `#56575e` `#47484f` `#414249` `#3c3d43` `#36373d` `#313237` `#2b2c31` `#26272c` `#212226` `#1c1d21` `#17181b` `#121316` |
 
 On a light theme "bright" is darker: more prominent against the background.
 
-## 4. Deriving a bright end
+## 5. Deriving a bright end
 
 A role with only its normal color gets a bright end with the same hue and
 chroma, its lightness moved a third of the way to white (dark) or black (light).
@@ -58,23 +85,24 @@ chroma, its lightness moved a third of the way to white (dark) or black (light).
 | `#b32a26` (L 0.505 · C 0.174 · h 27.3°) | light | `#740000` (L 0.351 · C 0.144 · h 29.2°) |
 | `#2a5fbc` (L 0.503 · C 0.157 · h 260.7°) | light | `#002c85` (L 0.336 · C 0.155 · h 262.0°) |
 
-## 5. Importing base16
+## 6. Importing base16
 
 tinted-theming's example palette from the base16 styling guide. Each base16
 slot goes to the vogix2 slot of its ANSI number. A role's one base16 color may
-sit anywhere on its scale: its lightness, measured along the palette's own
-`base05` → `base07` (foreground → foreground-bright), gives its level, and both
-ends are built so that level is the given color.
+sit anywhere from 0 to +10 on its scale: its lightness, measured along the
+palette's own `base05` → `base07` (foreground → foreground-bright), gives its
+level, and both ends are built so that level is the given color.
 
 | ANSI | vogix2 | base16 | given at level | normal | bright |
 |---|---|---|---|---|---|
 | 0/8 | background | `base00` `#282c34` | — | `#282c34` | `#545862` |
-| 1/9 | danger | `base08` `#e06c75` | 1 | `#e06c75` | `#ff8e96` |
-| 2/10 | success | `base0B` `#98c379` | 1 | `#98c379` | `#b0dc91` |
-| 3/11 | warning | `base0A` `#e5c07b` | 3 | `#dfba75` | `#f4cf8a` |
-| 4/12 | link | `base0D` `#61afef` | 1 | `#61afef` | `#7fccff` |
-| 5/13 | highlight | `base0E` `#c678dd` | 1 | `#c678dd` | `#e898ff` |
-| 6/14 | active | `base0C` `#56b6c2` | 1 | `#56b6c2` | `#75d4e0` |
+| 1/9 | danger | `base08` `#e06c75` | +0 | `#e06c75` | `#ff8e96` |
+| 2/10 | success | `base0B` `#98c379` | +0 | `#98c379` | `#b0dc91` |
+| 3/11 | warning | `base0A` `#e5c07b` | +3 | `#dfba75` | `#f4cf89` |
+| 4/12 | link | `base0D` `#61afef` | +0 | `#61afef` | `#7fccff` |
+| 5/13 | highlight | `base0E` `#c678dd` | +0 | `#c678dd` | `#e898ff` |
+| 6/14 | active | `base0C` `#56b6c2` | +0 | `#56b6c2` | `#75d4e0` |
 | 7/15 | foreground | `base05` `#abb2bf` | — | `#abb2bf` | `#ffffff` |
 
-`base01`, `base02`, `base04`, `base06`, `base09` and `base0F` have no vogix2 slot.
+`base01`, `base02`, `base04`, `base06` are computed levels at runtime;
+`base09` and `base0F` have no vogix2 slot.

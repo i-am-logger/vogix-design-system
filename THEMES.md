@@ -2,7 +2,7 @@
 
 > Functional colors for minimalist minds.
 
-This catalog showcases all native vogix2 themes by aesthetic category. Each preview shows the eight scales at 8 levels, night on the left and day on the right; level 1 is the theme's normal color (ANSI n), level 8 its bright (ANSI n+8).
+This catalog showcases all native vogix2 themes by aesthetic category. Each preview shows the eight scales from −10 (the background) through 0 (the theme's normal color, ANSI n) to +10 (its bright, ANSI n+8), night on the left and day on the right.
 
 ## Natural Themes
 
