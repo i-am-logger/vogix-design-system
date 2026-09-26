@@ -108,6 +108,23 @@ At 60 frames per second a pulse takes about a third of a second and a blink
 about two thirds. Keep repeating blinks at three per second or fewer
 (WCAG 2.1 success criterion 2.3.1).
 
+### Size of a palette
+
+A theme file stores 16 colors. Each of the 8 normal colors (ANSI 0–7) has
+20 levels around it — −10 … −1 below, +1 … +10 above, where +10 is its
+bright (ANSI 8–15):
+
+| input | colors in the input | used as vogix2 slots | slots computed | levels per color | total vogix2 colors |
+|---|---|---|---|---|---|
+| vogix2 theme | 16 | 16 | 0 | 20 | **168** |
+| ANSI | 16 | 16 | 0 | 20 | **168** |
+| base16 | 16 | 10 | 6 (the brights) | 20 | **168** |
+| base24 | 24 | 16 | 0 | 20 | **168** |
+
+168 = 8 colors × 21 (the color and its 20 levels). Every color's −10 is the
+same `background`, and the background's own lower half is the background, so
+some of the 168 names share a hex value.
+
 ## 5. Bright means more prominent
 
 On a dark theme bright is lighter; on a light theme, darker. Either way a
@@ -181,9 +198,12 @@ directly use role names and levels, for example:
 - **btop** — borders `background-bright`; text `foreground`; CPU load from
   `foreground` through `warning` to `danger`; selection `active`.
 - **git diff** — added `success`, removed `danger`, changed `warning`; a
-  hunk's background a low level of the same scale.
+  changed line's background a low tint of the same color (for example
+  `danger−8`).
 - **eza / ls** — permission errors `danger`, broken links `warning`; file
   types stay in the foreground scale.
+- **alerts** — an error that needs attention pulses `danger`; one that needs
+  action now blinks it.
 
 ## 9. From vogix16
 
@@ -197,9 +217,12 @@ vogix2 replaces vogix16 ([decision register](research/notes/v-decisions.md)):
 | base07 foreground-bright | `foreground-bright` |
 | base08 success · base09 warning · base0B danger | `success` · `warning` · `danger` |
 | base0C active · base0D link · base0E highlight | `active` · `link` · `highlight` |
-| base01 surface · base02 selection · base06 heading | levels of the background / foreground scales |
-| base04 border | no slot (open: see decision D8) |
+| base01 surface · base02 selection | computed levels of `background`, typically +2 … +6 |
+| base04 border | a computed level of `foreground`, typically −2 … −4 |
+| base06 heading | a computed level of `foreground`, typically +4 … +5 |
 | base0A notice · base0F special | removed |
 
-The six role brights did not exist in vogix16; they were derived with the rule
-of section 5 and committed as authored colors (`scripts/convert-vogix16.py`).
+Each dropped grey lands within 2.4 JND of a computed level on every theme
+(`scripts/convert-vogix16.py --report`). The six role brights did not exist in
+vogix16; they were derived with the rule of section 5 and committed as authored
+colors.

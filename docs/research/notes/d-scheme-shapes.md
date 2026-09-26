@@ -64,7 +64,7 @@ vogix2 slot.
 | slot | base16 meaning | why no vogix2 slot |
 |---|---|---|
 | `base01`, `base02` | lighter background, selection | levels of the background scale |
-| `base04`, `base06` | dark / light foreground | between or inside the grey scales |
+| `base04`, `base06` | dark / light foreground | levels of the foreground scale (below and above 0) |
 | `base09` | orange | no ANSI number (16) |
 | `base0F` | brown, "deprecated" | no ANSI number (17) |
 | `base10`, `base11` | darker backgrounds (base24) | no ANSI number |

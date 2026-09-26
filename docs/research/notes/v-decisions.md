@@ -48,13 +48,14 @@ hand correction in one direction.
 ### D6. A base16 color can sit at any level of its scale — *ruler open*
 
 base16 gives one color per role and does not say where on the scale it sits.
-**The owner's call:** the palette places it — it may land at level 4 or 7, not
+**The owner's call:** the palette places it — it may land at +4 or +7, not
 only at an end. **Which ruler is open.** The reference currently measures the
 color's lightness along the palette's own `base05` → `base07`; over the 303
-base16 themes vogix vendors that puts 1425 of 1818 roles at level 1, because
-most accents are darker than `base05`. Measuring along all eight greys
-(`base00` → `base07`) spreads them (mostly levels 4–7) but builds normals much
-closer to the background, and fewer themes then pass the 4.5:1 audit.
+base16 themes vogix vendors that put 1425 of 1818 roles at the normal end
+(measured under the first, 8-level scale), because most accents are darker
+than `base05`. Measuring along all eight greys (`base00` → `base07`) spreads
+them toward the bright end but builds normals much closer to the background,
+and fewer themes then pass the 4.5:1 audit.
 
 ### D7. The runtime lives in vogix; this repo is the design system
 
@@ -64,13 +65,15 @@ must reproduce `docs/conformance/vectors.json`. **Why:** vogix is the only
 consumer and already owns loading and templates; one pin instead of two.
 **Reverses if:** a second consumer wants the math as a library.
 
-### D8. Dropped vogix16 greys
+### D8. Dropped vogix16 greys become computed levels — *resolved*
 
-`base01` (surface), `base02` (selection) and `base06` (heading) land within
-about one JND of a background or foreground level on almost every theme;
-`base04` (border) does not — it sits between the two grey scales, about five
-JND from the nearest level (`scripts/convert-vogix16.py --report` on the
-vogix16 files). **Open:** whether border needs a home.
+With scales running from the background (−10) through each color, every
+vogix16 in-between grey lands on a computed level: surface and selection on
+`background` (+2 … +6), border on `foreground`'s lower half (−2 … −4), heading
+on `foreground` (+4 … +5), each within 2.4 JND on all 50 variants
+(`scripts/convert-vogix16.py --report`). The first scale model (normal →
+bright only) left border about five JND from any level; D3's revision closed
+that gap.
 
 ### D9. base24's `base10` and `base11` are dropped
 
@@ -85,11 +88,12 @@ if:** vogix2 grows levels beyond `background`, away from `background-bright`
 **The owner's call:** a theme file holds exactly the 16 ANSI slots. base16's
 `base01`, `base02`, `base04`, `base06` (and vogix16's surface, selection,
 border, heading) are levels of the grey scales computed at runtime, not stored.
-**The owner's call on layout:** each ANSI pair (normal n, bright n+8) is one
-scale of N levels — D3 — for the two grey pairs as for the six roles. So
+**The owner's call on layout:** each of the 8 colors has one scale, −10 …
++10, with its bright (ANSI n+8) at +10 — D3 — for the two greys as for the
+six roles. So
 `base01`/`base02` are levels of background → background-bright and `base06`
-a level of foreground → foreground-bright; `base04` sits between the two grey
-pairs, on neither scale.
+a level of foreground → foreground-bright; `base04` is a level of the
+foreground scale's lower half (D3, D8).
 
 ### D11. Animations step one level per frame
 

@@ -21,7 +21,9 @@ Each pair becomes a scale of computed levels, −10 … +10 by default: tints
 from the background up to the normal color, emphasis from normal to bright —
 in Oklab, so the steps look even and the role keeps its hue. Pulse and blink
 animations step through the same levels.
-base16, base24 and ANSI themes import onto the same 16 slots.
+base16, base24 and ANSI themes import onto the same 16 slots. A theme file
+holds 16 colors; at runtime it offers 168: each of the 8 colors with its 20
+levels.
 
 - **[Design system](docs/design-system.md)** — the spec: slots, file format,
   scales, legibility, importing.

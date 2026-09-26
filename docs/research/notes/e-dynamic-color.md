@@ -31,7 +31,7 @@ differs.
 
 | Material | vogix2 | why |
 |---|---|---|
-| A palette spans tone 0–100 | A scale spans the theme's normal → bright | A vogix2 theme is an authored ANSI palette; its ends are design decisions, not a seed's extremes. |
-| Roles pick fixed tones (primary = T40 …) | Roles are the ANSI slots; levels are sampled between ends | ANSI compatibility is the shape of the system. |
+| A palette spans tone 0–100 | A scale spans the theme's background → normal → bright (−10 … +10) | A vogix2 theme is an authored ANSI palette; its anchors are design decisions, not a seed's extremes. |
+| Roles pick fixed tones (primary = T40 …) | Roles are the ANSI slots; levels are sampled between them and the background | ANSI compatibility is the shape of the system. |
 | Seed color → whole scheme | 16 authored colors → 8 scales | vogix themes are editorial: the hue filling a role is the theme's cultural choice. |
 | HCT (CAM16) | Oklab | Note A: far simpler for every consumer to implement, even for interpolating between two chosen colors. |

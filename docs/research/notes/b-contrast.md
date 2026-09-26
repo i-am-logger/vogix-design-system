@@ -23,6 +23,10 @@ pair and for every role, normal and bright, on the background
 message is text), so it is held to the text bar, not the 3:1 bar for UI
 components.
 
+**Tints are exempt.** Levels below 0 run from the background to the color and
+are below the text bar by design; the spec restricts them to fills, never
+text, so the audit holds only the 16 stored colors to 4.5:1.
+
 **"Bright" is judged by both measures.** A bright end must be further from the
 background than its normal in Oklab lightness *and* have a higher WCAG ratio.
 The first is the perceptual claim; the second keeps it honest where Oklab

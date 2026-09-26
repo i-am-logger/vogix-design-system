@@ -10,16 +10,20 @@ vogix16 slot -> vogix2 slot, by role (base08 is success whatever its hue):
 
 The six role brights have no vogix16 source, so they are derived once with
 `vogix2.derive_bright` and then committed as authored colors. vogix16's
-base01/02/04/06 stop being slots and base0A (notice) / base0F (special) are
-removed; the report shows where each dropped grey lands on the vogix2 scales
-at N=8 and how far it is from that level (deltaEOK; one JND is 0.02).
+base01/02/04/06 stop being slots -- they become computed levels -- and base0A
+(notice) / base0F (special) are removed. The report shows the level of the
+background or foreground scale (-10..+10) nearest each dropped grey and how far
+it is, in JND (deltaEOK / 0.02).
 
-  python3 scripts/convert-vogix16.py            # rewrite every theme, print report
-  python3 scripts/convert-vogix16.py --report   # report only, write nothing
+  python3 scripts/convert-vogix16.py            # rewrite every vogix16 theme, print report
+  python3 scripts/convert-vogix16.py --report   # report only; reads the vogix16
+                                                # originals from the `main` branch
 """
 
+import subprocess
 import sys
 
+import tomllib
 import vogix2 as v
 
 FROM = {
@@ -69,17 +73,15 @@ def render(path, polarity, colors):
 
 def report(name, variant, old, new):
     c = {k: val.lower() for k, val in old["colors"].items()}
-    scales = {
-        "background": (new["background"], new["background-bright"]),
-        "foreground": (new["foreground"], new["foreground-bright"]),
-    }
     parts = []
     for key, what in DROPPED_GREYS.items():
-        best = min(
-            ((s, *v.place(c[key], a, b, 8)) for s, (a, b) in scales.items()),
-            key=lambda x: x[2],
+        target = v.hex_to_oklab(c[key])
+        de, where = min(
+            (v.delta_eok(v.hex_to_oklab(h), target), f"{s}{j:+d}")
+            for s in ("background", "foreground")
+            for j, h in zip(range(-v.STEPS, v.STEPS + 1), v.scale(new, s))
         )
-        parts.append(f"{what}={best[0]}-{best[1]} ΔE {best[2]:.3f}")
+        parts.append(f"{what}={where} {de / v.JND:.1f} JND")
     bg = new["background"]
     worst = min((v.contrast(new[f"{r}-bright"], bg), r) for r in v.ROLES)
     print(
@@ -89,16 +91,28 @@ def report(name, variant, old, new):
     )
 
 
+def original(path):
+    """The vogix16 file: the working copy if not yet converted, else `main`'s."""
+    t = v.load(path)
+    if "base00" in t.get("colors", {}):
+        return t
+    rel = path.relative_to(v.ROOT).as_posix()
+    return tomllib.loads(
+        subprocess.check_output(["git", "-C", str(v.ROOT), "show", f"main:{rel}"], text=True)
+    )
+
+
 def main():
     write = "--report" not in sys.argv
     for d in v.theme_dirs():
         for variant, polarity in v.POLARITIES.items():
             path = d / f"{variant}.toml"
-            old = v.load(path)
-            if "base00" not in old.get("colors", {}):
+            current = v.load(path)
+            old = original(path)
+            if write and "base00" not in current.get("colors", {}):
                 print(f"  {d.name}/{variant}.toml is already vogix2, skipped")
                 continue
-            new = convert(old, polarity)
+            new = convert(old, polarity) if write else current["colors"]
             report(d.name, variant, old, new)
             if write:
                 path.write_text(render(path, polarity, new))
