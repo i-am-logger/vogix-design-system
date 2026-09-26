@@ -215,7 +215,8 @@ def vectors():
         "must match exactly; floats to within 1e-6 (rounded to 6 decimals). Schema: "
         "palettes are the inputs by name; scales[].levels runs from -steps to +steps "
         "(2 * steps + 1 entries); pulse and blink hold one loop period of frames; "
-        "correct[] and correct_palette[] use each palette's polarity; import_base16.levels "
+        "each correct[] entry states its polarity; shortfalls are [slot, unrounded ratio, bar] "
+        "in ANSI order; pulse and blink list one loop period per step count; import_base16.levels "
         "are the levels after the guard; too_close pairs are [slot, slot, deltaEOK].",
         "palettes": themes,
         "oklab": {h: [round(x, 6) for x in v.hex_to_oklab(h)] for h in colors},
@@ -233,8 +234,14 @@ def vectors():
             for s in v.SCALES
             for n in (7, 10)
         ],
-        "pulse": {"palette": "yoga/night", "scale": "danger", "frames": v.pulse(yoga, "danger")},
-        "blink": {"palette": "yoga/night", "scale": "danger", "frames": v.blink(yoga, "danger")},
+        "pulse": [
+            {"palette": "yoga/night", "scale": "danger", "steps": n, "frames": v.pulse(yoga, "danger", n)}
+            for n in (10, 5)
+        ],
+        "blink": [
+            {"palette": "yoga/night", "scale": "danger", "steps": n, "frames": v.blink(yoga, "danger", n)}
+            for n in (10, 5)
+        ],
         "derive_bright": [
             {"normal": h, "polarity": pol, "bright": v.derive_bright(h, pol)}
             for h, pol in (
@@ -246,7 +253,12 @@ def vectors():
         ],
         "import_base16": [
             {"input": b16, "levels": v.import_base16(b16)[1], "output": v.import_base16(b16)[0]}
-            for b16 in (BASE16, LIGHT16, dict(BASE16, base07=BASE16["base00"]))
+            for b16 in (
+                BASE16,
+                LIGHT16,
+                dict(BASE16, base07=BASE16["base00"]),
+                dict(BASE16, base08="#ffffff"),
+            )
         ],
         "shortfalls": [
             {"palette": t, "shortfalls": [[s, round(r, 6), b] for s, r, b in v.shortfalls(c)]}
@@ -257,6 +269,7 @@ def vectors():
                 "color": c[s],
                 "background": c["background"],
                 "bar": v.bar(s),
+                "polarity": v.polarity_of(c["background"], c["foreground"]),
                 "corrected": v.correct(
                     c[s], c["background"], v.bar(s), v.polarity_of(c["background"], c["foreground"])
                 ),
@@ -264,6 +277,16 @@ def vectors():
             for c in themes.values()
             for s in v.SLOTS
             if v.bar(s) is not None
+        ]
+        + [
+            # An unreachable bar: even white misses 7:1 on this background.
+            {
+                "color": "#707070",
+                "background": "#8a8a8a",
+                "bar": 7.0,
+                "polarity": "dark",
+                "corrected": v.correct("#707070", "#8a8a8a", 7.0, "dark"),
+            }
         ],
         "correct_palette": [{"palette": t, "corrected": v.correct_palette(c)[0]} for t, c in themes.items()],
         "too_close": [

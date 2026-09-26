@@ -274,7 +274,11 @@ A conforming consumer:
 1. reproduces [`docs/conformance/vectors.json`](conformance/vectors.json):
    hex values exactly, floats within 1e-6;
 2. applies the legibility bars of section 6, in accept or correct mode, and
-   warns about every shortfall that remains;
+   warns about every shortfall that remains. A **shortfall** is
+   [slot, contrast ratio, bar] for each of slots 1 … 15, in ANSI order, whose
+   unrounded ratio is below its bar; in correct mode, those left after
+   correction — including an unreachable bar and a re-derived bright below
+   its bar;
 3. warns about every pair closer than two JND (section 6).
 
 All arithmetic is IEEE-754 double precision, with every constant exactly as
