@@ -174,11 +174,92 @@ BASE24 = dict(
 )  # fmt: skip
 
 
+# The conformance inputs are fixed palettes, not read from the theme files, so
+# editing a theme never changes what an implementation is tested against. They
+# include background-bright shortfalls and close pairs, which exercise
+# correction and the distinguishability warning.
+YOGA_NIGHT = {
+    "background": "#232020",
+    "danger": "#f0635a",
+    "success": "#6cc06c",
+    "warning": "#e6a23c",
+    "link": "#6aa0e6",
+    "highlight": "#c98be0",
+    "active": "#5ec8d8",
+    "foreground": "#a89c90",
+    "background-bright": "#51463e",
+    "danger-bright": "#ff9085",
+    "success-bright": "#88dd87",
+    "warning-bright": "#ffbc59",
+    "link-bright": "#89c0ff",
+    "highlight-bright": "#e7a7ff",
+    "active-bright": "#78e0f1",
+    "foreground-bright": "#f7f4ee",
+}
+
+WHITE_DAY = {
+    "background": "#ebecf0",
+    "danger": "#b32a26",
+    "success": "#257033",
+    "warning": "#8a5410",
+    "link": "#2a5fbc",
+    "highlight": "#7338a0",
+    "active": "#1a6f78",
+    "foreground": "#47484f",
+    "background-bright": "#8d8f99",
+    "danger-bright": "#740000",
+    "success-bright": "#004202",
+    "warning-bright": "#552800",
+    "link-bright": "#002c85",
+    "highlight-bright": "#47006f",
+    "active-bright": "#004049",
+    "foreground-bright": "#121316",
+}
+
+CYBER_NIGHT = {
+    "background": "#021515",
+    "danger": "#ff4d6d",
+    "success": "#3ff58f",
+    "warning": "#ffb14e",
+    "link": "#5cc8ff",
+    "highlight": "#c77dff",
+    "active": "#22ffff",
+    "foreground": "#52ada3",
+    "background-bright": "#0d4a45",
+    "danger-bright": "#ff8e9a",
+    "success-bright": "#56ff9e",
+    "warning-bright": "#ffc878",
+    "link-bright": "#86ddff",
+    "highlight-bright": "#dea5ff",
+    "active-bright": "#64ffff",
+    "foreground-bright": "#d4f7f2",
+}
+
+AMBER_DAY = {
+    "background": "#f6e6c2",
+    "danger": "#b02a1c",
+    "success": "#7a5410",
+    "warning": "#8c5408",
+    "link": "#7e5a20",
+    "highlight": "#8a5a1c",
+    "active": "#925010",
+    "foreground": "#523c12",
+    "background-bright": "#a8813a",
+    "danger-bright": "#720000",
+    "success-bright": "#4a2a00",
+    "warning-bright": "#562900",
+    "link-bright": "#4e2d00",
+    "highlight-bright": "#562c00",
+    "active-bright": "#5b2400",
+    "foreground-bright": "#190f00",
+}
+
+
 # Synthetic palettes that exercise the correction rules: a dark palette with a
 # role below 4.5:1 and a bright dimmer than its normal, and a mid-grey
 # background where direction and reachability matter.
 STRESS_DARK = dict(
-    v.load(v.ROOT / "yoga" / "night.toml")["colors"],
+    YOGA_NIGHT,
     danger="#6a3a36",
     **{"danger-bright": "#5a3330", "link-bright": "#3b4f6a"},
 )
@@ -200,10 +281,10 @@ LIGHT16 = {
 
 def vectors():
     themes = {
-        "yoga/night": v.load(v.ROOT / "yoga" / "night.toml")["colors"],
-        "white/day": v.load(v.ROOT / "white" / "day.toml")["colors"],
-        "cyber/night": v.load(v.ROOT / "cyber" / "night.toml")["colors"],
-        "amber/day": v.load(v.ROOT / "amber" / "day.toml")["colors"],
+        "yoga/night": YOGA_NIGHT,
+        "white/day": WHITE_DAY,
+        "cyber/night": CYBER_NIGHT,
+        "amber/day": AMBER_DAY,
         "stress/dark": STRESS_DARK,
         "stress/mid-grey": STRESS_MID,
     }
