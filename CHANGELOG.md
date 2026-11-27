@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Themes:** every theme now meets every bar as authored. `background-bright`
+  reaches 3:1 on `background` in the 45 files where it fell short, and colors
+  that must be told apart are at least two JND apart in the 16 files where they
+  were closer; only lightness changed, so each theme keeps its hues.
+- **Audit:** `scripts/audit-themes.py` fails on these instead of warning.
+
 ## 1.0.0-unstable.1 (2026-11-27)
 
 The first release of the Vogix design system.

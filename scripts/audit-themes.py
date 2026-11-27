@@ -10,13 +10,13 @@ Fails (exit 1) if any variant violates:
     background in Oklab lightness, and higher WCAG contrast against it
   - the file's declared polarity matches its colors (dark: the background is
     darker than the foreground)
-
-Warns (exit 0), never rewriting a theme file:
-  - every `background-bright` below 3:1, with the color a consumer uses in
-    correct mode (`vogix.correct_palette`);
-  - every pair that should be distinguishable but is closer than two JND
+  - `background-bright` on background meets 3:1
+  - every pair that must be distinguishable is at least two JND apart
     (`vogix.too_close`): roles from each other and from `foreground`, and a
-    color from its bright.
+    color from its bright
+
+A consumer accepts or corrects a palette that misses these bars; this
+repository's own themes meet them as authored.
 
 Hue choice (success green or red, …) is the theme's choice and is not checked.
 Sources: `[[source: wcag21]]` (contrast), `[[source: ottosson-oklab]]` (lightness).
@@ -53,14 +53,18 @@ def audit(colors, polarity=None):
             errors.append(f"{b} is not further from the background than {n} in lightness")
         if v.contrast(colors[b], bg) <= v.contrast(colors[n], bg):
             errors.append(f"{b} does not contrast more with the background than {n}")
+
+    c = v.contrast(colors["background-bright"], bg)
+    if c < v.SUBTLE:
+        errors.append(f"background-bright on background is {c:.2f}:1, want >= {v.SUBTLE}")
+    for a, b, de in v.too_close(colors):
+        errors.append(f"{a} and {b} are {de / v.JND:.1f} JND apart, want >= {v.DISTINCT / v.JND:.0f}")
     return errors
 
 
 def main():
     failed = 0
     count = 0
-    warned = 0
-    close = 0
     for d in v.theme_dirs():
         for variant in v.POLARITIES:
             count += 1
@@ -68,25 +72,12 @@ def main():
             for e in audit(t["colors"], t.get("polarity")):
                 print(f"  FAIL {d.name}/{variant}.toml: {e}")
                 failed += 1
-            for a, b, de in v.too_close(t["colors"]):
-                close += 1
-                if "--verbose" in sys.argv:
-                    print(f"  warn {d.name}/{variant}.toml: {a} and {b} are {de / v.JND:.1f} JND apart")
-            for slot, c, b in v.shortfalls(t["colors"]):
-                if slot == "background-bright":
-                    warned += 1
-                    if "--verbose" in sys.argv:
-                        where = f"{d.name}/{variant}.toml"
-                        fixed = v.correct_palette(t["colors"])[0][slot]
-                        print(f"  warn {where}: {slot} {c:.2f}:1 < {b}:1, corrected to {fixed}")
     if failed:
         return 1
-    print(f"  ok   {count} variants pass ordering, WCAG AA text and bright > normal")
     print(
-        f"  warn {warned} variants have background-bright below {v.SUBTLE}:1"
-        " (corrected at runtime; --verbose lists them)"
+        f"  ok   {count} variants pass ordering, contrast bars, bright > normal"
+        f" and {v.DISTINCT / v.JND:.0f} JND between distinct colors"
     )
-    print(f"  warn {close} color pairs closer than {v.DISTINCT / v.JND:.0f} JND (--verbose lists them)")
     return 0
 
 

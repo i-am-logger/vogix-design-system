@@ -71,7 +71,7 @@ link              = "#6aa0e6"  # ANSI 4
 highlight         = "#c98be0"  # ANSI 5
 active            = "#5ec8d8"  # ANSI 6
 foreground        = "#a89c90"  # ANSI 7
-background-bright = "#51463e"  # ANSI 8
+background-bright = "#746960"  # ANSI 8
 danger-bright     = "#ff9085"  # ANSI 9
 success-bright    = "#88dd87"  # ANSI 10
 warning-bright    = "#ffbc59"  # ANSI 11
@@ -183,12 +183,11 @@ apart are closer than two JND: the six functional roles from each other and
 from `foreground`, and each color other than `background` from its bright.
 Which color should move is a design decision, so nothing is moved.
 
-This repository's own themes are audited (`scripts/audit-themes.py`): they
-must meet the 4.5:1 bars, keep `background` → `background-bright` →
-`foreground` → `foreground-bright` moving away from the background, keep every
-bright more prominent than its normal, and declare the right polarity. The
-audit reports, as warnings, each `background-bright` below 3:1 (with its
-corrected color) and each pair closer than two JND.
+This repository's own themes meet every bar as authored, checked by
+`scripts/audit-themes.py`: the 4.5:1 and 3:1 bars, `background` →
+`background-bright` → `foreground` → `foreground-bright` moving away from the
+background, every bright more prominent than its normal, two JND between the
+colors that must be told apart, and the right polarity.
 
 ## 7. Motion
 

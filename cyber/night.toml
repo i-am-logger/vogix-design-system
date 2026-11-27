@@ -7,13 +7,13 @@ polarity = "dark"
 [colors]
 background        = "#021515"  # ANSI 0
 danger            = "#ff4d6d"  # ANSI 1
-success           = "#3ff58f"  # ANSI 2
+success           = "#3bf28c"  # ANSI 2
 warning           = "#ffb14e"  # ANSI 3
 link              = "#5cc8ff"  # ANSI 4
 highlight         = "#c77dff"  # ANSI 5
-active            = "#22ffff"  # ANSI 6
+active            = "#00f7f7"  # ANSI 6
 foreground        = "#52ada3"  # ANSI 7
-background-bright = "#0d4a45"  # ANSI 8
+background-bright = "#326a64"  # ANSI 8
 danger-bright     = "#ff8e9a"  # ANSI 9
 success-bright    = "#56ff9e"  # ANSI 10
 warning-bright    = "#ffc878"  # ANSI 11

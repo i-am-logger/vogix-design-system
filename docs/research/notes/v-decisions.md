@@ -83,27 +83,30 @@ level per frame: one seamless loop period each (20 and 40 frames at
 every consumer, and can be precomputed. **Reverses if:** an animation needs
 easing, or a period other than 2*s* or 4*s* frames.
 
-### D10. Legibility is corrected at runtime; theme files stay as designed
+### D10. Consumers correct legibility at runtime; this repository's themes need none
 
 Text colors have a 4.5:1 bar and `background-bright` a 3:1 bar on the
-background. A consumer that finds a shortfall — in a vogix theme or an
+background. A consumer that finds a shortfall — in any vogix theme or an
 import — never rejects the palette: it accepts it as is with a warning, or
 corrects it at runtime by moving each short color just far enough from the
 background (same hue and chroma), then re-deriving any bright no longer more
-prominent than its normal. **Why:** a theme file is the design as its author
-made it; legibility is enforced where the colors are used. **Reverses if:** a
-corrected palette looks wrong enough that authors would rather change the
-file.
+prominent than its normal. A consumer never rewrites a theme file. This
+repository's own themes meet every bar as authored, and the audit fails if one
+does not. **Why:** a theme file is the design as its author made it, so
+legibility is enforced where the colors are used; the reference themes show
+the bars met by design. **Reverses if:** a corrected palette looks wrong
+enough that authors would rather change the file.
 
 ### D11. Indistinguishable colors are warned about, never corrected
 
 The six functional roles must differ from each other and from `foreground`,
 and each color other than `background` from its bright, by at least two JND
-(deltaEOK 0.04). Closer pairs are warned about and left as they are.
+(deltaEOK 0.04). A consumer warns about closer pairs and leaves them as they
+are. This repository's own themes keep every pair at least two JND apart,
+monochrome themes included, separated in lightness where they share a hue.
 **Why:** unlike a contrast shortfall, there is no neutral correction: which
 color should move, and where, is a decision for the theme author.
-**Reverses if:** a monochrome theme style needs an explicit exemption rather
-than a warning.
+**Reverses if:** a monochrome theme style needs an explicit exemption.
 
 ### D12. One definition of dark and light
 

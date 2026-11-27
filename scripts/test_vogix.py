@@ -1,5 +1,6 @@
 """Properties of the reference. Everything the spec states rests on these."""
 
+import re
 import unittest
 
 import vogix as v
@@ -312,7 +313,7 @@ class Correction(unittest.TestCase):
         self.assertAlmostEqual(h0, h1, delta=6)
 
     def test_shortfalls_reports_each_slot_below_its_bar(self):
-        c = dict(self.YOGA, danger="#4a2a28")
+        c = dict(self.YOGA, danger="#4a2a28", **{"background-bright": "#51463e"})  # 1.77:1
         found = {s for s, _, _ in v.shortfalls(c)}
         self.assertIn("danger", found)
         self.assertIn("background-bright", found)
@@ -425,6 +426,14 @@ class Release(unittest.TestCase):
         self.assertFalse((v.ROOT / ".github" / "workflows").exists())
         for name in ("release-please-config.json", ".release-please-manifest.json"):
             self.assertFalse((v.ROOT / name).exists(), name)
+
+
+class SpecExample(unittest.TestCase):
+    def test_theme_file_example_is_yoga_night(self):
+        spec = (v.ROOT / "docs" / "design-system.md").read_text()
+        block = spec.split("```toml\n", 1)[1].split("```", 1)[0]
+        stated = dict(re.findall(r'^([a-z-]+)\s*=\s*"(#[0-9a-f]{6})"', block, re.M))
+        self.assertEqual(stated, v.load(v.ROOT / "yoga" / "night.toml")["colors"])
 
 
 if __name__ == "__main__":

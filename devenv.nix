@@ -24,7 +24,7 @@
 
   scripts.dev-themes.exec = ''
     echo "Validating and auditing themes..."
-    python3 scripts/validate-themes.py && python3 scripts/audit-themes.py --verbose
+    python3 scripts/validate-themes.py && python3 scripts/audit-themes.py
   '';
 
   scripts.dev-previews.exec = ''
