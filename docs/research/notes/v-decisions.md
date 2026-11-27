@@ -22,8 +22,12 @@ a need that no level of the eight scales meets.
 
 Each of the 8 colors has *s* steps on each side, 10 by default: toward the
 background (tints) and toward its bright (emphasis). Level j is |j|/*s* along
-the Oklab line to the matching end, gamut-mapped. **Why:** the lower half
-gives tinted fills and the dark half of a blink; 10 steps per side is fine
+the Oklab line to the matching end, gamut-mapped. The background scale has no
+color below `background`, so its 2*s* steps run evenly from `background` to
+`background-bright`. **Why:** the lower half
+gives tinted fills and the dark half of a blink; running the background scale
+end to end keeps every one of its levels a distinct color, with no level past
+the background; 10 steps per side is fine
 enough for smooth one-level-per-frame animation and coarse enough to name.
 **Reverses if:** applications need levels beyond the bright or beyond the
 background.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Background scale:** its levels run evenly from `background` (−10) to
+  `background-bright` (+10). Before, its levels −10 … 0 were all `background`,
+  so half the row was one color; now every level is a distinct color in every
+  theme. Its level 0 is the midpoint; `background[-10]` is `background`.
+
 ## 1.0.0-unstable.2 (2026-11-27)
 
 - **Themes:** every theme now meets every bar as authored. `background-bright`

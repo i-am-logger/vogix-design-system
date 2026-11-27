@@ -237,10 +237,14 @@ def level(colors, name, j, steps=STEPS):
 
     Below 0: |j|/steps of the way from `name` toward `background`.
     Above 0: j/steps of the way from `name` toward `name-bright`.
-    For the background scale the lower half is the background itself.
+    The background scale has nothing below `background` to run toward, so its
+    levels run evenly the whole way from `background` (-steps) to
+    `background-bright` (+steps): level j is (j + steps)/(2 * steps) along it.
     """
     if steps < 1 or not -steps <= j <= steps:
         raise ValueError(f"level {j} of ±{steps}")
+    if name == "background":
+        return mix(colors["background"], colors["background-bright"], (j + steps) / (2 * steps))
     toward = colors["background"] if j < 0 else colors[f"{name}-bright"]
     return mix(colors[name], toward, abs(j) / steps)
 

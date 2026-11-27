@@ -4,7 +4,9 @@
 assets/vogix_<theme>.svg shows, for night (left) and day (right), the eight
 vogix scales in ANSI order at the default -10..+10: level -10 is the
 background, 0 the theme's normal color (ANSI n, outlined), +10 its bright
-(ANSI n+8, outlined); the rest are computed by the reference. Run with --check
+(ANSI n+8, outlined); the background row runs evenly from the background
+(-10, outlined) to background-bright (+10, outlined). The rest are computed by
+the reference. Run with --check
 to fail if any committed SVG is out of date.
 
   python3 scripts/generate-previews.py           # (re)write all SVGs
@@ -42,7 +44,8 @@ def column(x0, colors, heading):
         )
         for k, h in enumerate(v.scale(colors, name, STEPS)):
             x = x0 + LABEL_W + k * (SW + GAP)
-            stroke = f' stroke="{fg}" stroke-width="1"' if k in (STEPS, 2 * STEPS) else ""
+            stored = (0, 2 * STEPS) if name == "background" else (STEPS, 2 * STEPS)
+            stroke = f' stroke="{fg}" stroke-width="1"' if k in stored else ""
             out.append(f'  <rect x="{x}" y="{y}" width="{SW}" height="{SH}" rx="3" fill="{h}"{stroke}/>')
     return out
 

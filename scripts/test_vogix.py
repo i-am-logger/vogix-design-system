@@ -123,7 +123,8 @@ class Scale(unittest.TestCase):
                     s = v.scale(c, name, steps)
                     self.assertEqual(len(s), 2 * steps + 1)
                     self.assertEqual(s[0], c["background"])
-                    self.assertEqual(s[steps], c[name])
+                    if name != "background":
+                        self.assertEqual(s[steps], c[name])
                     self.assertEqual(s[-1], c[f"{name}-bright"])
 
     def test_default_is_ten(self):
@@ -138,9 +139,21 @@ class Scale(unittest.TestCase):
                 for x, y in zip(ls, ls[1:]):
                     self.assertGreaterEqual(y, x - 2e-3, name)
 
-    def test_background_scale_lower_half_is_the_background(self):
-        s = v.scale(self.YOGA, "background")
-        self.assertEqual(set(s[:11]), {self.YOGA["background"]})
+    def test_background_scale_runs_evenly_from_background_to_its_bright(self):
+        for c in (self.YOGA, self.WHITE):
+            for steps in (5, 10):
+                s = v.scale(c, "background", steps)
+                want = [
+                    v.mix(c["background"], c["background-bright"], k / (2 * steps))
+                    for k in range(2 * steps + 1)
+                ]
+                self.assertEqual(s, want)
+
+    def test_no_theme_repeats_a_color_within_its_background_scale(self):
+        for d in v.theme_dirs():
+            for variant in v.POLARITIES:
+                s = v.scale(v.load(d / f"{variant}.toml")["colors"], "background")
+                self.assertEqual(len(set(s)), len(s), f"{d.name}/{variant}")
 
     def test_level_rejects_out_of_range(self):
         for j, steps in ((-11, 10), (11, 10), (0, 0)):
