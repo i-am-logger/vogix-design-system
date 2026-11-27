@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-unstable.3 (2026-11-27)
 
 - **Background scale:** its levels run evenly from `background` (−10) to
   `background-bright` (+10). Before, its levels −10 … 0 were all `background`,
