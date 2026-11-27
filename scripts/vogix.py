@@ -20,6 +20,10 @@ from pathlib import Path
 
 import tomllib
 
+# The version of the specification this reference implements. Releases are
+# tagged `v<VERSION>` on main, here, and pushed.
+VERSION = "1.0.0-unstable.1"
+
 # ── slots, by ANSI number ─────────────────────────────────────────────────────
 #
 # ANSI n (0-7) is a color; ANSI n + 8 is its bright. Names are roles, never

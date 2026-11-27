@@ -63,8 +63,8 @@ scripts/              the reference implementation and checks
 
 ## Development
 
-The environment is [devenv](https://devenv.sh); `devenv test` runs exactly
-what CI runs:
+The environment is [devenv](https://devenv.sh); `devenv test` runs every
+check, and the pre-push hook runs it:
 
 | task | checks |
 |---|---|
@@ -76,6 +76,18 @@ what CI runs:
 | `test:examples` | the worked examples and vectors match the reference |
 
 See [scripts/README.md](scripts/README.md) for the scripts.
+
+### Releasing
+
+There is no release bot and no GitHub Actions. Set `VERSION` in
+`scripts/vogix.py`, the spec's version line and the version's entry in
+[CHANGELOG.md](CHANGELOG.md) (the tests check they agree), merge to `main`,
+then tag `main` here and push:
+
+```sh
+git tag -a v1.0.0-unstable.1 -m "v1.0.0-unstable.1"
+git push origin main v1.0.0-unstable.1
+```
 
 ### Creating a theme
 

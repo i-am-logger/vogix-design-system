@@ -405,5 +405,27 @@ class Slots(unittest.TestCase):
         self.assertEqual(v.SLOTS[15], "foreground-bright")
 
 
+class Release(unittest.TestCase):
+    """Releases are tagged locally and pushed; no GitHub Actions."""
+
+    SEMVER = r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
+
+    def test_version_is_semver(self):
+        self.assertRegex(v.VERSION, self.SEMVER)
+
+    def test_spec_states_the_version(self):
+        spec = (v.ROOT / "docs" / "design-system.md").read_text()
+        self.assertIn(f"Version: **{v.VERSION}**.", spec)
+
+    def test_changelog_has_the_version(self):
+        changelog = (v.ROOT / "CHANGELOG.md").read_text()
+        self.assertIn(f"## {v.VERSION}", changelog)
+
+    def test_no_github_actions_or_release_bot(self):
+        self.assertFalse((v.ROOT / ".github" / "workflows").exists())
+        for name in ("release-please-config.json", ".release-please-manifest.json"):
+            self.assertFalse((v.ROOT / name).exists(), name)
+
+
 if __name__ == "__main__":
     unittest.main()

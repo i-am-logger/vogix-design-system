@@ -8,7 +8,7 @@ background, 0 the theme's normal color (ANSI n, outlined), +10 its bright
 to fail if any committed SVG is out of date.
 
   python3 scripts/generate-previews.py           # (re)write all SVGs
-  python3 scripts/generate-previews.py --check   # CI: verify up to date
+  python3 scripts/generate-previews.py --check   # verify up to date
 """
 
 import sys

@@ -42,7 +42,7 @@
       echo "Vogix design system"
       echo
       echo "Available scripts:"
-      echo "  dev-ci        - Full check suite (same as CI: devenv test)"
+      echo "  dev-ci        - Full check suite (devenv test, also run on pre-push)"
       echo "  dev-fmt       - Check formatting"
       echo "  dev-themes    - Validate and audit every theme"
       echo "  dev-previews  - Regenerate previews, examples and vectors"
@@ -87,7 +87,7 @@
   git-hooks.hooks = {
     treefmt.enable = true;
 
-    # The same task set CI runs, on pre-push. `git push --no-verify` skips it.
+    # The full check suite, on pre-push. `git push --no-verify` skips it.
     dev-ci = {
       enable = true;
       name = "dev-ci (full check suite)";
@@ -100,8 +100,8 @@
   # https://devenv.sh/tasks/
   #
   # These tasks are the check suite. `enterTest` runs them, so `devenv test`
-  # runs the same checks locally and in .github/workflows/ci.yml. Add a check
-  # by adding a task here, not a step in CI.
+  # runs every check, and the pre-push hook runs `devenv test`. Add a check by
+  # adding a task here.
   #
   # The tasks have no ordering between them, so one failure never hides
   # another.

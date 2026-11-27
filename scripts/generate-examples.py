@@ -6,7 +6,7 @@ examples cannot drift from the math. The vectors file is what an
 implementation (the Vogix app) must reproduce: it embeds every input it depends on.
 
   python3 scripts/generate-examples.py           # (re)write both files
-  python3 scripts/generate-examples.py --check   # CI: verify up to date
+  python3 scripts/generate-examples.py --check   # verify up to date
 """
 
 import json
