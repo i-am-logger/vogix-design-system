@@ -13,7 +13,7 @@ with numbers computed by the reference implementation (`scripts/vogix.py`);
 [conformance/vectors.json](conformance/vectors.json) is what an
 implementation must reproduce (section 10).
 
-Version: **1.0.0-unstable.1**.
+Version: **1.0.0-unstable.2**.
 
 ## 1. Principles
 

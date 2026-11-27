@@ -22,7 +22,7 @@ import tomllib
 
 # The version of the specification this reference implements. Releases are
 # tagged `v<VERSION>` on main, here, and pushed.
-VERSION = "1.0.0-unstable.1"
+VERSION = "1.0.0-unstable.2"
 
 # ── slots, by ANSI number ─────────────────────────────────────────────────────
 #

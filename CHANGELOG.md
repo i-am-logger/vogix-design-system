@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-unstable.2 (2026-11-27)
 
 - **Themes:** every theme now meets every bar as authored. `background-bright`
   reaches 3:1 on `background` in the 45 files where it fell short, and colors
