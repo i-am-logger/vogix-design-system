@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-unstable.5 (2026-11-28)
 
 - **Domain themes match the Aether Defense Systems website:** `land`, `sea`,
   `air`, `space` and `cyber` take the website's domain modes (its
