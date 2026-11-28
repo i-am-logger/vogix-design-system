@@ -1,23 +1,23 @@
 # Air theme - day variant
-# AIR domain: flight console; one hue (pale sky, silver) in the greys, roles semantic
+# AIR domain: night-sky ground, sky-blue links (the website's air mode)
 # Scheme: vogix
 
 polarity = "light"
 
 [colors]
-background        = "#eef7fa"  # ANSI 0
-danger            = "#99556a"  # ANSI 1
-success           = "#3b7554"  # ANSI 2
-warning           = "#76692e"  # ANSI 3
-link              = "#4d6c90"  # ANSI 4
-highlight         = "#7c5f8a"  # ANSI 5
-active            = "#30727c"  # ANSI 6
-foreground        = "#475860"  # ANSI 7
-background-bright = "#758890"  # ANSI 8
-danger-bright     = "#9a4361"  # ANSI 9
-success-bright    = "#067445"  # ANSI 10
-warning-bright    = "#6f5e01"  # ANSI 11
-link-bright       = "#35669d"  # ANSI 12
-highlight-bright  = "#7c5190"  # ANSI 13
-active-bright     = "#236670"  # ANSI 14
-foreground-bright = "#2a5466"  # ANSI 15
+background        = "#dfeafb"  # ANSI 0
+danger            = "#924d5d"  # ANSI 1
+success           = "#2e6d51"  # ANSI 2
+warning           = "#89563a"  # ANSI 3
+link              = "#1439b6"  # ANSI 4
+highlight         = "#775780"  # ANSI 5
+active            = "#296a78"  # ANSI 6
+foreground        = "#111b37"  # ANSI 7
+background-bright = "#5f7cb9"  # ANSI 8
+danger-bright     = "#993a54"  # ANSI 9
+success-bright    = "#036544"  # ANSI 10
+warning-bright    = "#914719"  # ANSI 11
+link-bright       = "#0924c1"  # ANSI 12
+highlight-bright  = "#794986"  # ANSI 13
+active-bright     = "#1b5e6c"  # ANSI 14
+foreground-bright = "#071140"  # ANSI 15

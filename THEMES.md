@@ -172,35 +172,35 @@ A nostalgic palette featuring muted pastels and classic computing-inspired funct
 
 ## Domain Themes
 
-One hue per domain, held in the background and foreground scales; the functional roles stay semantic.
+The Aether Defense Systems website's five domain modes: its ground, text and link colors, by night and by day; the other roles stay semantic, muted toward the ground.
 
 ### Land
 
-Olive-drab console: the domain's olive lives in the greys; the six roles keep their meanings, muted toward olive.
+Green-black ground, sand text, pale green links that light to yellow; by day, deep red-brown links on sand.
 
 <img src="assets/vogix_land.svg" width="100%" alt="Land Theme">
 
 ### Sea
 
-Maritime console: sea blue in the greys; the six roles keep their meanings, muted toward sea blue.
+Navy ground, sonar-amber links; by day, slate-blue links on pale grey-blue.
 
 <img src="assets/vogix_sea.svg" width="100%" alt="Sea Theme">
 
 ### Air
 
-Flight console: pale sky and silver in the greys; the six roles keep their meanings, muted toward sky.
+Night-sky ground, sky-blue links that light to pale gold; by day, deep blue links on pale sky.
 
 <img src="assets/vogix_air.svg" width="100%" alt="Air Theme">
 
 ### Space
 
-Orbital console: violet in the greys; the six roles keep their meanings, muted toward violet.
+Black-violet ground, star-white text, lavender links; by day, deep violet links on pale grey.
 
 <img src="assets/vogix_space.svg" width="100%" alt="Space Theme">
 
 ### Cyber
 
-Network console: cyan in the greys; the six roles keep their meanings, muted toward cyan.
+Deep-blue ground, cyan links; by day, deep teal links on pale cyan.
 
 <img src="assets/vogix_cyber.svg" width="100%" alt="Cyber Theme">
 

@@ -1,23 +1,23 @@
 # Cyber theme - night variant
-# CYBER domain: network console; one hue (cyan) in the greys, roles semantic
+# CYBER domain: deep-blue ground, cyan links (the website's cyber mode)
 # Scheme: vogix
 
 polarity = "dark"
 
 [colors]
-background        = "#001111"  # ANSI 0
-danger            = "#d07049"  # ANSI 1
-success           = "#4e9a61"  # ANSI 2
-warning           = "#a98629"  # ANSI 3
-link              = "#5d8ec3"  # ANSI 4
-highlight         = "#a879b9"  # ANSI 5
-active            = "#0098af"  # ANSI 6
-foreground        = "#599e9d"  # ANSI 7
-background-bright = "#2a7271"  # ANSI 8
-danger-bright     = "#f09773"  # ANSI 9
-success-bright    = "#79bd87"  # ANSI 10
-warning-bright    = "#caaa5d"  # ANSI 11
-link-bright       = "#84b1e2"  # ANSI 12
-highlight-bright  = "#c99ed9"  # ANSI 13
-active-bright     = "#45bcd1"  # ANSI 14
-foreground-bright = "#b9dbda"  # ANSI 15
+background        = "#051a21"  # ANSI 0
+danger            = "#d97085"  # ANSI 1
+success           = "#4fa16a"  # ANSI 2
+warning           = "#ac8d30"  # ANSI 3
+link              = "#0acdd4"  # ANSI 4
+highlight         = "#b07fbd"  # ANSI 5
+active            = "#319eab"  # ANSI 6
+foreground        = "#d3e5ea"  # ANSI 7
+background-bright = "#46737c"  # ANSI 8
+danger-bright     = "#fa98a9"  # ANSI 9
+success-bright    = "#7cc491"  # ANSI 10
+warning-bright    = "#ceb264"  # ANSI 11
+link-bright       = "#a7edec"  # ANSI 12
+highlight-bright  = "#d3a4de"  # ANSI 13
+active-bright     = "#68c2cd"  # ANSI 14
+foreground-bright = "#e7f1f3"  # ANSI 15

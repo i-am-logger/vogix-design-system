@@ -1,23 +1,23 @@
 # Sea theme - day variant
-# SEA domain: maritime console; one hue (sea blue) in the greys, roles semantic
+# SEA domain: navy ground, sonar-amber links (the website's sea mode)
 # Scheme: vogix
 
 polarity = "light"
 
 [colors]
-background        = "#eaf5fd"  # ANSI 0
-danger            = "#9f4f65"  # ANSI 1
-success           = "#2a7552"  # ANSI 2
-warning           = "#74691f"  # ANSI 3
-link              = "#5665a4"  # ANSI 4
-highlight         = "#805b8c"  # ANSI 5
-active            = "#1f7280"  # ANSI 6
-foreground        = "#3a5771"  # ANSI 7
-background-bright = "#6887a2"  # ANSI 8
-danger-bright     = "#a63b5d"  # ANSI 9
-success-bright    = "#1c6947"  # ANSI 10
-warning-bright    = "#685d0e"  # ANSI 11
-link-bright       = "#4b5bb1"  # ANSI 12
-highlight-bright  = "#804c91"  # ANSI 13
-active-bright     = "#0b6674"  # ANSI 14
-foreground-bright = "#1e517b"  # ANSI 15
+background        = "#e2ebf0"  # ANSI 0
+danger            = "#984962"  # ANSI 1
+success           = "#276f4b"  # ANSI 2
+warning           = "#706216"  # ANSI 3
+link              = "#354065"  # ANSI 4
+highlight         = "#785587"  # ANSI 5
+active            = "#146c79"  # ANSI 6
+foreground        = "#071b3d"  # ANSI 7
+background-bright = "#737d92"  # ANSI 8
+danger-bright     = "#9a3559"  # ANSI 9
+success-bright    = "#196340"  # ANSI 10
+warning-bright    = "#645602"  # ANSI 11
+link-bright       = "#2a3771"  # ANSI 12
+highlight-bright  = "#79478e"  # ANSI 13
+active-bright     = "#005e6a"  # ANSI 14
+foreground-bright = "#011132"  # ANSI 15

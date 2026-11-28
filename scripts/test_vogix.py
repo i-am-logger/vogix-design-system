@@ -250,6 +250,30 @@ class DeriveBright(unittest.TestCase):
         names = {d.name for d in v.theme_dirs()}
         self.assertLessEqual({"land", "sea", "air", "space", "cyber", "neon"}, names)
 
+    # The domain themes are the Aether Defense Systems website's domain modes
+    # (src/themes.css): its ground (--bg), text (--fg) and links (--acc), and by
+    # night its lit link (--glow, a:hover). By day the lit link is a different
+    # hue, which the light bright rule does not allow, so link-bright is derived.
+    WEBSITE = {
+        ("land", "night"): ("#121912", "#eae0cb", "#a0d3ac", "#fddb72"),
+        ("sea", "night"): ("#101820", "#dae2eb", "#c5b28d", "#ffd98b"),
+        ("air", "night"): ("#111726", "#dce2e9", "#90aeff", "#f1df88"),
+        ("space", "night"): ("#17161c", "#e1e1e5", "#cab9f5", "#c1e4fb"),
+        ("cyber", "night"): ("#051a21", "#d3e5ea", "#0acdd4", "#a7edec"),
+        ("land", "day"): ("#f4e8d4", "#211c15", "#842715", None),
+        ("sea", "day"): ("#e2ebf0", "#071b3d", "#354065", None),
+        ("air", "day"): ("#dfeafb", "#111b37", "#1439b6", None),
+        ("space", "day"): ("#e9e9ed", "#141d2d", "#553788", None),
+        ("cyber", "day"): ("#d3f0f3", "#051f33", "#02574a", None),
+    }
+
+    def test_the_domain_themes_take_the_websites_colors(self):
+        for (theme, variant), want in self.WEBSITE.items():
+            c = v.load(v.ROOT / theme / f"{variant}.toml")["colors"]
+            slots = ("background", "foreground", "link", "link-bright")
+            got = tuple(c[s] if w else None for s, w in zip(slots, want))
+            self.assertEqual(got, want, f"{theme}/{variant}")
+
     def test_warning_is_never_mistaken_for_danger(self):
         # In every theme warning and danger are at least 15 deg of hue apart,
         # the shorter way round, and two JND apart.

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **Domain themes match the Aether Defense Systems website:** `land`, `sea`,
+  `air`, `space` and `cyber` take the website's domain modes (its
+  `src/themes.css`): `background` is its ground, `foreground` its text and
+  `link` its link color, by night and by day, and by night `link-bright` is its
+  lit link. The rest follows the design system: `foreground-bright` and the
+  day `link-bright` by the bright rules, `background-bright` from the
+  website's ground mid tone at 3.4:1, and the other five roles semantic,
+  muted toward the ground. The 1.0.0-unstable.4 domain colors were a separate
+  proposal and did not match the website.
+
 ## 1.0.0-unstable.4 (2026-11-28)
 
 - **base16 placement on light palettes:** the normal is found by a bisection

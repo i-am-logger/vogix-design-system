@@ -1,23 +1,23 @@
 # Land theme - night variant
-# LAND domain: olive-drab console; one hue (olive) in the greys, roles semantic
+# LAND domain: green-black ground, sand text, pale green links (the website's land mode)
 # Scheme: vogix
 
 polarity = "dark"
 
 [colors]
-background        = "#141309"  # ANSI 0
-danger            = "#bf7d64"  # ANSI 1
-success           = "#759667"  # ANSI 2
-warning           = "#a68955"  # ANSI 3
-link              = "#5f94ab"  # ANSI 4
-highlight         = "#b47e90"  # ANSI 5
-active            = "#59988f"  # ANSI 6
-foreground        = "#989777"  # ANSI 7
-background-bright = "#6c6b4c"  # ANSI 8
-danger-bright     = "#e0a28b"  # ANSI 9
-success-bright    = "#9ab98d"  # ANSI 10
-warning-bright    = "#c8ad7d"  # ANSI 11
-link-bright       = "#88b7cd"  # ANSI 12
-highlight-bright  = "#d6a3b4"  # ANSI 13
-active-bright     = "#83bbb3"  # ANSI 14
-foreground-bright = "#d9d9c8"  # ANSI 15
+background        = "#121912"  # ANSI 0
+danger            = "#bf8260"  # ANSI 1
+success           = "#6f9b70"  # ANSI 2
+warning           = "#a48e57"  # ANSI 3
+link              = "#a0d3ac"  # ANSI 4
+highlight         = "#b9818d"  # ANSI 5
+active            = "#5b9b98"  # ANSI 6
+foreground        = "#eae0cb"  # ANSI 7
+background-bright = "#607062"  # ANSI 8
+danger-bright     = "#e2a788"  # ANSI 9
+success-bright    = "#96be96"  # ANSI 10
+warning-bright    = "#c6b380"  # ANSI 11
+link-bright       = "#fddb72"  # ANSI 12
+highlight-bright  = "#dba6b1"  # ANSI 13
+active-bright     = "#85bfbc"  # ANSI 14
+foreground-bright = "#f3ede1"  # ANSI 15
