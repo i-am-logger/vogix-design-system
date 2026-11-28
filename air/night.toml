@@ -1,5 +1,5 @@
 # Air theme - night variant
-# AIR domain: night-sky ground, sky-blue links (the website's air mode)
+# AIR domain: night-sky ground, sky-blue accent (the website's air mode)
 # Scheme: vogix
 
 polarity = "dark"
@@ -9,15 +9,15 @@ background        = "#111726"  # ANSI 0
 danger            = "#c57c8a"  # ANSI 1
 success           = "#5c9d7f"  # ANSI 2
 warning           = "#bb8465"  # ANSI 3
-link              = "#90aeff"  # ANSI 4
-highlight         = "#a884af"  # ANSI 5
-active            = "#5b9aa8"  # ANSI 6
+link              = "#84a1f1"  # ANSI 4
+highlight         = "#f1df88"  # ANSI 5
+active            = "#90aeff"  # ANSI 6
 foreground        = "#dce2e9"  # ANSI 7
 background-bright = "#5f6c8b"  # ANSI 8
 danger-bright     = "#e7a1ae"  # ANSI 9
 success-bright    = "#86c1a5"  # ANSI 10
 warning-bright    = "#dca98d"  # ANSI 11
-link-bright       = "#f1df88"  # ANSI 12
-highlight-bright  = "#caa9d1"  # ANSI 13
-active-bright     = "#84bdca"  # ANSI 14
+link-bright       = "#a2bfff"  # ANSI 12
+highlight-bright  = "#ffed95"  # ANSI 13
+active-bright     = "#afc9ff"  # ANSI 14
 foreground-bright = "#ebeff3"  # ANSI 15

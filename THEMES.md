@@ -172,35 +172,35 @@ A nostalgic palette featuring muted pastels and classic computing-inspired funct
 
 ## Domain Themes
 
-The Aether Defense Systems website's five domain modes: its ground, text and link colors, by night and by day; the other roles stay semantic, muted toward the ground.
+The Aether Defense Systems website's five domain modes, by night and by day: its ground and text, its accent for selection and links, its lit color for highlights; danger, success and warning stay semantic, muted toward the ground.
 
 ### Land
 
-Green-black ground, sand text, pale green links that light to yellow; by day, deep red-brown links on sand.
+Green-black ground, sand text, pale green selection, gold highlights; by day, red-brown on sand.
 
 <img src="assets/vogix_land.svg" width="100%" alt="Land Theme">
 
 ### Sea
 
-Navy ground, sonar-amber links; by day, slate-blue links on pale grey-blue.
+Navy ground, sonar-amber selection, gold highlights; by day, slate blue on pale grey-blue.
 
 <img src="assets/vogix_sea.svg" width="100%" alt="Sea Theme">
 
 ### Air
 
-Night-sky ground, sky-blue links that light to pale gold; by day, deep blue links on pale sky.
+Night-sky ground, sky-blue selection, pale gold highlights; by day, deep blue on pale sky.
 
 <img src="assets/vogix_air.svg" width="100%" alt="Air Theme">
 
 ### Space
 
-Black-violet ground, star-white text, lavender links; by day, deep violet links on pale grey.
+Black-violet ground, star-white text, lavender selection, ice-blue highlights; by day, deep violet on pale grey.
 
 <img src="assets/vogix_space.svg" width="100%" alt="Space Theme">
 
 ### Cyber
 
-Deep-blue ground, cyan links; by day, deep teal links on pale cyan.
+Deep-blue ground, cyan selection, pale cyan highlights; by day, deep teal on pale cyan.
 
 <img src="assets/vogix_cyber.svg" width="100%" alt="Cyber Theme">
 

@@ -1,5 +1,5 @@
 # Land theme - night variant
-# LAND domain: green-black ground, sand text, pale green links (the website's land mode)
+# LAND domain: green-black ground, sand text, pale green accent (the website's land mode)
 # Scheme: vogix
 
 polarity = "dark"
@@ -9,15 +9,15 @@ background        = "#121912"  # ANSI 0
 danger            = "#bf8260"  # ANSI 1
 success           = "#6f9b70"  # ANSI 2
 warning           = "#a48e57"  # ANSI 3
-link              = "#a0d3ac"  # ANSI 4
-highlight         = "#b9818d"  # ANSI 5
-active            = "#5b9b98"  # ANSI 6
+link              = "#93c6a0"  # ANSI 4
+highlight         = "#fddb72"  # ANSI 5
+active            = "#a0d3ac"  # ANSI 6
 foreground        = "#eae0cb"  # ANSI 7
 background-bright = "#607062"  # ANSI 8
 danger-bright     = "#e2a788"  # ANSI 9
 success-bright    = "#96be96"  # ANSI 10
 warning-bright    = "#c6b380"  # ANSI 11
-link-bright       = "#fddb72"  # ANSI 12
-highlight-bright  = "#dba6b1"  # ANSI 13
-active-bright     = "#85bfbc"  # ANSI 14
+link-bright       = "#aadeb7"  # ANSI 12
+highlight-bright  = "#ffec86"  # ANSI 13
+active-bright     = "#b3e7bf"  # ANSI 14
 foreground-bright = "#f3ede1"  # ANSI 15

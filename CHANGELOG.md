@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Domain themes select like the website:** the website marks every focus
+  and selection with its accent and lights things with its glow, so in
+  `land`, `sea`, `air`, `space` and `cyber` `active` is now the website's
+  accent and `highlight` its lit color, by night and by day. `link` keeps the
+  accent's hue, moved only far enough to stay two JND from `active`. Before,
+  `active` and `highlight` were derived teal and pink that the website never
+  shows.
+
 ## 1.0.0-unstable.5 (2026-11-28)
 
 - **Domain themes match the Aether Defense Systems website:** `land`, `sea`,

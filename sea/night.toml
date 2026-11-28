@@ -1,5 +1,5 @@
 # Sea theme - night variant
-# SEA domain: navy ground, sonar-amber links (the website's sea mode)
+# SEA domain: navy ground, sonar-amber accent (the website's sea mode)
 # Scheme: vogix
 
 polarity = "dark"
@@ -9,15 +9,15 @@ background        = "#101820"  # ANSI 0
 danger            = "#cc778c"  # ANSI 1
 success           = "#549f7a"  # ANSI 2
 warning           = "#9c924a"  # ANSI 3
-link              = "#c5b28d"  # ANSI 4
-highlight         = "#a983b6"  # ANSI 5
-active            = "#4d9ba9"  # ANSI 6
+link              = "#b8a581"  # ANSI 4
+highlight         = "#ffd98b"  # ANSI 5
+active            = "#c5b28d"  # ANSI 6
 foreground        = "#dae2eb"  # ANSI 7
 background-bright = "#686d6e"  # ANSI 8
 danger-bright     = "#ed9eb0"  # ANSI 9
 success-bright    = "#7fc29f"  # ANSI 10
 warning-bright    = "#bfb676"  # ANSI 11
-link-bright       = "#ffd98b"  # ANSI 12
-highlight-bright  = "#cca8d8"  # ANSI 13
-active-bright     = "#7bbfcc"  # ANSI 14
+link-bright       = "#d5c19d"  # ANSI 12
+highlight-bright  = "#ffeaa2"  # ANSI 13
+active-bright     = "#decaa5"  # ANSI 14
 foreground-bright = "#eaeff4"  # ANSI 15

@@ -1,5 +1,5 @@
 # Space theme - night variant
-# SPACE domain: black-violet ground, star-white text, lavender links (the website's space mode)
+# SPACE domain: black-violet ground, star-white text, lavender accent (the website's space mode)
 # Scheme: vogix
 
 polarity = "dark"
@@ -9,15 +9,15 @@ background        = "#17161c"  # ANSI 0
 danger            = "#cd7783"  # ANSI 1
 success           = "#4c9f80"  # ANSI 2
 warning           = "#bf8259"  # ANSI 3
-link              = "#cab9f5"  # ANSI 4
-highlight         = "#ae81b1"  # ANSI 5
-active            = "#509aae"  # ANSI 6
+link              = "#bdace8"  # ANSI 4
+highlight         = "#c1e4fb"  # ANSI 5
+active            = "#cab9f5"  # ANSI 6
 foreground        = "#e1e1e5"  # ANSI 7
 background-bright = "#6e6a7b"  # ANSI 8
 danger-bright     = "#ee9ea8"  # ANSI 9
 success-bright    = "#79c2a5"  # ANSI 10
 warning-bright    = "#e1a782"  # ANSI 11
-link-bright       = "#c1e4fb"  # ANSI 12
-highlight-bright  = "#d0a6d2"  # ANSI 13
-active-bright     = "#7cbdd0"  # ANSI 14
+link-bright       = "#d5c3ff"  # ANSI 12
+highlight-bright  = "#cef2ff"  # ANSI 13
+active-bright     = "#ddccff"  # ANSI 14
 foreground-bright = "#efeff1"  # ANSI 15
