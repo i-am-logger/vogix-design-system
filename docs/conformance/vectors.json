@@ -37,7 +37,7 @@
       "active-bright": "#004049",
       "foreground-bright": "#121316"
     },
-    "cyber/night": {
+    "neon/night": {
       "background": "#021515",
       "danger": "#ff4d6d",
       "success": "#3ff58f",
@@ -1885,7 +1885,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "background",
       "steps": 7,
@@ -1908,7 +1908,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "background",
       "steps": 10,
@@ -1937,7 +1937,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "danger",
       "steps": 7,
@@ -1960,7 +1960,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "danger",
       "steps": 10,
@@ -1989,7 +1989,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "success",
       "steps": 7,
@@ -2012,7 +2012,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "success",
       "steps": 10,
@@ -2041,7 +2041,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "warning",
       "steps": 7,
@@ -2064,7 +2064,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "warning",
       "steps": 10,
@@ -2093,7 +2093,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "link",
       "steps": 7,
@@ -2116,7 +2116,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "link",
       "steps": 10,
@@ -2145,7 +2145,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "highlight",
       "steps": 7,
@@ -2168,7 +2168,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "highlight",
       "steps": 10,
@@ -2197,7 +2197,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "active",
       "steps": 7,
@@ -2220,7 +2220,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "active",
       "steps": 10,
@@ -2249,7 +2249,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "foreground",
       "steps": 7,
@@ -2272,7 +2272,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "polarity": "dark",
       "scale": "foreground",
       "steps": 10,
@@ -3945,7 +3945,7 @@
       ]
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "shortfalls": [
         [
           "background-bright",
@@ -4748,7 +4748,7 @@
       }
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "corrected": {
         "background": "#021515",
         "danger": "#ff4d6d",
@@ -4842,7 +4842,7 @@
       "pairs": []
     },
     {
-      "palette": "cyber/night",
+      "palette": "neon/night",
       "pairs": [
         [
           "success",

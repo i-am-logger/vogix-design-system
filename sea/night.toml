@@ -1,0 +1,23 @@
+# Sea theme - night variant
+# SEA domain: maritime console; one hue (sea blue) in the greys, roles semantic
+# Scheme: vogix
+
+polarity = "dark"
+
+[colors]
+background        = "#041320"  # ANSI 0
+danger            = "#c77489"  # ANSI 1
+success           = "#519b75"  # ANSI 2
+warning           = "#998e46"  # ANSI 3
+link              = "#788acb"  # ANSI 4
+highlight         = "#a57fb2"  # ANSI 5
+active            = "#4a97a6"  # ANSI 6
+foreground        = "#7898b4"  # ANSI 7
+background-bright = "#4e6c86"  # ANSI 8
+danger-bright     = "#e99aac"  # ANSI 9
+success-bright    = "#7cbe9a"  # ANSI 10
+warning-bright    = "#bbb171"  # ANSI 11
+link-bright       = "#9caeea"  # ANSI 12
+highlight-bright  = "#c7a4d4"  # ANSI 13
+active-bright     = "#76bac8"  # ANSI 14
+foreground-bright = "#c9d9e8"  # ANSI 15

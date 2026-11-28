@@ -1,0 +1,23 @@
+# Space theme - night variant
+# SPACE domain: orbital console; one hue (violet) in the greys, roles semantic
+# Scheme: vogix
+
+polarity = "dark"
+
+[colors]
+background        = "#0f0b1a"  # ANSI 0
+danger            = "#c7717d"  # ANSI 1
+success           = "#45997b"  # ANSI 2
+warning           = "#b97c54"  # ANSI 3
+link              = "#728abb"  # ANSI 4
+highlight         = "#a87baa"  # ANSI 5
+active            = "#4a94a8"  # ANSI 6
+foreground        = "#958eaf"  # ANSI 7
+background-bright = "#6a6382"  # ANSI 8
+danger-bright     = "#e797a0"  # ANSI 9
+success-bright    = "#72bb9e"  # ANSI 10
+warning-bright    = "#d9a17c"  # ANSI 11
+link-bright       = "#96aedb"  # ANSI 12
+highlight-bright  = "#c99fcc"  # ANSI 13
+active-bright     = "#76b7ca"  # ANSI 14
+foreground-bright = "#d5d2e4"  # ANSI 15

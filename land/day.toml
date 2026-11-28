@@ -1,0 +1,23 @@
+# Land theme - day variant
+# LAND domain: olive-drab console; one hue (olive) in the greys, roles semantic
+# Scheme: vogix
+
+polarity = "light"
+
+[colors]
+background        = "#f6f4e5"  # ANSI 0
+danger            = "#975841"  # ANSI 1
+success           = "#517144"  # ANSI 2
+warning           = "#806431"  # ANSI 3
+link              = "#3a6f85"  # ANSI 4
+highlight         = "#8d596c"  # ANSI 5
+active            = "#34726b"  # ANSI 6
+foreground        = "#575538"  # ANSI 7
+background-bright = "#878566"  # ANSI 8
+danger-bright     = "#9c4727"  # ANSI 9
+success-bright    = "#406f2a"  # ANSI 10
+warning-bright    = "#7c5802"  # ANSI 11
+link-bright       = "#046887"  # ANSI 12
+highlight-bright  = "#944867"  # ANSI 13
+active-bright     = "#026a62"  # ANSI 14
+foreground-bright = "#545014"  # ANSI 15

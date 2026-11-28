@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Themes:** five domain themes, `land`, `sea`, `air`, `space` and `cyber`:
+  one hue per domain in the background and foreground scales, the six roles
+  semantic and muted toward it. The earlier `cyber` theme is renamed `neon`,
+  same colors. space/day's background is `#f2f0fa` so its surface levels stay
+  distinct.
+- **Warning and danger:** in every theme they are at least 15° of hue apart
+  and two JND apart (a test).
+
 - **Light palettes' brights:** more prominent through chroma, not darkness.
   A day bright is now 0.020 … 0.050 darker than its normal with more chroma,
   where it was a third of the way to black, which turned warm brights dark

@@ -112,11 +112,11 @@ Authentic P3 amber CRT phosphor (~590 nm) glowing on near-black tube glass — t
 
 <img src="assets/vogix_amber.svg" width="100%" alt="Amber Theme">
 
-### Cyber
+### Neon
 
 Electric-cyan CRT cyberpunk: a near-black void climbing to glowing cyan-white, with a coherent neon accent spectrum.
 
-<img src="assets/vogix_cyber.svg" width="100%" alt="Cyber Theme">
+<img src="assets/vogix_neon.svg" width="100%" alt="Neon Theme">
 
 ### Military
 
@@ -169,6 +169,40 @@ A nostalgic palette featuring muted pastels and classic computing-inspired funct
 <img src="assets/vogix_retro.svg" width="100%" alt="Retro Theme">
 
 ---
+
+## Domain Themes
+
+One hue per domain, held in the background and foreground scales; the functional roles stay semantic.
+
+### Land
+
+Olive-drab console: the domain's olive lives in the greys; the six roles keep their meanings, muted toward olive.
+
+<img src="assets/vogix_land.svg" width="100%" alt="Land Theme">
+
+### Sea
+
+Maritime console: sea blue in the greys; the six roles keep their meanings, muted toward sea blue.
+
+<img src="assets/vogix_sea.svg" width="100%" alt="Sea Theme">
+
+### Air
+
+Flight console: pale sky and silver in the greys; the six roles keep their meanings, muted toward sky.
+
+<img src="assets/vogix_air.svg" width="100%" alt="Air Theme">
+
+### Space
+
+Orbital console: violet in the greys; the six roles keep their meanings, muted toward violet.
+
+<img src="assets/vogix_space.svg" width="100%" alt="Space Theme">
+
+### Cyber
+
+Network console: cyan in the greys; the six roles keep their meanings, muted toward cyan.
+
+<img src="assets/vogix_cyber.svg" width="100%" alt="Cyber Theme">
 
 ## Creating Custom Themes
 

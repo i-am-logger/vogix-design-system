@@ -285,7 +285,7 @@ def vectors():
     themes = {
         "yoga/night": YOGA_NIGHT,
         "white/day": WHITE_DAY,
-        "cyber/night": CYBER_NIGHT,
+        "neon/night": CYBER_NIGHT,
         "amber/day": AMBER_DAY,
         "stress/dark": STRESS_DARK,
         "stress/mid-grey": STRESS_MID,
@@ -295,7 +295,7 @@ def vectors():
     POLARITY = {
         "yoga/night": "dark",
         "white/day": "light",
-        "cyber/night": "dark",
+        "neon/night": "dark",
         "amber/day": "light",
         "stress/dark": "dark",
         "stress/mid-grey": "dark",

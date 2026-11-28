@@ -1,0 +1,23 @@
+# Air theme - night variant
+# AIR domain: flight console; one hue (pale sky, silver) in the greys, roles semantic
+# Scheme: vogix
+
+polarity = "dark"
+
+[colors]
+background        = "#0e181c"  # ANSI 0
+danger            = "#c37b90"  # ANSI 1
+success           = "#619c79"  # ANSI 2
+warning           = "#9c9054"  # ANSI 3
+link              = "#7293b9"  # ANSI 4
+highlight         = "#a385b2"  # ANSI 5
+active            = "#589aa3"  # ANSI 6
+foreground        = "#879ba3"  # ANSI 7
+background-bright = "#5c6f76"  # ANSI 8
+danger-bright     = "#e4a1b3"  # ANSI 9
+success-bright    = "#8abf9f"  # ANSI 10
+warning-bright    = "#bfb47e"  # ANSI 11
+link-bright       = "#98b6da"  # ANSI 12
+highlight-bright  = "#c6aad4"  # ANSI 13
+active-bright     = "#82bdc5"  # ANSI 14
+foreground-bright = "#d2dde1"  # ANSI 15
