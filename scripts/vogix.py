@@ -330,7 +330,10 @@ def derive_bright(normal, polarity):
     return oklab_to_hex(oklch_to_oklab((L + (target - L) * BRIGHT_FRACTION, C, h)))
 
 
-def ends_through(color, t, polarity):
+PLACEMENT_SOLVE = 64  # halvings of the light-palette placement bisection
+
+
+def ends_through(color, t, polarity, solve=None):
     """The (normal, bright) of the scale on which `color` sits at fraction t
     (0..1) of the way from normal to bright, under the bright rule.
 
@@ -340,13 +343,20 @@ def ends_through(color, t, polarity):
     the normal is `color`; at t = 1 the bright is.
     """
     if polarity == "light":
-        # n = color - t * (bright(n) - n), iterated a fixed 12 times from n = color.
-        c = hex_to_oklab(color)
-        n = c
-        for _ in range(12):
-            b = hex_to_oklab(derive_bright(oklab_to_hex(n), polarity))
-            n = tuple(ci - t * (bi - ni) for ci, bi, ni in zip(c, b, n))
-        normal = normalize(color) if t == 0 else oklab_to_hex(n)
+        # Bisection on the normal's lightness Ln, at color's hue and chroma, in
+        # [L, min(1, L + 0.06)]: the point t along normal -> bright(normal)
+        # has color's lightness. A fixed number of halvings; the lower end wins.
+        L, C, h = oklab_to_oklch(hex_to_oklab(color))
+        lo, hi = L, min(1.0, L + 0.06)
+        for _ in range(solve or PLACEMENT_SOLVE):
+            mid = (lo + hi) / 2
+            n = oklab_to_hex(oklch_to_oklab((mid, C, h)))
+            lb = hex_to_oklab(derive_bright(n, polarity))[0]
+            if mid + t * (lb - mid) < L:
+                lo = mid
+            else:
+                hi = mid
+        normal = normalize(color) if t == 0 else oklab_to_hex(oklch_to_oklab((lo, C, h)))
         bright = normalize(color) if t == 1 else derive_bright(normal, polarity)
         return normal, bright
     L, C, h = oklab_to_oklch(hex_to_oklab(color))

@@ -346,10 +346,13 @@ printed in its source. Every step that affects a hex value:
    lower relative luminance than the normal and a deltaEOK of at least 0.04
    from it is the bright. If none is, (L − 0.05, C, h), then steps 6 and 7.
 10. **base16 placement**: polarity by section 3 (`base00` against `base05`).
-    On a light palette the normal n solves n = c − t·(bright(n) − n) in Oklab
-    (c the given color, t = j/10): twelve iterations from n = c, the bright
-    rebuilt from n's hex each time; then the bright is rebuilt from the
-    normal's hex. The rest of this step is the dark palette's.
+    On a light palette (c the given color at OkLCh (L, C, h), t = j/10) the
+    normal's lightness is found by bisection on [L, min(1, L + 0.06)], 64
+    halvings: at the midpoint m, n is (m, C, h) by steps 6 and 7, and if
+    m + t·(L_b − m) < L, with L_b the lightness of bright(n)'s hex, the lower
+    end becomes m, else the upper end does. The normal is (lower end, C, h),
+    then steps 6 and 7; the bright is rebuilt from the normal's hex. The rest
+    of this step is the dark palette's.
     t = (L − L₀₀)/(L₀₇ − L₀₀), clamped to [0, 1], or 0 when L₀₇ = L₀₀; level
     j = ⌊10·t + 0.5⌋. With k = (j/10)/3, the normal's lightness is
     Lₙ = (L − T·k)/(1 − k), clamped to [0, 1], and the bright's

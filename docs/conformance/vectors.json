@@ -3769,19 +3769,19 @@
       },
       "output": {
         "background": "#fafafa",
-        "danger": "#d31e4a",
+        "danger": "#d22049",
         "success": "#50a14f",
         "warning": "#c18401",
         "link": "#4078f2",
-        "highlight": "#a534a3",
+        "highlight": "#ac2daa",
         "active": "#0184bc",
         "foreground": "#383a42",
         "background-bright": "#a0a1a7",
-        "danger-bright": "#c1003c",
+        "danger-bright": "#c0003b",
         "success-bright": "#309f33",
         "warning-bright": "#b17500",
         "link-bright": "#2c6cff",
-        "highlight-bright": "#a70da6",
+        "highlight-bright": "#a406a3",
         "active-bright": "#0075ac",
         "foreground-bright": "#090a0b"
       }

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **base16 placement on light palettes:** the normal is found by a bisection
+  on its lightness (64 halvings), which converges; the earlier fixed-point
+  iteration oscillated near the bright end and its answer depended on the
+  iteration count.
+
 - **Themes:** five domain themes, `land`, `sea`, `air`, `space` and `cyber`:
   one hue per domain in the background and foreground scales, the six roles
   semantic and muted toward it. The earlier `cyber` theme is renamed `neon`,

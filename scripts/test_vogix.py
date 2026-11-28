@@ -327,6 +327,20 @@ class Import(unittest.TestCase):
         _, levels = v.import_base16(self.BASE16)
         self.assertTrue(any(0 < j < 10 for j in levels.values()), levels)
 
+    def test_light_placement_is_independent_of_the_solve_step_count(self):
+        n = v.PLACEMENT_SOLVE
+        sweep = [
+            f"#{r:02x}{g:02x}{b:02x}"
+            for r in range(0, 256, 85)
+            for g in range(0, 256, 85)
+            for b in range(0, 256, 85)
+        ]
+        for h in [*sweep, "#142d2b", "#ca1243", "#d75f00", "#383a42"]:
+            for t in (0.1, 0.5, 0.9, 1.0):
+                self.assertEqual(
+                    v.ends_through(h, t, "light", n), v.ends_through(h, t, "light", 2 * n), f"{h} t={t}"
+                )
+
     def test_ends_through_generalises_derive_bright(self):
         for h, pol in (("#e06c75", "dark"), ("#b32a26", "light")):
             self.assertEqual(v.ends_through(h, 0, pol), (h, v.derive_bright(h, pol)))
