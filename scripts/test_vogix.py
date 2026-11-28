@@ -117,12 +117,12 @@ class Scale(unittest.TestCase):
     WHITE = v.load(v.ROOT / "white" / "day.toml")["colors"]
 
     def test_three_fixed_points(self):
-        for c in (self.YOGA, self.WHITE):
+        for c, pol in ((self.YOGA, "dark"), (self.WHITE, "light")):
             for name in v.SCALES:
                 for steps in (5, 10):
-                    s = v.scale(c, name, steps)
+                    s = v.scale(c, name, steps, polarity=pol)
                     self.assertEqual(len(s), 2 * steps + 1)
-                    self.assertEqual(s[0], c["background"])
+                    self.assertEqual(s[steps if name == "background" else 0], c["background"])
                     if name != "background":
                         self.assertEqual(s[steps], c[name])
                     self.assertEqual(s[-1], c[f"{name}-bright"])
@@ -139,21 +139,62 @@ class Scale(unittest.TestCase):
                 for x, y in zip(ls, ls[1:]):
                     self.assertGreaterEqual(y, x - 2e-3, name)
 
-    def test_background_scale_runs_evenly_from_background_to_its_bright(self):
-        for c in (self.YOGA, self.WHITE):
+    def test_background_scale_runs_up_to_its_bright_and_down_to_the_near_extreme(self):
+        for c, pol, near in ((self.YOGA, "dark", "#000000"), (self.WHITE, "light", "#ffffff")):
             for steps in (5, 10):
-                s = v.scale(c, "background", steps)
+                s = v.scale(c, "background", steps, polarity=pol)
                 want = [
-                    v.mix(c["background"], c["background-bright"], k / (2 * steps))
-                    for k in range(2 * steps + 1)
+                    v.mix(c["background"], near, v.SUNKEN * -k / steps)
+                    if k < 0
+                    else v.mix(c["background"], c["background-bright"], k / steps)
+                    for k in range(-steps, steps + 1)
                 ]
                 self.assertEqual(s, want)
+                self.assertEqual(s[0], v.mix(c["background"], near, 0.5))
 
-    def test_no_theme_repeats_a_color_within_its_background_scale(self):
+    def test_background_needs_the_declared_polarity_below_zero(self):
+        with self.assertRaises(ValueError):
+            v.level(self.YOGA, "background", -1)
+        self.assertEqual(
+            v.level(self.YOGA, "background", 2),
+            v.mix(self.YOGA["background"], self.YOGA["background-bright"], 0.2),
+        )
+
+    def test_background_surfaces_keep_their_pre_v1_place(self):
+        # base01 of the pre-v1 (vogix16) themes, the surface just above the background.
+        for name, base01 in (("amber", "#2b1c02"), ("orange", "#33190a"), ("mainframe", "#2e1d00")):
+            c = v.load(v.ROOT / name / "night.toml")["colors"]
+            d = v.delta_eok(v.hex_to_oklab(v.level(c, "background", 2)), v.hex_to_oklab(base01))
+            self.assertLess(d, 2 * v.JND, name)
+
+    def test_background_scale_is_monotonic_and_its_surfaces_distinct(self):
+        # Before rounding the 21 levels run monotonically in Oklab L; after it,
+        # the surface levels -3 .. +10 are distinct hex, and a sunken level
+        # -4 .. -10 repeats its neighbour only where the two are under one
+        # 8-bit code apart.
         for d in v.theme_dirs():
             for variant in v.POLARITIES:
-                s = v.scale(v.load(d / f"{variant}.toml")["colors"], "background")
-                self.assertEqual(len(set(s)), len(s), f"{d.name}/{variant}")
+                t = v.load(d / f"{variant}.toml")
+                c, pol = t["colors"], t["polarity"]
+                bg = v.hex_to_oklab(c["background"])
+                ends = (v.hex_to_oklab(v.NEAR_EXTREME[pol]), v.hex_to_oklab(c["background-bright"]))
+                raw = []
+                for j in range(-v.STEPS, v.STEPS + 1):
+                    end, f = (ends[0], v.SUNKEN * -j / v.STEPS) if j < 0 else (ends[1], j / v.STEPS)
+                    raw.append(tuple(p + (q - p) * f for p, q in zip(bg, end)))
+                L = [x[0] for x in raw]
+                rising = L[-1] > L[0]
+                self.assertTrue(
+                    all((b > a) == rising and b != a for a, b in zip(L, L[1:])), f"{d.name}/{variant}"
+                )
+                s = v.scale(c, "background", polarity=pol)
+                surfaces = s[v.STEPS - 3 :]
+                self.assertEqual(len(set(surfaces)), len(surfaces), f"{d.name}/{variant}")
+                for k in range(0, 7):
+                    if s[k] == s[k + 1]:
+                        a, b = (v.oklab_to_linear_srgb(raw[i]) for i in (k, k + 1))
+                        gap = max(abs(v.to_encoded(x) - v.to_encoded(y)) for x, y in zip(a, b))
+                        self.assertLess(gap * 255, 1, f"{d.name}/{variant} level {k - v.STEPS}")
 
     def test_level_rejects_out_of_range(self):
         for j, steps in ((-11, 10), (11, 10), (0, 0)):

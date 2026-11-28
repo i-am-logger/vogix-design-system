@@ -4,7 +4,7 @@
 polarity = "light"
 
 [colors]
-background        = "#f0f8ff"  # ANSI 0
+background        = "#eef6fd"  # ANSI 0
 danger            = "#16774d"  # ANSI 1
 success           = "#155596"  # ANSI 2
 warning           = "#9a5410"  # ANSI 3

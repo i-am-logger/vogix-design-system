@@ -232,19 +232,25 @@ def mix(a, b, t):
     return oklab_to_hex(tuple(p + (q - p) * t for p, q in zip(x, y)))
 
 
-def level(colors, name, j, steps=STEPS):
+NEAR_EXTREME = {"dark": "#000000", "light": "#ffffff"}
+SUNKEN = 0.5  # how far background[-steps] runs toward the near extreme
+
+
+def level(colors, name, j, steps=STEPS, polarity=None):
     """Level j (-steps..+steps) of scale `name` in a palette.
 
     Below 0: |j|/steps of the way from `name` toward `background`.
     Above 0: j/steps of the way from `name` toward `name-bright`.
-    The background scale has nothing below `background` to run toward, so its
-    levels run evenly the whole way from `background` (-steps) to
-    `background-bright` (+steps): level j is (j + steps)/(2 * steps) along it.
+    The background scale has nothing below `background`, so below 0 it runs
+    toward the near extreme of the declared `polarity` (black for dark, white
+    for light), reaching half way at -steps: sunken surfaces.
     """
     if steps < 1 or not -steps <= j <= steps:
         raise ValueError(f"level {j} of ±{steps}")
-    if name == "background":
-        return mix(colors["background"], colors["background-bright"], (j + steps) / (2 * steps))
+    if name == "background" and j < 0:
+        if polarity not in NEAR_EXTREME:
+            raise ValueError(f"background[{j}] needs the palette's polarity, not {polarity!r}")
+        return mix(colors["background"], NEAR_EXTREME[polarity], SUNKEN * -j / steps)
     toward = colors["background"] if j < 0 else colors[f"{name}-bright"]
     return mix(colors[name], toward, abs(j) / steps)
 
@@ -252,7 +258,7 @@ def level(colors, name, j, steps=STEPS):
 NAME = re.compile(r"^(?P<slot>[a-z]+)(?:\[(?P<level>0|[+-][1-9][0-9]*)\])?$")
 
 
-def resolve(colors, name, steps=STEPS):
+def resolve(colors, name, steps=STEPS, polarity=None):
     """The color a name refers to.
 
     A name is a slot (`danger`, `danger-bright`) or a color with a level in
@@ -265,25 +271,25 @@ def resolve(colors, name, steps=STEPS):
     m = NAME.match(name)
     if not m or m["slot"] not in SCALES or m["level"] is None:
         raise ValueError(f"not a slot or level name: {name!r}")
-    return level(colors, m["slot"], int(m["level"]), steps)
+    return level(colors, m["slot"], int(m["level"]), steps, polarity)
 
 
-def scale(colors, name, steps=STEPS):
+def scale(colors, name, steps=STEPS, polarity=None):
     """Levels -steps..+steps of scale `name`, in order (2 * steps + 1 colors)."""
-    return [level(colors, name, j, steps) for j in range(-steps, steps + 1)]
+    return [level(colors, name, j, steps, polarity) for j in range(-steps, steps + 1)]
 
 
-def pulse(colors, name, steps=STEPS):
+def pulse(colors, name, steps=STEPS, polarity=None):
     """One loop period of a pulse: levels 0, 1 .. +steps .. 1 (2 * steps frames).
     Played on repeat it is seamless."""
-    return [level(colors, name, j, steps) for j in [*range(0, steps + 1), *range(steps - 1, 0, -1)]]
+    return [level(colors, name, j, steps, polarity) for j in [*range(0, steps + 1), *range(steps - 1, 0, -1)]]
 
 
-def blink(colors, name, steps=STEPS):
+def blink(colors, name, steps=STEPS, polarity=None):
     """One loop period of a blink: levels -steps .. +steps .. -steps + 1
     (4 * steps frames). Played on repeat it is seamless."""
     js = [*range(-steps, steps + 1), *range(steps - 1, -steps, -1)]
-    return [level(colors, name, j, steps) for j in js]
+    return [level(colors, name, j, steps, polarity) for j in js]
 
 
 # ── the bright rule ───────────────────────────────────────────────────────────

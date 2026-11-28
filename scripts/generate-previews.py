@@ -4,8 +4,9 @@
 assets/vogix_<theme>.svg shows, for night (left) and day (right), the eight
 vogix scales in ANSI order at the default -10..+10: level -10 is the
 background, 0 the theme's normal color (ANSI n, outlined), +10 its bright
-(ANSI n+8, outlined); the background row runs evenly from the background
-(-10, outlined) to background-bright (+10, outlined). The rest are computed by
+(ANSI n+8, outlined); the background row has the background at 0 and
+background-bright at +10 (both outlined), and runs half way to black (night)
+or white (day) at -10. The rest are computed by
 the reference. Run with --check
 to fail if any committed SVG is out of date.
 
@@ -27,7 +28,7 @@ def title(theme):
     return theme.replace("_", " ").title()
 
 
-def column(x0, colors, heading):
+def column(x0, colors, heading, polarity):
     bg, fg, fgb = colors["background"], colors["foreground"], colors["foreground-bright"]
     out = [
         f'  <rect x="{x0}" y="0" width="{COL_W}" height="{HEIGHT}" fill="{bg}"/>',
@@ -42,9 +43,9 @@ def column(x0, colors, heading):
             f'  <text x="{x0 + 16}" y="{y + 18}" font-family="monospace" font-size="13" '
             f'fill="{fg}">{i:>2}/{i + 8:<2} {name}</text>'
         )
-        for k, h in enumerate(v.scale(colors, name, STEPS)):
+        for k, h in enumerate(v.scale(colors, name, STEPS, polarity=polarity)):
             x = x0 + LABEL_W + k * (SW + GAP)
-            stored = (0, 2 * STEPS) if name == "background" else (STEPS, 2 * STEPS)
+            stored = (STEPS, 2 * STEPS)
             stroke = f' stroke="{fg}" stroke-width="1"' if k in stored else ""
             out.append(f'  <rect x="{x}" y="{y}" width="{SW}" height="{SH}" rx="3" fill="{h}"{stroke}/>')
     return out
@@ -58,8 +59,8 @@ def render(theme):
         " edit the TOML, not this file -->",
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{2 * COL_W}" height="{HEIGHT}" '
         f'viewBox="0 0 {2 * COL_W} {HEIGHT}">',
-        *column(0, night, f"{title(theme)} · night"),
-        *column(COL_W, day, f"{title(theme)} · day"),
+        *column(0, night, f"{title(theme)} · night", v.POLARITIES["night"]),
+        *column(COL_W, day, f"{title(theme)} · day", v.POLARITIES["day"]),
         "</svg>",
     ]
     return "\n".join(lines) + "\n"

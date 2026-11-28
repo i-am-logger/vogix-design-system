@@ -103,21 +103,27 @@ background          the color (ANSI n)   its bright (ANSI n + 8)
 ```
 
 - **Level 0** is the color itself, also called its **normal**; **+*s*** is
-  its bright; **−*s*** is `background`. These three are the stored colors,
-  exactly.
+  its bright; **−*s*** is `background` (on every scale but the background's
+  own). These three are the stored colors, exactly.
 - **Level j** is the point |j| / *s* along the straight line from the color
   toward its bright (j > 0) or toward `background` (j < 0), computed in
   **Oklab** — a perceptual color space in which equal distances look equally
   different ([note A](research/notes/a-color-spaces.md)) — then gamut-mapped
   to sRGB and rounded to `#rrggbb`.
-- **The background scale** has nothing below `background` to run toward, so
-  its levels run evenly the whole way from `background` (−*s*) to
-  `background-bright` (+*s*): level j is (j + *s*) / 2*s* along that line.
-  Its two ends are the stored colors; its level 0 is their midpoint.
+- **The background scale** has `background` at level 0 and
+  `background-bright` at +*s*; level j > 0 is j / *s* along that line, as on
+  every scale. Below 0 it runs toward the near extreme of the declared
+  `polarity` (section 3): black on a dark palette, white on a light one.
+  Level j < 0 is 0.5 · |j| / *s* along that line, so −*s* is half way:
+  **sunken** surfaces such as wells, inputs and gutters. Before rounding the
+  21 levels are monotonic in Oklab lightness; after rounding, levels −3 … +*s*
+  are distinct hex in every theme, and a lower level repeats its neighbour
+  only where the two are less than one 8-bit code apart. Distinct hex is
+  promised, not one JND per step.
 - **Naming.** A level is written as the color's slot name with the level in
   brackets, signed unless it is 0: `danger[-8]`, `danger[0]`, `danger[+3]`.
   `danger[0]` is `danger`, and `danger[+10]` is `danger-bright` at the default
-  step count; `background[-10]` is `background`. Levels count in the
+  step count; `background[0]` is `background`. Levels count in the
   consumer's step count. Only the 8 colors take a level; `danger-bright[+1]`
   is not a name.
 - Levels below 0 are **tints** for fills: a diff line's background, a tinted
@@ -145,8 +151,9 @@ default step count, so 21 colors per scale counting the color itself:
 | base16 | 16 | the 4 greys, and each functional role's color where placed at 0 or +10 | the rest of the 16 (section 8) | **168** |
 | base24 | 24 | 16 | — | **168** |
 
-168 = 8 × 21. Every scale's −10 is the same `background`, so the 168 hold
-that one color 8 times.
+168 = 8 × 21. The −10 of the 7 role scales is the same `background`, which
+is also the background scale's level 0, so the 168 hold that one color 8
+times. The background scale's own −10 is half way to the near extreme.
 
 ## 5. The bright rule
 
@@ -316,9 +323,11 @@ printed in its source. Every step that affects a hex value:
    result.
 7. **Hex out.** Each channel ⌊v·255 + 0.5⌋, clamped to 0 … 255, lowercase.
 8. **Levels**: t = |j| / *s*, from the color toward `background` (j < 0) or
-   its bright (j > 0); for the background scale, t = (j + *s*) / 2*s* from
-   `background` to `background-bright`. t = 0 and t = 1 return the stored
-   colors verbatim.
+   its bright (j > 0). For the background scale, j > 0 is t = j / *s* from
+   `background` to `background-bright`, and j < 0 is t = 0.5 · |j| / *s*
+   from `background` toward the near extreme of the declared `polarity`
+   (black `#000000` for dark, white `#ffffff` for light; never guessed from
+   the hex). t = 0 and t = 1 return the stored colors verbatim.
 9. **Bright rule**: T = 1 on a dark palette, 0 on a light one (section 3).
    The bright's lightness is L + (T − L)/3 at the normal's hue and chroma,
    then steps 6 and 7.

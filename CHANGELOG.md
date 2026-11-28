@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **Background scale (changes values from 1.0.0-unstable.3, same names):**
+  `background[0]` is `background` again and `background[+j]` is j/10 of the
+  way to `background-bright`, as on every scale, so the levels consumers use
+  for surfaces sit where the pre-v1 surface greys did (`background[+2]` is
+  near vogix16's `base01`). In unstable.3, `background[+1]` was 55 % of the
+  way, a lightness jump of 0.11–0.14 that turned warm themes' panels brown.
+  Below 0 the scale runs toward black (dark) or white (light) from the
+  declared `polarity`, half way at −10: sunken surfaces. Consumers pass the
+  polarity for levels below 0.
+
 ## 1.0.0-unstable.3 (2026-11-27)
 
 - **Background scale:** its levels run evenly from `background` (−10) to

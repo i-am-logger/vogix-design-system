@@ -63,7 +63,7 @@ more coarsely.
 
 | ANSI | scale | −10 … 0 … +10 |
 |---|---|---|
-| 0/8 | background | `#ebecf0` `#e6e7eb` `#e0e1e6` `#dbdce1` `#d6d7dc` `#d1d2d7` `#cccdd3` `#c6c7ce` `#c1c2c9` `#bcbdc4` `#b7b8bf` `#b2b3bb` `#adaeb6` `#a8a9b1` `#a3a4ad` `#9e9fa8` `#999aa3` `#94959f` `#90919a` `#8b8c96` `#868791` |
+| 0/8 | background | `#f5f5f7` `#f4f5f7` `#f3f4f6` `#f2f3f5` `#f1f2f4` `#f0f1f4` `#eff0f3` `#eeeff2` `#edeef1` `#ecedf1` `#ebecf0` `#e0e1e6` `#d6d7dc` `#cccdd3` `#c1c2c9` `#b7b8bf` `#adaeb6` `#a3a4ad` `#999aa3` `#90919a` `#868791` |
 | 1/9 | danger | `#ebecf0` `#e8dadb` `#e5c8c6` `#e1b5b2` `#dca39e` `#d7918a` `#d17f76` `#ca6c63` `#c3584f` `#bb433b` `#b32a26` `#ad2622` `#a6231f` `#a01f1b` `#991b17` `#931713` `#8d130f` `#860e0b` `#800907` `#7a0403` `#740000` |
 | 2/10 | success | `#ebecf0` `#d7dfdc` `#c4d3c8` `#b0c6b5` `#9dbaa2` `#8aad8f` `#77a17c` `#64956a` `#508858` `#3c7c46` `#257033` `#216b2e` `#1e672a` `#1a6225` `#175d21` `#13591c` `#0f5417` `#0b4f12` `#074b0d` `#034607` `#004202` |
 | 3/11 | warning | `#ebecf0` `#e2dcda` `#d8cdc4` `#cfbdaf` `#c5ae9a` `#bb9f85` `#b28f70` `#a8805b` `#9e7245` `#94632e` `#8a5410` `#854f0e` `#7f4b0c` `#7a460a` `#744208` `#6f3e06` `#6a3904` `#643503` `#5f3002` `#5a2c01` `#552800` |

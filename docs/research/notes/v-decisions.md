@@ -23,11 +23,11 @@ a need that no level of the eight scales meets.
 Each of the 8 colors has *s* steps on each side, 10 by default: toward the
 background (tints) and toward its bright (emphasis). Level j is |j|/*s* along
 the Oklab line to the matching end, gamut-mapped. The background scale has no
-color below `background`, so its 2*s* steps run evenly from `background` to
-`background-bright`. **Why:** the lower half
-gives tinted fills and the dark half of a blink; running the background scale
-end to end keeps every one of its levels a distinct color, with no level past
-the background; 10 steps per side is fine
+color below `background`, so below 0 it runs half way toward black (dark) or
+white (light), from the declared polarity: sunken surfaces. **Why:** the lower
+half gives tinted fills and the dark half of a blink; `background[+j]` at
+j/*s* keeps the levels consumers use for surfaces where the pre-v1 greys were
+(DSY1), and the sunken half keeps the background row's levels distinct; 10 steps per side is fine
 enough for smooth one-level-per-frame animation and coarse enough to name.
 **Reverses if:** applications need levels beyond the bright or beyond the
 background.

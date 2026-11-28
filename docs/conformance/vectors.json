@@ -1054,56 +1054,59 @@
   "scales": [
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "background",
       "steps": 7,
       "levels": [
+        "#070606",
+        "#0a0909",
+        "#0e0c0c",
+        "#121010",
+        "#161414",
+        "#1a1818",
+        "#1f1c1c",
         "#232020",
-        "#262322",
         "#292524",
-        "#2c2826",
         "#302a28",
-        "#332d2a",
         "#36302d",
-        "#39322f",
         "#3d3531",
-        "#403833",
         "#433b35",
-        "#473e37",
         "#4a403a",
-        "#4e433c",
         "#51463e"
       ]
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "background",
       "steps": 10,
       "levels": [
+        "#070606",
+        "#090808",
+        "#0c0a0a",
+        "#0f0d0d",
+        "#110f0f",
+        "#141212",
+        "#171515",
+        "#1a1818",
+        "#1d1a1a",
+        "#201d1d",
         "#232020",
-        "#252221",
         "#272423",
-        "#2a2524",
         "#2c2726",
-        "#2e2927",
         "#302b29",
-        "#322d2a",
         "#352f2c",
-        "#37312d",
         "#39322f",
-        "#3c3430",
         "#3e3632",
-        "#403833",
         "#433a35",
-        "#453c36",
         "#473e38",
-        "#4a4039",
         "#4c423b",
-        "#4f443c",
         "#51463e"
       ]
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 7,
       "levels": [
@@ -1126,6 +1129,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 10,
       "levels": [
@@ -1154,6 +1158,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "success",
       "steps": 7,
       "levels": [
@@ -1176,6 +1181,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "success",
       "steps": 10,
       "levels": [
@@ -1204,6 +1210,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 7,
       "levels": [
@@ -1226,6 +1233,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 10,
       "levels": [
@@ -1254,6 +1262,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "link",
       "steps": 7,
       "levels": [
@@ -1276,6 +1285,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "link",
       "steps": 10,
       "levels": [
@@ -1304,6 +1314,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 7,
       "levels": [
@@ -1326,6 +1337,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 10,
       "levels": [
@@ -1354,6 +1366,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "active",
       "steps": 7,
       "levels": [
@@ -1376,6 +1389,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "active",
       "steps": 10,
       "levels": [
@@ -1404,6 +1418,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 7,
       "levels": [
@@ -1426,6 +1441,7 @@
     },
     {
       "palette": "yoga/night",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 10,
       "levels": [
@@ -1454,56 +1470,59 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "background",
       "steps": 7,
       "levels": [
+        "#f5f5f7",
+        "#f4f4f6",
+        "#f2f3f5",
+        "#f1f1f4",
+        "#eff0f3",
+        "#eeeff2",
+        "#ecedf1",
         "#ebecf0",
-        "#e4e5ea",
         "#dddee3",
-        "#d6d7dd",
         "#cfd1d6",
-        "#c8cad0",
         "#c2c3ca",
-        "#bbbcc4",
         "#b4b6bd",
-        "#aeafb7",
         "#a7a9b1",
-        "#a0a2ab",
         "#9a9ca5",
-        "#93959f",
         "#8d8f99"
       ]
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "background",
       "steps": 10,
       "levels": [
+        "#f5f5f7",
+        "#f4f5f7",
+        "#f3f4f6",
+        "#f2f3f5",
+        "#f1f2f4",
+        "#f0f1f4",
+        "#eff0f3",
+        "#eeeff2",
+        "#edeef1",
+        "#ecedf1",
         "#ebecf0",
-        "#e6e7eb",
         "#e1e2e7",
-        "#dcdee3",
         "#d8d9de",
-        "#d3d4da",
         "#cecfd5",
-        "#c9cad1",
         "#c4c6cc",
-        "#c0c1c8",
         "#bbbcc4",
-        "#b6b8bf",
         "#b2b3bb",
-        "#adafb7",
         "#a8aab2",
-        "#a4a5ae",
         "#9fa1aa",
-        "#9b9ca6",
         "#9698a1",
-        "#91939d",
         "#8d8f99"
       ]
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "danger",
       "steps": 7,
       "levels": [
@@ -1526,6 +1545,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "danger",
       "steps": 10,
       "levels": [
@@ -1554,6 +1574,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "success",
       "steps": 7,
       "levels": [
@@ -1576,6 +1597,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "success",
       "steps": 10,
       "levels": [
@@ -1604,6 +1626,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "warning",
       "steps": 7,
       "levels": [
@@ -1626,6 +1649,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "warning",
       "steps": 10,
       "levels": [
@@ -1654,6 +1678,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "link",
       "steps": 7,
       "levels": [
@@ -1676,6 +1701,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "link",
       "steps": 10,
       "levels": [
@@ -1704,6 +1730,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "highlight",
       "steps": 7,
       "levels": [
@@ -1726,6 +1753,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "highlight",
       "steps": 10,
       "levels": [
@@ -1754,6 +1782,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "active",
       "steps": 7,
       "levels": [
@@ -1776,6 +1805,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "active",
       "steps": 10,
       "levels": [
@@ -1804,6 +1834,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "foreground",
       "steps": 7,
       "levels": [
@@ -1826,6 +1857,7 @@
     },
     {
       "palette": "white/day",
+      "polarity": "light",
       "scale": "foreground",
       "steps": 10,
       "levels": [
@@ -1854,56 +1886,59 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "background",
       "steps": 7,
       "levels": [
+        "#000303",
+        "#000505",
+        "#010707",
+        "#010909",
+        "#010c0c",
+        "#010f0f",
+        "#021212",
         "#021515",
-        "#021818",
         "#031c1b",
-        "#03201f",
         "#042322",
-        "#052725",
         "#052b29",
-        "#062e2c",
         "#07322f",
-        "#083633",
         "#093a36",
-        "#0a3e3a",
         "#0b423e",
-        "#0c4641",
         "#0d4a45"
       ]
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "background",
       "steps": 10,
       "levels": [
+        "#000303",
+        "#000404",
+        "#000505",
+        "#010707",
+        "#010808",
+        "#010a0a",
+        "#010c0c",
+        "#010f0f",
+        "#011111",
+        "#021313",
         "#021515",
-        "#021717",
         "#031a19",
-        "#031c1c",
         "#031f1e",
-        "#042120",
         "#042423",
-        "#042625",
         "#052927",
-        "#052c2a",
         "#062e2c",
-        "#07312e",
         "#073431",
-        "#083633",
         "#083936",
-        "#093c38",
         "#0a3f3b",
-        "#0b413d",
         "#0b4440",
-        "#0c4742",
         "#0d4a45"
       ]
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 7,
       "levels": [
@@ -1926,6 +1961,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 10,
       "levels": [
@@ -1954,6 +1990,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "success",
       "steps": 7,
       "levels": [
@@ -1976,6 +2013,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "success",
       "steps": 10,
       "levels": [
@@ -2004,6 +2042,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 7,
       "levels": [
@@ -2026,6 +2065,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 10,
       "levels": [
@@ -2054,6 +2094,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "link",
       "steps": 7,
       "levels": [
@@ -2076,6 +2117,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "link",
       "steps": 10,
       "levels": [
@@ -2104,6 +2146,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 7,
       "levels": [
@@ -2126,6 +2169,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 10,
       "levels": [
@@ -2154,6 +2198,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "active",
       "steps": 7,
       "levels": [
@@ -2176,6 +2221,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "active",
       "steps": 10,
       "levels": [
@@ -2204,6 +2250,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 7,
       "levels": [
@@ -2226,6 +2273,7 @@
     },
     {
       "palette": "cyber/night",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 10,
       "levels": [
@@ -2254,56 +2302,59 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "background",
       "steps": 7,
       "levels": [
+        "#fbf3e1",
+        "#faf1dc",
+        "#f9efd8",
+        "#f9edd4",
+        "#f8ebcf",
+        "#f7eacb",
+        "#f7e8c6",
         "#f6e6c2",
-        "#f0dfb8",
         "#ebd7af",
-        "#e5d0a5",
         "#dfc89c",
-        "#dac192",
         "#d4ba89",
-        "#cfb37f",
         "#c9ab76",
-        "#c4a46c",
         "#be9d62",
-        "#b99659",
         "#b38f4f",
-        "#ad8845",
         "#a8813a"
       ]
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "background",
       "steps": 10,
       "levels": [
+        "#fbf3e1",
+        "#faf1de",
+        "#faf0db",
+        "#f9efd8",
+        "#f9eed4",
+        "#f8ecd1",
+        "#f8ebce",
+        "#f7eacb",
+        "#f7e9c8",
+        "#f6e7c5",
         "#f6e6c2",
-        "#f2e1bb",
         "#eedcb4",
-        "#ead6ae",
         "#e6d1a7",
-        "#e2cca0",
         "#dec79a",
-        "#dac293",
         "#d7bd8c",
-        "#d3b886",
         "#cfb37f",
-        "#cbae78",
         "#c7a972",
-        "#c3a46b",
         "#bf9f64",
-        "#bb9a5e",
         "#b79557",
-        "#b49050",
         "#b08b49",
-        "#ac8641",
         "#a8813a"
       ]
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "danger",
       "steps": 7,
       "levels": [
@@ -2326,6 +2377,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "danger",
       "steps": 10,
       "levels": [
@@ -2354,6 +2406,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "success",
       "steps": 7,
       "levels": [
@@ -2376,6 +2429,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "success",
       "steps": 10,
       "levels": [
@@ -2404,6 +2458,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "warning",
       "steps": 7,
       "levels": [
@@ -2426,6 +2481,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "warning",
       "steps": 10,
       "levels": [
@@ -2454,6 +2510,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "link",
       "steps": 7,
       "levels": [
@@ -2476,6 +2533,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "link",
       "steps": 10,
       "levels": [
@@ -2504,6 +2562,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "highlight",
       "steps": 7,
       "levels": [
@@ -2526,6 +2585,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "highlight",
       "steps": 10,
       "levels": [
@@ -2554,6 +2614,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "active",
       "steps": 7,
       "levels": [
@@ -2576,6 +2637,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "active",
       "steps": 10,
       "levels": [
@@ -2604,6 +2666,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "foreground",
       "steps": 7,
       "levels": [
@@ -2626,6 +2689,7 @@
     },
     {
       "palette": "amber/day",
+      "polarity": "light",
       "scale": "foreground",
       "steps": 10,
       "levels": [
@@ -2654,56 +2718,59 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "background",
       "steps": 7,
       "levels": [
+        "#070606",
+        "#0a0909",
+        "#0e0c0c",
+        "#121010",
+        "#161414",
+        "#1a1818",
+        "#1f1c1c",
         "#232020",
-        "#262322",
         "#292524",
-        "#2c2826",
         "#302a28",
-        "#332d2a",
         "#36302d",
-        "#39322f",
         "#3d3531",
-        "#403833",
         "#433b35",
-        "#473e37",
         "#4a403a",
-        "#4e433c",
         "#51463e"
       ]
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "background",
       "steps": 10,
       "levels": [
+        "#070606",
+        "#090808",
+        "#0c0a0a",
+        "#0f0d0d",
+        "#110f0f",
+        "#141212",
+        "#171515",
+        "#1a1818",
+        "#1d1a1a",
+        "#201d1d",
         "#232020",
-        "#252221",
         "#272423",
-        "#2a2524",
         "#2c2726",
-        "#2e2927",
         "#302b29",
-        "#322d2a",
         "#352f2c",
-        "#37312d",
         "#39322f",
-        "#3c3430",
         "#3e3632",
-        "#403833",
         "#433a35",
-        "#453c36",
         "#473e38",
-        "#4a4039",
         "#4c423b",
-        "#4f443c",
         "#51463e"
       ]
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 7,
       "levels": [
@@ -2726,6 +2793,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 10,
       "levels": [
@@ -2754,6 +2822,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "success",
       "steps": 7,
       "levels": [
@@ -2776,6 +2845,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "success",
       "steps": 10,
       "levels": [
@@ -2804,6 +2874,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 7,
       "levels": [
@@ -2826,6 +2897,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 10,
       "levels": [
@@ -2854,6 +2926,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "link",
       "steps": 7,
       "levels": [
@@ -2876,6 +2949,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "link",
       "steps": 10,
       "levels": [
@@ -2904,6 +2978,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 7,
       "levels": [
@@ -2926,6 +3001,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 10,
       "levels": [
@@ -2954,6 +3030,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "active",
       "steps": 7,
       "levels": [
@@ -2976,6 +3053,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "active",
       "steps": 10,
       "levels": [
@@ -3004,6 +3082,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 7,
       "levels": [
@@ -3026,6 +3105,7 @@
     },
     {
       "palette": "stress/dark",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 10,
       "levels": [
@@ -3054,56 +3134,59 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "background",
       "steps": 7,
       "levels": [
+        "#222222",
+        "#2b2b2b",
+        "#343434",
+        "#3d3d3d",
+        "#464646",
+        "#505050",
+        "#5a5a5a",
         "#646464",
-        "#656565",
         "#666666",
         "#676767",
-        "#676767",
-        "#686868",
         "#696969",
-        "#6a6a6a",
         "#6b6b6b",
-        "#6c6c6c",
-        "#6d6d6d",
         "#6d6d6d",
         "#6e6e6e",
-        "#6f6f6f",
         "#707070"
       ]
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "background",
       "steps": 10,
       "levels": [
+        "#222222",
+        "#282828",
+        "#2e2e2e",
+        "#353535",
+        "#3b3b3b",
+        "#424242",
+        "#484848",
+        "#4f4f4f",
+        "#565656",
+        "#5d5d5d",
         "#646464",
         "#656565",
-        "#656565",
         "#666666",
-        "#666666",
-        "#676767",
         "#686868",
-        "#686868",
-        "#696969",
         "#696969",
         "#6a6a6a",
         "#6b6b6b",
-        "#6b6b6b",
         "#6c6c6c",
-        "#6c6c6c",
-        "#6d6d6d",
         "#6e6e6e",
-        "#6e6e6e",
-        "#6f6f6f",
         "#6f6f6f",
         "#707070"
       ]
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 7,
       "levels": [
@@ -3126,6 +3209,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "danger",
       "steps": 10,
       "levels": [
@@ -3154,6 +3238,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "success",
       "steps": 7,
       "levels": [
@@ -3176,6 +3261,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "success",
       "steps": 10,
       "levels": [
@@ -3204,6 +3290,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 7,
       "levels": [
@@ -3226,6 +3313,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "warning",
       "steps": 10,
       "levels": [
@@ -3254,6 +3342,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "link",
       "steps": 7,
       "levels": [
@@ -3276,6 +3365,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "link",
       "steps": 10,
       "levels": [
@@ -3304,6 +3394,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 7,
       "levels": [
@@ -3326,6 +3417,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "highlight",
       "steps": 10,
       "levels": [
@@ -3354,6 +3446,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "active",
       "steps": 7,
       "levels": [
@@ -3376,6 +3469,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "active",
       "steps": 10,
       "levels": [
@@ -3404,6 +3498,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 7,
       "levels": [
@@ -3426,6 +3521,7 @@
     },
     {
       "palette": "stress/mid-grey",
+      "polarity": "dark",
       "scale": "foreground",
       "steps": 10,
       "levels": [
@@ -3818,7 +3914,7 @@
       "palette": "yoga/night",
       "name": "background[-4]",
       "steps": 10,
-      "hex": "#302b29"
+      "hex": "#171515"
     },
     {
       "palette": "yoga/night",
