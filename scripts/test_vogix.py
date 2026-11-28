@@ -246,6 +246,21 @@ class DeriveBright(unittest.TestCase):
             if inside:  # on the sRGB edge, 8-bit rounding moves a dark color's hue
                 self.assertLess(min(abs(hb - hn), 360 - abs(hb - hn)), 1.0, normal)
 
+    def test_warning_sits_on_the_yellow_side_of_a_red_danger(self):
+        # Rising load must not read as alarm: where danger is red (hue below
+        # yellow's 110 deg), warning is at least 15 deg toward yellow and two
+        # JND from it.
+        for d in v.theme_dirs():
+            for variant in v.POLARITIES:
+                c = v.load(d / f"{variant}.toml")["colors"]
+                hd = v.oklab_to_oklch(v.hex_to_oklab(c["danger"]))[2]
+                if not (hd < 110 or hd > 300):
+                    continue
+                hw = v.oklab_to_oklch(v.hex_to_oklab(c["warning"]))[2]
+                self.assertGreaterEqual((hw - hd + 180) % 360 - 180, 15, f"{d.name}/{variant}")
+                dE = v.delta_eok(v.hex_to_oklab(c["warning"]), v.hex_to_oklab(c["danger"]))
+                self.assertGreaterEqual(dE, v.DISTINCT, f"{d.name}/{variant}")
+
     def test_day_brights_follow_the_light_rule_and_warm_colors_stay_off_brown(self):
         for d in v.theme_dirs():
             c = v.load(d / "day.toml")["colors"]

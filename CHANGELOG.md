@@ -10,7 +10,7 @@
 - **Warm floor:** no warm functional color in a day theme is below Oklab
   lightness 0.40. amber/day warning `#7b4400` → `#7e4112`, link `#664400` →
   `#655401`, highlight `#592d00` → `#8d2f13`; mainframe/day warning `#753b00`
-  → `#7e3522`. Each keeps 4.5:1 and two JND from the other roles.
+  → `#794022` (kept 15° toward yellow from danger). Each keeps 4.5:1 and two JND from the other roles.
 
 - **Background scale (changes values from 1.0.0-unstable.3, same names):**
   `background[0]` is `background` again and `background[+j]` is j/10 of the
