@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-unstable.4 (2026-11-28)
 
 - **base16 placement on light palettes:** the normal is found by a bisection
   on its lightness (64 halvings), which converges; the earlier fixed-point
