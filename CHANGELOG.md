@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-unstable.6 (2026-11-28)
 
 - **Domain themes select like the website:** the website marks every focus
   and selection with its accent and lights things with its glow, so in
