@@ -296,13 +296,36 @@ def blink(colors, name, steps=STEPS, polarity=None):
 BRIGHT_FRACTION = 1 / 3
 
 
+LIGHT_STEPS = range(20, 51)  # a light bright is 0.020 .. 0.050 darker, in thousandths of Oklab L
+WARM_FLOOR = 0.40  # no warm color (hue 35..110 deg, C >= 0.05) in a light palette is darker: it reads brown
+
+
 def derive_bright(normal, polarity):
     """A bright for a color that has only its normal.
 
-    The normal's Oklab hue and chroma; lightness moved a third of the
-    remaining way toward the polarity's extreme, then gamut-mapped.
+    Dark palette: the normal's Oklab hue and chroma; lightness moved a third
+    of the remaining way toward white, then gamut-mapped.
+    Light palette: more prominent through chroma, not darkness. For dL =
+    0.020, 0.021 .. 0.050, the bright is (L - dL, C + sqrt(0.04^2 - dL^2), h)
+    (the chroma term 0 once dL >= 0.04), so it is two JND from the normal at
+    the same hue; the first that is inside the sRGB gamut and, rounded, lower
+    in luminance than the normal and still two JND from it is taken. If none is, (L - 0.05, C, h),
+    gamut-mapped.
     """
     L, C, h = oklab_to_oklch(hex_to_oklab(normal))
+    if polarity == "light":
+        y = relative_luminance(normal)
+        for i in LIGHT_STEPS:
+            dl = i / 1000
+            lch = (L - dl, C + math.sqrt(max(0.0, DISTINCT**2 - dl**2)), h)
+            if _in_gamut(_oklch_to_encoded(lch)):
+                bright = oklab_to_hex(oklch_to_oklab(lch))
+                if (
+                    relative_luminance(bright) < y
+                    and delta_eok(hex_to_oklab(bright), hex_to_oklab(normal)) >= DISTINCT
+                ):
+                    return bright
+        return oklab_to_hex(oklch_to_oklab((L - LIGHT_STEPS[-1] / 1000, C, h)))
     target = extreme(polarity)
     return oklab_to_hex(oklch_to_oklab((L + (target - L) * BRIGHT_FRACTION, C, h)))
 
@@ -316,6 +339,16 @@ def ends_through(color, t, polarity):
     Ln + (T - Ln)/3, both at `color`'s hue and chroma, gamut-mapped. At t = 0
     the normal is `color`; at t = 1 the bright is.
     """
+    if polarity == "light":
+        # n = color - t * (bright(n) - n), iterated a fixed 12 times from n = color.
+        c = hex_to_oklab(color)
+        n = c
+        for _ in range(12):
+            b = hex_to_oklab(derive_bright(oklab_to_hex(n), polarity))
+            n = tuple(ci - t * (bi - ni) for ci, bi, ni in zip(c, b, n))
+        normal = normalize(color) if t == 0 else oklab_to_hex(n)
+        bright = normalize(color) if t == 1 else derive_bright(normal, polarity)
+        return normal, bright
     L, C, h = oklab_to_oklch(hex_to_oklab(color))
     target = extreme(polarity)
     k = t * BRIGHT_FRACTION

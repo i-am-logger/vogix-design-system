@@ -162,9 +162,19 @@ bright is more prominent than its normal: further from `background` in Oklab
 lightness and higher in contrast (section 6).
 
 When a bright has to be computed — a base16 import (section 8) or a
-correction (section 6) — it keeps the normal's Oklab hue and chroma and moves
-its lightness **one third of the remaining way** to white (dark palette) or
-black (light palette), then is gamut-mapped, which may lower its chroma.
+correction (section 6) — it keeps the normal's Oklab hue:
+
+- **Dark palette:** the normal's chroma, its lightness moved **one third of
+  the remaining way** to white, then gamut-mapped, which may lower its chroma.
+- **Light palette:** more prominent through **chroma, not darkness**, since a
+  dark warm color reads brown. The bright is 0.020 … 0.050 darker in Oklab
+  lightness and gains the chroma that puts it two JND from the normal: the
+  first darkening, in steps of 0.001, whose color is inside the sRGB gamut and,
+  rounded, is lower in luminance than the normal and still two JND from it.
+  If none is, it is 0.05 darker at the normal's chroma, gamut-mapped.
+- **Warm floor:** in a light palette no functional role's normal or bright
+  with a warm hue (35° … 110°, chroma ≥ 0.05) is darker than lightness 0.40;
+  the themes meet it as authored.
 
 ## 6. Legibility
 
@@ -328,10 +338,18 @@ printed in its source. Every step that affects a hex value:
    from `background` toward the near extreme of the declared `polarity`
    (black `#000000` for dark, white `#ffffff` for light; never guessed from
    the hex). t = 0 and t = 1 return the stored colors verbatim.
-9. **Bright rule**: T = 1 on a dark palette, 0 on a light one (section 3).
-   The bright's lightness is L + (T − L)/3 at the normal's hue and chroma,
-   then steps 6 and 7.
+9. **Bright rule**: on a dark palette the bright's lightness is
+   L + (1 − L)/3 at the normal's hue and chroma, then steps 6 and 7. On a
+   light palette, for i = 20, 21 … 50 and d = i/1000, the candidate is
+   (L − d, C + √max(0, 0.04² − d²), h) in OkLCh; the first whose linear sRGB
+   is within [−1e-6, 1 + 1e-6] on every channel and whose hex (step 7) has
+   lower relative luminance than the normal and a deltaEOK of at least 0.04
+   from it is the bright. If none is, (L − 0.05, C, h), then steps 6 and 7.
 10. **base16 placement**: polarity by section 3 (`base00` against `base05`).
+    On a light palette the normal n solves n = c − t·(bright(n) − n) in Oklab
+    (c the given color, t = j/10): twelve iterations from n = c, the bright
+    rebuilt from n's hex each time; then the bright is rebuilt from the
+    normal's hex. The rest of this step is the dark palette's.
     t = (L − L₀₀)/(L₀₇ − L₀₀), clamped to [0, 1], or 0 when L₀₇ = L₀₀; level
     j = ⌊10·t + 0.5⌋. With k = (j/10)/3, the normal's lightness is
     Lₙ = (L − T·k)/(1 − k), clamped to [0, 1], and the bright's

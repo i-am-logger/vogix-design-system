@@ -228,11 +228,37 @@ class DeriveBright(unittest.TestCase):
         # degrees at low chroma.
         self.assertAlmostEqual(hb, hn, delta=6)
 
-    def test_light_moves_a_third_of_the_way_to_black(self):
-        normal = "#b32a26"
-        Ln = v.hex_to_oklab(normal)[0]
-        Lb = v.hex_to_oklab(v.derive_bright(normal, "light"))[0]
-        self.assertAlmostEqual(Lb, Ln * 2 / 3, delta=0.02)
+    def test_light_gains_chroma_and_darkens_one_to_two_and_a_half_jnd(self):
+        # A light palette's bright is more prominent through chroma, not
+        # darkness: 0.02 .. 0.05 darker in Oklab L, two JND from its normal,
+        # lower in luminance (so more contrast on the background), same hue.
+        for normal in ("#b32a26", "#592d00", "#7b4400", "#1d4f86", "#3f6b3a", "#6a4c9c"):
+            b = v.derive_bright(normal, "light")
+            Ln, _, hn = v.oklab_to_oklch(v.hex_to_oklab(normal))
+            Lb, _, hb = v.oklab_to_oklch(v.hex_to_oklab(b))
+            self.assertLessEqual(Lb, Ln - 0.02 + 2e-3, normal)
+            self.assertGreaterEqual(Lb, Ln - 0.05 - 2e-3, normal)
+            self.assertGreaterEqual(
+                v.delta_eok(v.hex_to_oklab(b), v.hex_to_oklab(normal)), v.DISTINCT, normal
+            )
+            self.assertLess(v.relative_luminance(b), v.relative_luminance(normal), normal)
+            inside = all(0x10 <= int(normal[i : i + 2], 16) <= 0xEF for i in (1, 3, 5))
+            if inside:  # on the sRGB edge, 8-bit rounding moves a dark color's hue
+                self.assertLess(min(abs(hb - hn), 360 - abs(hb - hn)), 1.0, normal)
+
+    def test_day_brights_follow_the_light_rule_and_warm_colors_stay_off_brown(self):
+        for d in v.theme_dirs():
+            c = v.load(d / "day.toml")["colors"]
+            for name in v.SCALES[1:]:
+                n, b = c[name], c[f"{name}-bright"]
+                self.assertTrue(v.more_prominent(b, n, c["background"], "light"), f"{d.name} {name}")
+                self.assertGreaterEqual(
+                    v.hex_to_oklab(b)[0], v.hex_to_oklab(n)[0] - 0.05 - 2e-3, f"{d.name} {name}"
+                )
+                for h in (n, b) if name != "foreground" else ():  # the floor binds the six roles, not text
+                    L, C, hue = v.oklab_to_oklch(v.hex_to_oklab(h))
+                    if 35 <= hue <= 110 and C >= 0.05:
+                        self.assertGreaterEqual(L, v.WARM_FLOOR, f"{d.name} {name} {h}")
 
     def test_bright_has_more_contrast_than_normal(self):
         for normal, bg, pol in (("#f0635a", "#232020", "dark"), ("#b32a26", "#ebecf0", "light")):

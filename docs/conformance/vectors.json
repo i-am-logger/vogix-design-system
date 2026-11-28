@@ -3685,12 +3685,12 @@
     {
       "normal": "#b32a26",
       "polarity": "light",
-      "bright": "#740000"
+      "bright": "#aa0811"
     },
     {
       "normal": "#2a5fbc",
       "polarity": "light",
-      "bright": "#002c85"
+      "bright": "#0e54c8"
     }
   ],
   "import_base16": [
@@ -3760,29 +3760,29 @@
         "base0F": "#986801"
       },
       "levels": {
-        "danger": 2,
+        "danger": 5,
         "success": 0,
         "warning": 0,
         "link": 0,
-        "highlight": 3,
+        "highlight": 5,
         "active": 0
       },
       "output": {
         "background": "#fafafa",
-        "danger": "#d8284e",
+        "danger": "#d31e4a",
         "success": "#50a14f",
         "warning": "#c18401",
         "link": "#4078f2",
-        "highlight": "#b93cb7",
+        "highlight": "#a534a3",
         "active": "#0184bc",
         "foreground": "#383a42",
         "background-bright": "#a0a1a7",
-        "danger-bright": "#880022",
-        "success-bright": "#006108",
-        "warning-bright": "#744700",
-        "link-bright": "#0637ad",
-        "highlight-bright": "#770077",
-        "active-bright": "#004a77",
+        "danger-bright": "#c1003c",
+        "success-bright": "#309f33",
+        "warning-bright": "#b17500",
+        "link-bright": "#2c6cff",
+        "highlight-bright": "#a70da6",
+        "active-bright": "#0075ac",
         "foreground-bright": "#090a0b"
       }
     },
