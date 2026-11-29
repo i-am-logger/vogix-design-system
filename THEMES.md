@@ -174,6 +174,12 @@ A nostalgic palette featuring muted pastels and classic computing-inspired funct
 
 The Aether Defense Systems website's five domain modes, by night and by day: its ground and text, its accent for selection and links, its lit color for highlights; danger, success and warning stay semantic, muted toward the ground.
 
+### Aware
+
+The website's default: graphite ground, steel-blue selection, cyan glow; by day, deep navy on pale grey. vogix's default theme.
+
+<img src="assets/vogix_aware.svg" width="100%" alt="Aware Theme">
+
 ### Land
 
 Green-black ground, sand text, pale green selection, gold highlights; by day, red-brown on sand.

@@ -9,7 +9,7 @@ scheme.
 
 > The default **yoga** theme. Each row is a scale from −10 (the background)
 > through 0 (the theme's color, ANSI n) to +10 (its bright, ANSI n + 8); the
-> levels between are computed. Browse all 30 in the [theme gallery](THEMES.md).
+> levels between are computed. Browse all 31 in the [theme gallery](THEMES.md).
 
 ## Overview
 
@@ -50,7 +50,7 @@ scripts/              the reference implementation and checks
 
 ## Themes
 
-30 themes, each with a night (dark) and a day (light) variant:
+31 themes, each with a night (dark) and a day (light) variant:
 
 | Category | Themes |
 |----------|--------|
@@ -58,7 +58,7 @@ scripts/              the reference implementation and checks
 | **Hacker** | amber, cyberspace, ghost, mainframe, matrix, military, neon, white |
 | **Modern** | blue, futuristic, purple |
 | **Vintage** | orange, retro |
-| **Domain** | air, cyber, land, sea, space |
+| **Domain** | air, aware, cyber, land, sea, space |
 
 **[Theme gallery with previews →](THEMES.md)**
 

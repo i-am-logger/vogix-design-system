@@ -248,7 +248,7 @@ class DeriveBright(unittest.TestCase):
 
     def test_the_domain_themes_and_neon_exist(self):
         names = {d.name for d in v.theme_dirs()}
-        self.assertLessEqual({"land", "sea", "air", "space", "cyber", "neon"}, names)
+        self.assertLessEqual({"aware", "land", "sea", "air", "space", "cyber", "neon"}, names)
 
     # The domain themes are the Aether Defense Systems website's domain modes
     # (src/themes.css): its ground (--bg) and text (--fg); its accent (--acc),
@@ -256,6 +256,9 @@ class DeriveBright(unittest.TestCase):
     # color (--glow) is `highlight`; `link` is the accent moved only as far as
     # it must to stay two JND from `active`.
     WEBSITE = {
+        # aware is the website's default mode (decisions/0279)
+        ("aware", "night"): ("#101113", "#dde2e6", "#7abbe5", "#73f5fc"),
+        ("aware", "day"): ("#dee1e4", "#181d24", "#00447d", "#33373c"),
         ("land", "night"): ("#121912", "#eae0cb", "#a0d3ac", "#fddb72"),
         ("sea", "night"): ("#101820", "#dae2eb", "#c5b28d", "#ffd98b"),
         ("air", "night"): ("#111726", "#dce2e9", "#90aeff", "#f1df88"),

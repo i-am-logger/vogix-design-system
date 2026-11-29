@@ -1,0 +1,23 @@
+# Aware theme - night variant
+# AWARE: graphite ground, steel-blue accent, cyan glow (the website's default mode)
+# Scheme: vogix
+
+polarity = "dark"
+
+[colors]
+background        = "#101113"  # ANSI 0
+danger            = "#de6861"  # ANSI 1
+success           = "#509d54"  # ANSI 2
+warning           = "#bb8117"  # ANSI 3
+link              = "#6eaed8"  # ANSI 4
+highlight         = "#73f5fc"  # ANSI 5
+active            = "#7abbe5"  # ANSI 6
+foreground        = "#dde2e6"  # ANSI 7
+background-bright = "#63696f"  # ANSI 8
+danger-bright     = "#ff9088"  # ANSI 9
+success-bright    = "#7abf7c"  # ANSI 10
+warning-bright    = "#dca655"  # ANSI 11
+link-bright       = "#8bccf7"  # ANSI 12
+highlight-bright  = "#95ffff"  # ANSI 13
+active-bright     = "#93d4ff"  # ANSI 14
+foreground-bright = "#eceff1"  # ANSI 15
