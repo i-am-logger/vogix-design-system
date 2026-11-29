@@ -279,6 +279,13 @@ class DeriveBright(unittest.TestCase):
             dE = v.delta_eok(v.hex_to_oklab(c["link"]), v.hex_to_oklab(acc))
             self.assertLessEqual(dE, 1.5 * v.DISTINCT, f"{theme}/{variant} link")
 
+    def test_aware_takes_the_websites_subtle_text(self):
+        # aware's comments and subtle text are the website's --dim, from its
+        # default :root by night and its light tone by day (AWR5).
+        for variant, dim in (("night", "#acb6bf"), ("day", "#3e4751")):
+            c = v.load(v.ROOT / "aware" / f"{variant}.toml")["colors"]
+            self.assertEqual(c["background-bright"], dim, f"MARK-AWR5 aware/{variant}")
+
     def test_warning_is_never_mistaken_for_danger(self):
         # In every theme warning and danger are at least 15 deg of hue apart,
         # the shorter way round, and two JND apart.
